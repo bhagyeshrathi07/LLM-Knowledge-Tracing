@@ -525,6 +525,8 @@ What BKT still offers the project is the forgetting machinery and the interpreta
 
 ## 10. Rescoring against the recency-weighted bar and the tokens-seen clock, 2026-11-03
 
+**Note added 2026-12-03.** Every T-SKIRT figure in this section came from a T-SKIRT fit with two numerical defects (§13). The horizon-1 row is superseded by §13. The rows at horizons 5 and 20 and on the tokens-seen clock are superseded and have not been recomputed; the horizon-1 rerun does not restore their conclusions. The other rows are unaffected by the T-SKIRT defects. Their DriftIRT rows used an update with a fixed number of steps; solving that update to convergence changed no reading at horizon 1 on six models (§13) and was not rechecked at horizons 5 and 20.
+
 Two questions left open by §9. First, Workbook 2 set the bar from Sprint 5 to the recency-weighted item mean with its weight `rho` chosen on validation. `rho` 0.9 had been run as the BKT control on Oct 27, and DriftIRT had been compared once against a half-life-8 variant in the Oct 27 DriftIRT analysis; no model had been rescored against a bar chosen on validation at every horizon with archived tables. Second, T-SKIRT and DriftIRT can measure time in tokens seen instead of checkpoint index, and that had never been run. Everything is OLMo-2 7B on MMLU (Decision 6), walk-forward, train targets 0 to 55, validation 56 to 74, test 75 to 93. Selection uses the validation block only; test numbers are reported, never ranked. "±" is a bootstrap standard error over the 57 subjects (200 replicates); intervals are 95% paired cluster-bootstrap intervals. Tables: `docs/results/bar/`; figure: `docs/figures/bar_rescoring.png`; script: `scripts/analyze_bar.py`.
 
 **Headline.** On OLMo-2 MMLU at h=1, recency captures most of the improvement over the plain item mean; DriftIRT adds a reproducible 0.011 log-loss improvement with no demonstrated AUC difference, and its mechanism is unproven. ("Most": the `rho` 0.9 bar recovers 0.0582 of DriftIRT's 0.0694 test log-loss gain over the item mean, 84%; the half-life-8 control recovers 87%; `sensitivity_halflife8.csv`.)
@@ -773,6 +775,8 @@ Final tables and figure: `docs/results/transfer/`, copied unchanged on 2026-12-0
 
 ## 12. Earlier-cutoff robustness check of the h = 5 and h = 20 results (2026-11-16)
 
+**Note added 2026-12-03.** The T-SKIRT rows in this section came from a T-SKIRT fit with two numerical defects (§13). They are superseded and have not been recomputed; the horizon-1 rerun of §13 does not restore their conclusions. The other rows are unaffected by the T-SKIRT defects. Their DriftIRT rows used an update with a fixed number of steps; solving that update to convergence changed no reading at horizon 1 on six models (§13) and was not rechecked at horizons 5 and 20.
+
 Follow-up 1 of §10. Design, run record and full tables: `docs/superpowers/specs/2026-11-16-reselection.md`, `docs/results/reselection/`; code `scripts/reselect.py`, `scripts/analyze_reselection.py` (3 tests). Not yet committed.
 
 **What was done.** Every setting was re-chosen at horizon 1 on targets 36 to 54 (19 targets, declared before any score on that window was computed), from the stored grids, with a declared rule for extending a grid when the choice sits on its edge. With selection data ending at 54 and the earliest test origin at 55, no selection observation is later than a test forecast origin.
@@ -791,3 +795,61 @@ Follow-up 1 of §10. Design, run record and full tables: `docs/superpowers/specs
 **Reading.** DriftIRT's log-loss advantage over the bar persists at all three horizons, with no demonstrated AUC difference. T-SKIRT loses. The skill-anchored BKT shows no demonstrated log-loss difference. The extended Fluid-anchored BKT shows an h = 1 log-loss advantage whose interval narrowly excludes zero, with no demonstrated AUC advantage and no demonstrated difference at h = 5 and 20; this is exploratory.
 
 **Status of the labels.** This is an earlier-cutoff robustness check, not a clean forecast: the grids were shaped on targets 56 to 74, the test block had been examined, and the intervals are unadjusted. It removes one defect of the h = 5 and h = 20 tables of §10, settings chosen on a window later than some forecast origins. The h = 1 result of §10 remains the headline. The §10 rows for the earlier DriftIRT and Fluid-anchored BKT settings keep their original provenance and caveat, and the tokens-clock comparisons were not re-selected. A broader window (targets 2 to 54, declared as sensitivity only) selects different settings for the bar, DriftIRT and the skill-anchored BKT, and keeps `kappa` 1 for the Fluid anchor; no test comparison was run under that window's settings as a set.
+
+---
+
+## 13. Six-model comparison at horizon 1 (2026-11-20 to 2026-12-03)
+
+Follow-up to the Nov 16 advisor meeting (`meetings/2026-11-16-advisor.md`). Design, disclosures, run records and full tables: `docs/superpowers/specs/2026-11-20-six-model-comparison.md`, `docs/results/six_models/`; figure `docs/figures/six_models_h1.png`; code `scripts/analyze_six_models.py`, `scripts/plot_six_models.py`, `scripts/run_six_tskirt.sh`, `scripts/check_driftirt.py`, `scripts/check_recalibration.py`. Not yet committed.
+
+**What was done.** The horizon-1 walk-forward of §10 was run on all six Fluid models with intermediate checkpoints (OLMo-2 7B, OLMo-1 7B, Pythia 6.9B, Pythia 2.8B, Amber 7B, K2 65B), MMLU only. Each model has its own blocks: the last 20% of its checkpoints is the test block and the 20% before it the validation block. Each learner family has one grid, the same for all six models, and one setting per model is chosen on that model's validation block. Everything is exploratory and the intervals are unadjusted.
+
+**The two baselines, as agreed after the meeting.** "Baseline" is the item average with equal weights. "Baseline*" is the item average with recency weights, half-life 8 checkpoints. Both keep the one pseudo-observation of smoothing used all along (`alpha` = 1); rows without it (`alpha` = 0) are reported as a sensitivity check. Against them every log-loss reading of a learner row is the same (better, worse or no demonstrated difference), though the sizes change.
+
+**Numerical corrections made on the way.** T-SKIRT had two defects (spec §7). Its ability solver took 30 undamped steps without a convergence check; it is now a bracketed root solve. Its recalibration fit took a fixed number of undamped Newton steps and did not reach its optimum; it is now a damped Newton fit that is accepted only when two stationarity checks pass, and a run stops if one fit fails. DriftIRT's update was checked against the same update solved to convergence and recomputed with it; the selected settings did not change, test log-loss moved by at most 0.000003 and no reading changed (spec §10, §11).
+
+**Test-block log-loss.** DriftIRT and the two T-SKIRT rows at their selected settings.
+
+| Model       | Checkpoints | Baseline | Baseline* | DriftIRT | T-SKIRT | T-SKIRT, learned discrimination |
+| ----------- | ----------- | -------- | --------- | -------- | ------- | ------------------------------- |
+| OLMo-2 7B   | 94          | 0.3747   | 0.3146    | 0.3050   | 0.3462  | 0.3385                          |
+| OLMo-1 7B   | 83          | 0.4862   | 0.3414    | 0.3184   | 0.4393  | 0.4169                          |
+| Pythia 6.9B | 78          | 0.4217   | 0.3072    | 0.2843   | 0.4289  | 0.4175                          |
+| Pythia 2.8B | 78          | 0.4056   | 0.2998    | 0.2832   | 0.4108  | 0.4050                          |
+| Amber 7B    | 73          | 0.4504   | 0.3923    | 0.3928   | 0.4614  | 0.4656                          |
+| K2 65B      | 46          | 0.2836   | 0.2264    | 0.1931   | 0.2578  | 0.2465                          |
+
+**Paired differences from Baseline* on the test block (log-loss, 95% interval).** Negative means the row is better than Baseline*. "n.d." = no demonstrated difference.
+
+| Model       | DriftIRT − Baseline*             | T-SKIRT − Baseline*        | T-SKIRT, learned discrimination − Baseline* |
+| ----------- | -------------------------------- | -------------------------- | ------------------------------------------- |
+| OLMo-2 7B   | −0.0097 [−0.0127, −0.0062]       | +0.0315 [+0.0275, +0.0356] | +0.0239 [+0.0162, +0.0331]                  |
+| OLMo-1 7B   | −0.0230 [−0.0274, −0.0187]       | +0.0978 [+0.0888, +0.1099] | +0.0755 [+0.0639, +0.0887]                  |
+| Pythia 6.9B | −0.0228 [−0.0266, −0.0189]       | +0.1217 [+0.1091, +0.1339] | +0.1103 [+0.0983, +0.1220]                  |
+| Pythia 2.8B | −0.0167 [−0.0198, −0.0135]       | +0.1110 [+0.0938, +0.1247] | +0.1051 [+0.0868, +0.1197]                  |
+| Amber 7B    | +0.0005 [−0.0004, +0.0014], n.d. | +0.0692 [+0.0607, +0.0770] | +0.0733 [+0.0670, +0.0790]                  |
+| K2 65B      | −0.0332 [−0.0347, −0.0318]       | +0.0314 [+0.0211, +0.0439] | +0.0201 [+0.0072, +0.0358]                  |
+
+**Reading.**
+
+- Recency weighting is the largest step in every model: Baseline* is 0.057 to 0.145 below Baseline on test log-loss.
+- DriftIRT is below Baseline* on log-loss in five models and shows no demonstrated difference on Amber. Against the `alpha` = 0 version of Baseline* its advantage is 37% to 63% of the figure above in those five models.
+- T-SKIRT has higher log-loss and lower AUC than Baseline* in all six models, in both rows. Against the equal-weight Baseline the primary row is better on log-loss in OLMo-2, OLMo-1 and K2 and worse in the two Pythia models and Amber.
+- Among the learner families evaluated here, DriftIRT has lower test log-loss than Baseline* in five models; Amber shows no demonstrated difference, which is not the same as showing the two are equal. Why the two families differ is not established by this table.
+
+**Limits.**
+
+- Every selected setting, in every family and model, is at an end of its grid. The grids were fixed before the runs and not extended, so "selected" means best in the grid. For T-SKIRT the end reached is the weakest prior on the item offsets in the grid; what a weaker one would give is not known.
+- The learned-discrimination T-SKIRT fit is a stationary point reached from a zero start, not a global optimum.
+- Six models from four families with different checkpoint spacing: no ordering by size or family is claimed.
+- The test blocks are not untouched. The exposures are listed in spec §5 (among them: the T-SKIRT grid was settled after the six-model DriftIRT test results had been seen, and DriftIRT's test rows were scored twice because of the numerical correction).
+- BKT and DAS3H are not in the table yet.
+
+**Superseded.** The horizon-1 T-SKIRT figures for OLMo-2 in §10 and §12 (test log-loss 0.3745, 0.058 above the bar used then) came from the defective fit and are superseded by the OLMo-2 row above. The new comparison also places T-SKIRT above the recency-weighted baseline. Its reported gap is smaller, but the selected T-SKIRT configuration and the baseline definition changed as well, so this comparison does not isolate the solver corrections. The T-SKIRT rows at horizons 5 and 20, on the tokens-seen clock and in the reselection check have not been recomputed, and this run does not restore their conclusions.
+
+**Follow-ups.**
+
+1. BKT rows, including "BKT without recency" (Bhagyesh; grid proposal in spec §3.2).
+2. DAS3H definition and rows (Aniket).
+3. Tell the team and the advisor about the two T-SKIRT defects and the corrected result (wording in spec §12, statement of 2026-12-04).
+4. The T-SKIRT rows at horizons 5 and 20 are not being recomputed. The advisor's decision of 2026-11-16 keeps the comparison at horizon 1 for now (`meetings/2026-11-16-advisor.md`), so those rows stay marked as superseded.

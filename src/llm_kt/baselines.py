@@ -52,6 +52,8 @@ class ItemMean:
 
     def __init__(self, alpha: float = 1.0):
         self.alpha = alpha
+        if alpha != 1.0:  # the default keeps its historical name; other values are labelled
+            self.name = f"item_mean_a{alpha:g}"
 
     def predict(self, history: pd.DataFrame, target: pd.DataFrame, horizon: int = 1) -> np.ndarray:
         g = history.groupby("item_id")["correct"]
@@ -77,7 +79,7 @@ class ItemMeanEWMA:
             raise ValueError("rho must be in (0, 1]")
         self.rho = rho
         self.alpha = alpha
-        self.name = f"item_mean_ewma_r{rho:g}"
+        self.name = f"item_mean_ewma_r{rho:g}" + ("" if alpha == 1.0 else f"_a{alpha:g}")
 
     def predict(self, history: pd.DataFrame, target: pd.DataFrame, horizon: int = 1) -> np.ndarray:
         age = history["checkpoint_idx"].max() - history["checkpoint_idx"]

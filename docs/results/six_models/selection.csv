@@ -1,0 +1,145 @@
+model,family,predictor,n,log_loss,auc,chosen,edge
+olmo2-7b,DriftIRT,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,266798,0.320703314404607,0.9269063925025458,True,q_theta
+olmo2-7b,DriftIRT,drift_irt_qt0.01_qd0.01_pv1_fv0_zres,266798,0.3210381118170947,0.926850989243902,False,
+olmo2-7b,DriftIRT,drift_irt_qt0.03_qd0.01_pv1_fv0_zres,266798,0.32157696416706993,0.9267712642508859,False,q_theta
+olmo2-7b,DriftIRT,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,266798,0.3216488148340413,0.9266569563845051,False,"q_delta, q_theta"
+olmo2-7b,DriftIRT,drift_irt_qt0.01_qd0.03_pv1_fv0_zres,266798,0.3221148492426965,0.9266270582796776,False,q_delta
+olmo2-7b,DriftIRT,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,266798,0.3227511917604437,0.9265780166654692,False,"q_delta, q_theta"
+olmo2-7b,DriftIRT,drift_irt_qt0.003_qd0.003_pv1_fv0_zres,266798,0.32911524206775017,0.9240075120503208,False,"q_delta, q_theta"
+olmo2-7b,DriftIRT,drift_irt_qt0.01_qd0.003_pv1_fv0_zres,266798,0.3294144779382945,0.9239268402140848,False,q_delta
+olmo2-7b,DriftIRT,drift_irt_qt0.03_qd0.003_pv1_fv0_zres,266798,0.3299219902005712,0.9238128399088792,False,"q_delta, q_theta"
+olmo2-7b,T-SKIRT,tskirt_nu0.5_checkpoint_idx_recal_tau16,266798,0.3538705181600279,0.9127961565328628,True,tau
+olmo2-7b,T-SKIRT,tskirt_nu1_checkpoint_idx_recal_tau16,266798,0.35585655267442595,0.9122125064954122,False,"nu, tau"
+olmo2-7b,T-SKIRT,tskirt_nu0.5_checkpoint_idx_recal_tau8,266798,0.35599676859463764,0.9118652907861811,False,
+olmo2-7b,T-SKIRT,tskirt_nu1_checkpoint_idx_recal_tau8,266798,0.35825910686140194,0.9113341735666666,False,nu
+olmo2-7b,T-SKIRT,tskirt_nu0.5_checkpoint_idx_recal_tau4,266798,0.3624711791731122,0.9091791441667533,False,tau
+olmo2-7b,T-SKIRT,tskirt_nu1_checkpoint_idx_recal_tau4,266798,0.365352692685707,0.9086237766241425,False,"nu, tau"
+olmo2-7b,T-SKIRT,tskirt_nu0.25_checkpoint_idx_recal_tau16,266798,0.3676420706075568,0.9115982845590478,False,"nu, tau"
+olmo2-7b,T-SKIRT,tskirt_nu0.25_checkpoint_idx_recal_tau8,266798,0.3695475636569775,0.9106131277903652,False,nu
+olmo2-7b,T-SKIRT,tskirt_nu0.25_checkpoint_idx_recal_tau4,266798,0.3754613914378991,0.907677548852289,False,"nu, tau"
+olmo2-7b,"T-SKIRT, learned discrimination",tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5,266798,0.3461855782295776,0.9156699462196931,True,tau
+olmo2-7b,"T-SKIRT, learned discrimination",tskirt_nu0.5_checkpoint_idx_recal_tau2_taua0.5,266798,0.34958517608412676,0.9144304567481776,False,tau
+olmo2-7b,"T-SKIRT, learned discrimination",tskirt_nu1_checkpoint_idx_recal_tau4_taua0.5,266798,0.35490132891342774,0.9151756488566125,False,"nu, tau"
+olmo2-7b,"T-SKIRT, learned discrimination",tskirt_nu0.25_checkpoint_idx_recal_tau2_taua0.5,266798,0.3599135782441826,0.9114926212823647,False,"nu, tau"
+olmo2-7b,"T-SKIRT, learned discrimination",tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5,266798,0.35998250514183255,0.9121759464127587,False,"nu, tau"
+olmo2-7b,"T-SKIRT, learned discrimination",tskirt_nu1_checkpoint_idx_recal_tau2_taua0.5,266798,0.36211011905290763,0.9132743185376168,False,"nu, tau"
+olmo1-7b,DriftIRT,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,238714,0.3988087751792918,0.8822060142842552,True,"q_delta, q_theta"
+olmo1-7b,DriftIRT,drift_irt_qt0.01_qd0.03_pv1_fv0_zres,238714,0.399189870612678,0.8822621377400797,False,q_delta
+olmo1-7b,DriftIRT,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,238714,0.3998970751095231,0.8821607995142344,False,"q_delta, q_theta"
+olmo1-7b,DriftIRT,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,238714,0.4052662771346274,0.8802651793236572,False,q_theta
+olmo1-7b,DriftIRT,drift_irt_qt0.01_qd0.01_pv1_fv0_zres,238714,0.4055646772311001,0.8802239528570913,False,
+olmo1-7b,DriftIRT,drift_irt_qt0.03_qd0.01_pv1_fv0_zres,238714,0.40621298548875995,0.8800757402465077,False,q_theta
+olmo1-7b,DriftIRT,drift_irt_qt0.003_qd0.003_pv1_fv0_zres,238714,0.4244851800740275,0.8728555115961452,False,"q_delta, q_theta"
+olmo1-7b,DriftIRT,drift_irt_qt0.01_qd0.003_pv1_fv0_zres,238714,0.42476612776017225,0.8727616592799732,False,q_delta
+olmo1-7b,DriftIRT,drift_irt_qt0.03_qd0.003_pv1_fv0_zres,238714,0.42539890758890114,0.8725827969698686,False,"q_delta, q_theta"
+olmo1-7b,T-SKIRT,tskirt_nu0.5_checkpoint_idx_recal_tau16,238714,0.5034783913772486,0.8390878803722087,True,tau
+olmo1-7b,T-SKIRT,tskirt_nu0.5_checkpoint_idx_recal_tau8,238714,0.505183922943589,0.837260301366624,False,
+olmo1-7b,T-SKIRT,tskirt_nu1_checkpoint_idx_recal_tau16,238714,0.5091764966403193,0.8359818167809642,False,"nu, tau"
+olmo1-7b,T-SKIRT,tskirt_nu0.5_checkpoint_idx_recal_tau4,238714,0.5101631446490349,0.832019786565529,False,tau
+olmo1-7b,T-SKIRT,tskirt_nu1_checkpoint_idx_recal_tau8,238714,0.5113322349350721,0.8338430143096769,False,nu
+olmo1-7b,T-SKIRT,tskirt_nu0.25_checkpoint_idx_recal_tau16,238714,0.5132741876946596,0.8377592774117357,False,"nu, tau"
+olmo1-7b,T-SKIRT,tskirt_nu0.25_checkpoint_idx_recal_tau8,238714,0.5147086105164391,0.8360794822741205,False,nu
+olmo1-7b,T-SKIRT,tskirt_nu1_checkpoint_idx_recal_tau4,238714,0.5172995224370297,0.8279254287104316,False,"nu, tau"
+olmo1-7b,T-SKIRT,tskirt_nu0.25_checkpoint_idx_recal_tau4,238714,0.5190185464220105,0.8310611175146886,False,"nu, tau"
+olmo1-7b,"T-SKIRT, learned discrimination",tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5,238714,0.49283051091935703,0.8380548801068325,True,tau
+olmo1-7b,"T-SKIRT, learned discrimination",tskirt_nu0.5_checkpoint_idx_recal_tau2_taua0.5,238714,0.5002894842521206,0.8330322598388398,False,tau
+olmo1-7b,"T-SKIRT, learned discrimination",tskirt_nu1_checkpoint_idx_recal_tau4_taua0.5,238714,0.503323135471738,0.835094965190919,False,"nu, tau"
+olmo1-7b,"T-SKIRT, learned discrimination",tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5,238714,0.5048202305941496,0.8351689492257506,False,"nu, tau"
+olmo1-7b,"T-SKIRT, learned discrimination",tskirt_nu0.25_checkpoint_idx_recal_tau2_taua0.5,238714,0.5086529131428343,0.8312694278302506,False,"nu, tau"
+olmo1-7b,"T-SKIRT, learned discrimination",tskirt_nu1_checkpoint_idx_recal_tau2_taua0.5,238714,0.5156579108689029,0.828865903361992,False,"nu, tau"
+pythia-7b,DriftIRT,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,224672,0.3958115809598007,0.864658177734037,True,"q_delta, q_theta"
+pythia-7b,DriftIRT,drift_irt_qt0.01_qd0.03_pv1_fv0_zres,224672,0.3966949539142806,0.864512903899823,False,q_delta
+pythia-7b,DriftIRT,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,224672,0.3977965939208091,0.8642043111492926,False,"q_delta, q_theta"
+pythia-7b,DriftIRT,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,224672,0.4003832521147453,0.8585497167850593,False,q_theta
+pythia-7b,DriftIRT,drift_irt_qt0.01_qd0.01_pv1_fv0_zres,224672,0.40111885682669074,0.8582892160675553,False,
+pythia-7b,DriftIRT,drift_irt_qt0.03_qd0.01_pv1_fv0_zres,224672,0.4020579047179095,0.8579006601550916,False,q_theta
+pythia-7b,DriftIRT,drift_irt_qt0.003_qd0.003_pv1_fv0_zres,224672,0.41722801818919597,0.8445096935467502,False,"q_delta, q_theta"
+pythia-7b,DriftIRT,drift_irt_qt0.01_qd0.003_pv1_fv0_zres,224672,0.41788881491722074,0.8441831386979909,False,q_delta
+pythia-7b,DriftIRT,drift_irt_qt0.03_qd0.003_pv1_fv0_zres,224672,0.4187400584539857,0.8437227866951793,False,"q_delta, q_theta"
+pythia-7b,T-SKIRT,tskirt_nu0.25_checkpoint_idx_recal_tau16,224672,0.4571649723183819,0.8041043210384874,True,"nu, tau"
+pythia-7b,T-SKIRT,tskirt_nu0.25_checkpoint_idx_recal_tau8,224672,0.45855187271516795,0.8025286441371754,False,nu
+pythia-7b,T-SKIRT,tskirt_nu0.25_checkpoint_idx_recal_tau4,224672,0.46332086869805067,0.7975688910368499,False,"nu, tau"
+pythia-7b,T-SKIRT,tskirt_nu0.5_checkpoint_idx_recal_tau16,224672,0.47120583705903873,0.7947386303209008,False,tau
+pythia-7b,T-SKIRT,tskirt_nu0.5_checkpoint_idx_recal_tau8,224672,0.47276556692546934,0.7923711408157357,False,
+pythia-7b,T-SKIRT,tskirt_nu0.5_checkpoint_idx_recal_tau4,224672,0.47799819176572733,0.7855816893404914,False,tau
+pythia-7b,T-SKIRT,tskirt_nu1_checkpoint_idx_recal_tau16,224672,0.5017864875171643,0.7831499385304463,False,"nu, tau"
+pythia-7b,T-SKIRT,tskirt_nu1_checkpoint_idx_recal_tau8,224672,0.5037818388923461,0.7797878645971388,False,nu
+pythia-7b,T-SKIRT,tskirt_nu1_checkpoint_idx_recal_tau4,224672,0.5098059803554863,0.7710134634887513,False,"nu, tau"
+pythia-7b,"T-SKIRT, learned discrimination",tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5,224672,0.45666652441358857,0.809268222314902,True,"nu, tau"
+pythia-7b,"T-SKIRT, learned discrimination",tskirt_nu0.25_checkpoint_idx_recal_tau2_taua0.5,224672,0.4633456185314204,0.8044828630679559,False,"nu, tau"
+pythia-7b,"T-SKIRT, learned discrimination",tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5,224672,0.47514889136593075,0.8025720898824718,False,tau
+pythia-7b,"T-SKIRT, learned discrimination",tskirt_nu0.5_checkpoint_idx_recal_tau2_taua0.5,224672,0.4850241308806529,0.7960412024744838,False,tau
+pythia-7b,"T-SKIRT, learned discrimination",tskirt_nu1_checkpoint_idx_recal_tau4_taua0.5,224672,0.5096710422266248,0.7954941435983583,False,"nu, tau"
+pythia-7b,"T-SKIRT, learned discrimination",tskirt_nu1_checkpoint_idx_recal_tau2_taua0.5,224672,0.5223253669464091,0.7895792455007121,False,"nu, tau"
+pythia-3b,DriftIRT,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,224672,0.4007344189639469,0.8504662797958531,True,"q_delta, q_theta"
+pythia-3b,DriftIRT,drift_irt_qt0.01_qd0.03_pv1_fv0_zres,224672,0.4014786109965902,0.8500270156555254,False,q_delta
+pythia-3b,DriftIRT,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,224672,0.4026251987820114,0.8494927785270052,False,"q_delta, q_theta"
+pythia-3b,DriftIRT,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,224672,0.414407853714127,0.8400048964833297,False,q_theta
+pythia-3b,DriftIRT,drift_irt_qt0.01_qd0.01_pv1_fv0_zres,224672,0.41504678818988444,0.8394443652467747,False,
+pythia-3b,DriftIRT,drift_irt_qt0.03_qd0.01_pv1_fv0_zres,224672,0.41608728147813706,0.8387343137928677,False,q_theta
+pythia-3b,DriftIRT,drift_irt_qt0.003_qd0.003_pv1_fv0_zres,224672,0.4388056863126228,0.8178481942543205,False,"q_delta, q_theta"
+pythia-3b,DriftIRT,drift_irt_qt0.01_qd0.003_pv1_fv0_zres,224672,0.4394047571512356,0.8171315574688173,False,q_delta
+pythia-3b,DriftIRT,drift_irt_qt0.03_qd0.003_pv1_fv0_zres,224672,0.44040276290797176,0.8162431937872149,False,"q_delta, q_theta"
+pythia-3b,T-SKIRT,tskirt_nu0.25_checkpoint_idx_recal_tau16,224672,0.48723201543800193,0.7598627535106842,True,"nu, tau"
+pythia-3b,T-SKIRT,tskirt_nu0.25_checkpoint_idx_recal_tau8,224672,0.48836660072785115,0.7578620883861041,False,nu
+pythia-3b,T-SKIRT,tskirt_nu0.25_checkpoint_idx_recal_tau4,224672,0.4920209181693896,0.7525826953560207,False,"nu, tau"
+pythia-3b,T-SKIRT,tskirt_nu0.5_checkpoint_idx_recal_tau16,224672,0.5011002433719077,0.7496029508212583,False,tau
+pythia-3b,T-SKIRT,tskirt_nu0.5_checkpoint_idx_recal_tau8,224672,0.5024023312180996,0.7471544550539282,False,
+pythia-3b,T-SKIRT,tskirt_nu0.5_checkpoint_idx_recal_tau4,224672,0.5064621383450743,0.7405691066297645,False,tau
+pythia-3b,T-SKIRT,tskirt_nu1_checkpoint_idx_recal_tau16,224672,0.5277698389689606,0.7401888709408343,False,"nu, tau"
+pythia-3b,T-SKIRT,tskirt_nu1_checkpoint_idx_recal_tau8,224672,0.5293619380835968,0.7370854508875561,False,nu
+pythia-3b,T-SKIRT,tskirt_nu1_checkpoint_idx_recal_tau4,224672,0.5339999084830634,0.7294894116722427,False,"nu, tau"
+pythia-3b,"T-SKIRT, learned discrimination",tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5,224672,0.4843802585731836,0.7629643701738738,True,"nu, tau"
+pythia-3b,"T-SKIRT, learned discrimination",tskirt_nu0.25_checkpoint_idx_recal_tau2_taua0.5,224672,0.49122614795209407,0.7555111759788691,False,"nu, tau"
+pythia-3b,"T-SKIRT, learned discrimination",tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5,224672,0.49945613438150843,0.7565560436606692,False,tau
+pythia-3b,"T-SKIRT, learned discrimination",tskirt_nu0.5_checkpoint_idx_recal_tau2_taua0.5,224672,0.5094821054811817,0.7474009014540318,False,tau
+pythia-3b,"T-SKIRT, learned discrimination",tskirt_nu1_checkpoint_idx_recal_tau4_taua0.5,224672,0.5274449516646432,0.7521746786518226,False,"nu, tau"
+pythia-3b,"T-SKIRT, learned discrimination",tskirt_nu1_checkpoint_idx_recal_tau2_taua0.5,224672,0.5385921093087862,0.7441639351900935,False,"nu, tau"
+amber-7b,DriftIRT,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,210630,0.42982034848379735,0.8259005472690839,True,q_theta
+amber-7b,DriftIRT,drift_irt_qt0.01_qd0.01_pv1_fv0_zres,210630,0.43015457850769045,0.8256665030143999,False,
+amber-7b,DriftIRT,drift_irt_qt0.03_qd0.01_pv1_fv0_zres,210630,0.43073869298483314,0.8253092423145446,False,q_theta
+amber-7b,DriftIRT,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,210630,0.43075304521645874,0.8258341533907089,False,"q_delta, q_theta"
+amber-7b,DriftIRT,drift_irt_qt0.01_qd0.03_pv1_fv0_zres,210630,0.43116750846853585,0.8256117885834067,False,q_delta
+amber-7b,DriftIRT,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,210630,0.43183862132073136,0.8253166615814497,False,"q_delta, q_theta"
+amber-7b,DriftIRT,drift_irt_qt0.003_qd0.003_pv1_fv0_zres,210630,0.439070009912574,0.8193654355160758,False,"q_delta, q_theta"
+amber-7b,DriftIRT,drift_irt_qt0.01_qd0.003_pv1_fv0_zres,210630,0.43937592010708715,0.8190664320329962,False,q_delta
+amber-7b,DriftIRT,drift_irt_qt0.03_qd0.003_pv1_fv0_zres,210630,0.43992016553791147,0.8185980785702113,False,"q_delta, q_theta"
+amber-7b,T-SKIRT,tskirt_nu0.25_checkpoint_idx_recal_tau16,210630,0.4667229600177313,0.7962344259828729,True,"nu, tau"
+amber-7b,T-SKIRT,tskirt_nu0.25_checkpoint_idx_recal_tau8,210630,0.4679467187925157,0.7936499276415189,False,nu
+amber-7b,T-SKIRT,tskirt_nu0.25_checkpoint_idx_recal_tau4,210630,0.47324422905449803,0.7865541136382995,False,"nu, tau"
+amber-7b,T-SKIRT,tskirt_nu0.5_checkpoint_idx_recal_tau16,210630,0.47715977552692024,0.7903567004757278,False,tau
+amber-7b,T-SKIRT,tskirt_nu0.5_checkpoint_idx_recal_tau8,210630,0.47886288192305804,0.7868313378164642,False,
+amber-7b,T-SKIRT,tskirt_nu0.5_checkpoint_idx_recal_tau4,210630,0.48511947247007986,0.7775912422823902,False,tau
+amber-7b,T-SKIRT,tskirt_nu1_checkpoint_idx_recal_tau16,210630,0.49972511823513815,0.7820818539089803,False,"nu, tau"
+amber-7b,T-SKIRT,tskirt_nu1_checkpoint_idx_recal_tau8,210630,0.5025965216932126,0.7769814374598405,False,nu
+amber-7b,T-SKIRT,tskirt_nu1_checkpoint_idx_recal_tau4,210630,0.5106541504107085,0.7647926145150059,False,"nu, tau"
+amber-7b,"T-SKIRT, learned discrimination",tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5,210630,0.46899912662892007,0.792028921480602,True,"nu, tau"
+amber-7b,"T-SKIRT, learned discrimination",tskirt_nu0.25_checkpoint_idx_recal_tau2_taua0.5,210630,0.4720801829750881,0.7889409840507912,False,"nu, tau"
+amber-7b,"T-SKIRT, learned discrimination",tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5,210630,0.4832038084206222,0.783712498354845,False,tau
+amber-7b,"T-SKIRT, learned discrimination",tskirt_nu0.5_checkpoint_idx_recal_tau2_taua0.5,210630,0.48886079516036,0.7799487840372706,False,tau
+amber-7b,"T-SKIRT, learned discrimination",tskirt_nu1_checkpoint_idx_recal_tau4_taua0.5,210630,0.5095009516697661,0.7752543444146843,False,"nu, tau"
+amber-7b,"T-SKIRT, learned discrimination",tskirt_nu1_checkpoint_idx_recal_tau2_taua0.5,210630,0.51872048796815,0.7726080679917341,False,"nu, tau"
+k2-65b,DriftIRT,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,140420,0.25830127359094784,0.9524489924987974,True,"q_delta, q_theta"
+k2-65b,DriftIRT,drift_irt_qt0.01_qd0.03_pv1_fv0_zres,140420,0.25831746172369285,0.9524714284261886,False,q_delta
+k2-65b,DriftIRT,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,140420,0.2589677979835664,0.9524646814803145,False,"q_delta, q_theta"
+k2-65b,DriftIRT,drift_irt_qt0.03_qd0.01_pv1_fv0_zres,140420,0.2714984077554318,0.948315959877113,False,q_theta
+k2-65b,DriftIRT,drift_irt_qt0.01_qd0.01_pv1_fv0_zres,140420,0.271643333549723,0.9483163179411425,False,
+k2-65b,DriftIRT,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,140420,0.27269590531985183,0.9482715001838307,False,q_theta
+k2-65b,DriftIRT,drift_irt_qt0.03_qd0.003_pv1_fv0_zres,140420,0.2855272193170418,0.942767571466539,False,"q_delta, q_theta"
+k2-65b,DriftIRT,drift_irt_qt0.01_qd0.003_pv1_fv0_zres,140420,0.2857246402798664,0.9427764792709791,False,q_delta
+k2-65b,DriftIRT,drift_irt_qt0.003_qd0.003_pv1_fv0_zres,140420,0.28701289038678796,0.9427337172653184,False,"q_delta, q_theta"
+k2-65b,T-SKIRT,tskirt_nu1_checkpoint_idx_recal_tau16,140420,0.3126820344172169,0.9338856810860925,True,"nu, tau"
+k2-65b,T-SKIRT,tskirt_nu1_checkpoint_idx_recal_tau8,140420,0.31335026422977347,0.9325979560068558,False,nu
+k2-65b,T-SKIRT,tskirt_nu0.5_checkpoint_idx_recal_tau8,140420,0.32102588750571354,0.9320797670685113,False,
+k2-65b,T-SKIRT,tskirt_nu0.5_checkpoint_idx_recal_tau16,140420,0.3217492699961161,0.9334628572101489,False,tau
+k2-65b,T-SKIRT,tskirt_nu1_checkpoint_idx_recal_tau4,140420,0.32262079741206495,0.9291979835118945,False,"nu, tau"
+k2-65b,T-SKIRT,tskirt_nu0.5_checkpoint_idx_recal_tau4,140420,0.3278303073189717,0.9284302628833667,False,tau
+k2-65b,T-SKIRT,tskirt_nu0.25_checkpoint_idx_recal_tau8,140420,0.3306071550004254,0.9311253123361782,False,nu
+k2-65b,T-SKIRT,tskirt_nu0.25_checkpoint_idx_recal_tau16,140420,0.3312553271268791,0.9325977201821053,False,"nu, tau"
+k2-65b,T-SKIRT,tskirt_nu0.25_checkpoint_idx_recal_tau4,140420,0.33708050875151657,0.9271328729494798,False,"nu, tau"
+k2-65b,"T-SKIRT, learned discrimination",tskirt_nu1_checkpoint_idx_recal_tau4_taua0.5,140420,0.3054373198682883,0.9368789330170081,True,"nu, tau"
+k2-65b,"T-SKIRT, learned discrimination",tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5,140420,0.3128243724325764,0.9349126674351426,False,tau
+k2-65b,"T-SKIRT, learned discrimination",tskirt_nu1_checkpoint_idx_recal_tau2_taua0.5,140420,0.31426120323228096,0.9345833013468097,False,"nu, tau"
+k2-65b,"T-SKIRT, learned discrimination",tskirt_nu0.5_checkpoint_idx_recal_tau2_taua0.5,140420,0.31549628748383657,0.9331210301903526,False,tau
+k2-65b,"T-SKIRT, learned discrimination",tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5,140420,0.3265377736188818,0.9322154967368206,False,"nu, tau"
+k2-65b,"T-SKIRT, learned discrimination",tskirt_nu0.25_checkpoint_idx_recal_tau2_taua0.5,140420,0.32744232420943287,0.9303712532715009,False,"nu, tau"

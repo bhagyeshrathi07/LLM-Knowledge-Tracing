@@ -1,0 +1,506 @@
+Six-model comparison, MMLU, horizon 1 (docs/superpowers/specs/2026-11-20-six-model-comparison.md)
+Families in this run: DriftIRT, T-SKIRT, T-SKIRT, learned discrimination. Not in this table yet (spec §3.2): BKT, DAS3H.
+Exploratory; unadjusted 95% intervals (subject bootstrap, 2000 replicates, seed 0). Log-loss differences: negative favours a.
+Completeness and procedure gates passed for all six models.
+
+Selection on the validation block (lowest log-loss per model and family; edge = dials at a grid end)
+                                                                                 predictor  log_loss              edge
+model     family                                                                                                      
+olmo2-7b  DriftIRT                                   drift_irt_qt0.003_qd0.01_pv1_fv0_zres    0.3207           q_theta
+          T-SKIRT                                  tskirt_nu0.5_checkpoint_idx_recal_tau16    0.3539               tau
+          T-SKIRT, learned discrimination   tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5    0.3462               tau
+olmo1-7b  DriftIRT                                   drift_irt_qt0.003_qd0.03_pv1_fv0_zres    0.3988  q_delta, q_theta
+          T-SKIRT                                  tskirt_nu0.5_checkpoint_idx_recal_tau16    0.5035               tau
+          T-SKIRT, learned discrimination   tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5    0.4928               tau
+pythia-7b DriftIRT                                   drift_irt_qt0.003_qd0.03_pv1_fv0_zres    0.3958  q_delta, q_theta
+          T-SKIRT                                 tskirt_nu0.25_checkpoint_idx_recal_tau16    0.4572           nu, tau
+          T-SKIRT, learned discrimination  tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5    0.4567           nu, tau
+pythia-3b DriftIRT                                   drift_irt_qt0.003_qd0.03_pv1_fv0_zres    0.4007  q_delta, q_theta
+          T-SKIRT                                 tskirt_nu0.25_checkpoint_idx_recal_tau16    0.4872           nu, tau
+          T-SKIRT, learned discrimination  tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5    0.4844           nu, tau
+amber-7b  DriftIRT                                   drift_irt_qt0.003_qd0.01_pv1_fv0_zres    0.4298           q_theta
+          T-SKIRT                                 tskirt_nu0.25_checkpoint_idx_recal_tau16    0.4667           nu, tau
+          T-SKIRT, learned discrimination  tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5    0.4690           nu, tau
+k2-65b    DriftIRT                                    drift_irt_qt0.03_qd0.03_pv1_fv0_zres    0.2583  q_delta, q_theta
+          T-SKIRT                                    tskirt_nu1_checkpoint_idx_recal_tau16    0.3127           nu, tau
+          T-SKIRT, learned discrimination     tskirt_nu1_checkpoint_idx_recal_tau4_taua0.5    0.3054           nu, tau
+
+====================================================================================================
+olmo2-7b: 94 checkpoints; scored targets by block {'test': (75, 93), 'train': (2, 55), 'val': (56, 74)}
+====================================================================================================
+                                                           n  log_loss  log_loss_se     auc  auc_se
+block predictor                                                                                    
+val   item_mean                                       266798    0.3859       0.0097  0.9116  0.0043
+      item_mean_a0                                    266798    0.3849       0.0100  0.9116  0.0045
+      item_mean_ewma_r0.917004                        266798    0.3312       0.0126  0.9270  0.0042
+      item_mean_ewma_r0.917004_a0                     266798    0.3235       0.0142  0.9270  0.0042
+      drift_irt_qt0.003_qd0.01_pv1_fv0_zres           266798    0.3207       0.0139  0.9269  0.0042
+      tskirt_nu0.5_checkpoint_idx_recal_tau16         266798    0.3539       0.0131  0.9128  0.0044
+      tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5  266798    0.3462       0.0138  0.9157  0.0048
+test  item_mean                                       266798    0.3747       0.0145  0.9157  0.0055
+      item_mean_a0                                    266798    0.3744       0.0149  0.9157  0.0056
+      item_mean_ewma_r0.917004                        266798    0.3146       0.0183  0.9336  0.0055
+      item_mean_ewma_r0.917004_a0                     266798    0.3089       0.0208  0.9336  0.0056
+      drift_irt_qt0.003_qd0.01_pv1_fv0_zres           266798    0.3050       0.0202  0.9335  0.0055
+      tskirt_nu0.5_checkpoint_idx_recal_tau16         266798    0.3462       0.0192  0.9163  0.0057
+      tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5  266798    0.3385       0.0227  0.9212  0.0061
+
+test block, paired differences a minus b
+                                                                                                                                                            diff      se  ci_low  ci_high  n_slices                     reading
+kind                                                                 a                                              b                           metric                                                                         
+DriftIRT minus Baseline*                                             drift_irt_qt0.003_qd0.01_pv1_fv0_zres          item_mean_ewma_r0.917004    log_loss -0.0097  0.0017 -0.0127  -0.0062      1083                    a better
+                                                                                                                                                auc      -0.0001  0.0001 -0.0003   0.0001      1083  no demonstrated difference
+DriftIRT minus Baseline                                              drift_irt_qt0.003_qd0.01_pv1_fv0_zres          item_mean                   log_loss -0.0698  0.0062 -0.0797  -0.0568      1083                    a better
+                                                                                                                                                auc       0.0177  0.0009  0.0160   0.0195      1083                    a better
+T-SKIRT minus Baseline*                                              tskirt_nu0.5_checkpoint_idx_recal_tau16        item_mean_ewma_r0.917004    log_loss  0.0315  0.0021  0.0275   0.0356      1083                    b better
+                                                                                                                                                auc      -0.0173  0.0010 -0.0193  -0.0155      1083                    b better
+T-SKIRT minus Baseline                                               tskirt_nu0.5_checkpoint_idx_recal_tau16        item_mean                   log_loss -0.0286  0.0052 -0.0381  -0.0182      1083                    a better
+                                                                                                                                                auc       0.0005  0.0004 -0.0003   0.0013      1083  no demonstrated difference
+T-SKIRT, learned discrimination minus Baseline*                      tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5 item_mean_ewma_r0.917004    log_loss  0.0239  0.0044  0.0162   0.0331      1083                    b better
+                                                                                                                                                auc      -0.0124  0.0010 -0.0146  -0.0106      1083                    b better
+T-SKIRT, learned discrimination minus Baseline                       tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5 item_mean                   log_loss -0.0362  0.0088 -0.0508  -0.0179      1083                    a better
+                                                                                                                                                auc       0.0054  0.0007  0.0040   0.0067      1083                    a better
+Baseline* minus Baseline                                             item_mean_ewma_r0.917004                       item_mean                   log_loss -0.0601  0.0047 -0.0676  -0.0504      1083                    a better
+                                                                                                                                                auc       0.0179  0.0009  0.0161   0.0197      1083                    a better
+Baseline alpha=0 minus Baseline                                      item_mean_a0                                   item_mean                   log_loss -0.0004  0.0005 -0.0012   0.0006      1083  no demonstrated difference
+                                                                                                                                                auc       0.0000  0.0000  0.0000   0.0000      1083  no demonstrated difference
+Baseline* alpha=0 minus Baseline*                                    item_mean_ewma_r0.917004_a0                    item_mean_ewma_r0.917004    log_loss -0.0057  0.0023 -0.0097  -0.0007      1083                    a better
+                                                                                                                                                auc       0.0000  0.0000  0.0000   0.0000      1083  no demonstrated difference
+sensitivity: DriftIRT minus Baseline* alpha=0                        drift_irt_qt0.003_qd0.01_pv1_fv0_zres          item_mean_ewma_r0.917004_a0 log_loss -0.0040  0.0008 -0.0056  -0.0026      1083                    a better
+                                                                                                                                                auc      -0.0001  0.0001 -0.0003   0.0001      1083  no demonstrated difference
+sensitivity: DriftIRT minus Baseline alpha=0                         drift_irt_qt0.003_qd0.01_pv1_fv0_zres          item_mean_a0                log_loss -0.0694  0.0061 -0.0790  -0.0567      1083                    a better
+                                                                                                                                                auc       0.0177  0.0009  0.0160   0.0195      1083                    a better
+sensitivity: T-SKIRT minus Baseline* alpha=0                         tskirt_nu0.5_checkpoint_idx_recal_tau16        item_mean_ewma_r0.917004_a0 log_loss  0.0372  0.0027  0.0314   0.0416      1083                    b better
+                                                                                                                                                auc      -0.0173  0.0010 -0.0193  -0.0155      1083                    b better
+sensitivity: T-SKIRT minus Baseline alpha=0                          tskirt_nu0.5_checkpoint_idx_recal_tau16        item_mean_a0                log_loss -0.0282  0.0050 -0.0374  -0.0183      1083                    a better
+                                                                                                                                                auc       0.0005  0.0004 -0.0003   0.0013      1083  no demonstrated difference
+sensitivity: T-SKIRT, learned discrimination minus Baseline* alpha=0 tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5 item_mean_ewma_r0.917004_a0 log_loss  0.0296  0.0023  0.0252   0.0341      1083                    b better
+                                                                                                                                                auc      -0.0124  0.0010 -0.0146  -0.0106      1083                    b better
+sensitivity: T-SKIRT, learned discrimination minus Baseline alpha=0  tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5 item_mean_a0                log_loss -0.0358  0.0086 -0.0501  -0.0180      1083                    a better
+                                                                                                                                                auc       0.0054  0.0007  0.0040   0.0067      1083                    a better
+
+====================================================================================================
+olmo1-7b: 83 checkpoints; scored targets by block {'test': (66, 82), 'train': (2, 48), 'val': (49, 65)}
+====================================================================================================
+                                                           n  log_loss  log_loss_se     auc  auc_se
+block predictor                                                                                    
+val   item_mean                                       238714    0.5362       0.0053  0.8381  0.0080
+      item_mean_a0                                    238714    0.5354       0.0055  0.8381  0.0082
+      item_mean_ewma_r0.917004                        238714    0.4201       0.0050  0.8799  0.0055
+      item_mean_ewma_r0.917004_a0                     238714    0.4127       0.0060  0.8799  0.0056
+      drift_irt_qt0.003_qd0.03_pv1_fv0_zres           238714    0.3988       0.0069  0.8822  0.0057
+      tskirt_nu0.5_checkpoint_idx_recal_tau16         238714    0.5035       0.0064  0.8391  0.0090
+      tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5  238714    0.4928       0.0107  0.8381  0.0102
+test  item_mean                                       238714    0.4862       0.0060  0.8830  0.0054
+      item_mean_a0                                    238714    0.4845       0.0061  0.8830  0.0056
+      item_mean_ewma_r0.917004                        238714    0.3414       0.0068  0.9221  0.0043
+      item_mean_ewma_r0.917004_a0                     238714    0.3292       0.0074  0.9221  0.0042
+      drift_irt_qt0.003_qd0.03_pv1_fv0_zres           238714    0.3184       0.0080  0.9236  0.0044
+      tskirt_nu0.5_checkpoint_idx_recal_tau16         238714    0.4393       0.0076  0.8840  0.0062
+      tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5  238714    0.4169       0.0093  0.8854  0.0074
+
+test block, paired differences a minus b
+                                                                                                                                                            diff      se  ci_low  ci_high  n_slices                     reading
+kind                                                                 a                                              b                           metric                                                                         
+DriftIRT minus Baseline*                                             drift_irt_qt0.003_qd0.03_pv1_fv0_zres          item_mean_ewma_r0.917004    log_loss -0.0230  0.0022 -0.0274  -0.0187       969                    a better
+                                                                                                                                                auc       0.0015  0.0002  0.0011   0.0019       969                    a better
+DriftIRT minus Baseline                                              drift_irt_qt0.003_qd0.03_pv1_fv0_zres          item_mean                   log_loss -0.1678  0.0089 -0.1849  -0.1506       969                    a better
+                                                                                                                                                auc       0.0406  0.0023  0.0364   0.0451       969                    a better
+T-SKIRT minus Baseline*                                              tskirt_nu0.5_checkpoint_idx_recal_tau16        item_mean_ewma_r0.917004    log_loss  0.0978  0.0056  0.0888   0.1099       969                    b better
+                                                                                                                                                auc      -0.0381  0.0027 -0.0437  -0.0333       969                    b better
+T-SKIRT minus Baseline                                               tskirt_nu0.5_checkpoint_idx_recal_tau16        item_mean                   log_loss -0.0469  0.0088 -0.0643  -0.0301       969                    a better
+                                                                                                                                                auc       0.0010  0.0010 -0.0010   0.0029       969  no demonstrated difference
+T-SKIRT, learned discrimination minus Baseline*                      tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5 item_mean_ewma_r0.917004    log_loss  0.0755  0.0065  0.0639   0.0887       969                    b better
+                                                                                                                                                auc      -0.0367  0.0037 -0.0443  -0.0302       969                    b better
+T-SKIRT, learned discrimination minus Baseline                       tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5 item_mean                   log_loss -0.0693  0.0108 -0.0905  -0.0487       969                    a better
+                                                                                                                                                auc       0.0024  0.0023 -0.0023   0.0066       969  no demonstrated difference
+Baseline* minus Baseline                                             item_mean_ewma_r0.917004                       item_mean                   log_loss -0.1448  0.0071 -0.1590  -0.1310       969                    a better
+                                                                                                                                                auc       0.0391  0.0022  0.0350   0.0435       969                    a better
+Baseline alpha=0 minus Baseline                                      item_mean_a0                                   item_mean                   log_loss -0.0017  0.0002 -0.0020  -0.0014       969                    a better
+                                                                                                                                                auc       0.0000  0.0000  0.0000   0.0000       969  no demonstrated difference
+Baseline* alpha=0 minus Baseline*                                    item_mean_ewma_r0.917004_a0                    item_mean_ewma_r0.917004    log_loss -0.0122  0.0014 -0.0148  -0.0093       969                    a better
+                                                                                                                                                auc       0.0000  0.0000  0.0000   0.0000       969  no demonstrated difference
+sensitivity: DriftIRT minus Baseline* alpha=0                        drift_irt_qt0.003_qd0.03_pv1_fv0_zres          item_mean_ewma_r0.917004_a0 log_loss -0.0108  0.0011 -0.0129  -0.0088       969                    a better
+                                                                                                                                                auc       0.0015  0.0002  0.0011   0.0019       969                    a better
+sensitivity: DriftIRT minus Baseline alpha=0                         drift_irt_qt0.003_qd0.03_pv1_fv0_zres          item_mean_a0                log_loss -0.1660  0.0088 -0.1830  -0.1490       969                    a better
+                                                                                                                                                auc       0.0406  0.0023  0.0364   0.0451       969                    a better
+sensitivity: T-SKIRT minus Baseline* alpha=0                         tskirt_nu0.5_checkpoint_idx_recal_tau16        item_mean_ewma_r0.917004_a0 log_loss  0.1101  0.0047  0.1020   0.1200       969                    b better
+                                                                                                                                                auc      -0.0381  0.0027 -0.0437  -0.0333       969                    b better
+sensitivity: T-SKIRT minus Baseline alpha=0                          tskirt_nu0.5_checkpoint_idx_recal_tau16        item_mean_a0                log_loss -0.0452  0.0087 -0.0625  -0.0286       969                    a better
+                                                                                                                                                auc       0.0010  0.0010 -0.0010   0.0029       969  no demonstrated difference
+sensitivity: T-SKIRT, learned discrimination minus Baseline* alpha=0 tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5 item_mean_ewma_r0.917004_a0 log_loss  0.0877  0.0053  0.0781   0.0987       969                    b better
+                                                                                                                                                auc      -0.0367  0.0037 -0.0443  -0.0302       969                    b better
+sensitivity: T-SKIRT, learned discrimination minus Baseline alpha=0  tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5 item_mean_a0                log_loss -0.0676  0.0107 -0.0885  -0.0472       969                    a better
+                                                                                                                                                auc       0.0024  0.0023 -0.0023   0.0066       969  no demonstrated difference
+
+====================================================================================================
+pythia-7b: 78 checkpoints; scored targets by block {'test': (62, 77), 'train': (2, 45), 'val': (46, 61)}
+====================================================================================================
+                                                            n  log_loss  log_loss_se     auc  auc_se
+block predictor                                                                                     
+val   item_mean                                        224672    0.4508       0.0122  0.8117  0.0117
+      item_mean_a0                                     224672    0.4510       0.0123  0.8117  0.0116
+      item_mean_ewma_r0.917004                         224672    0.3967       0.0123  0.8614  0.0080
+      item_mean_ewma_r0.917004_a0                      224672    0.3993       0.0125  0.8614  0.0081
+      drift_irt_qt0.003_qd0.03_pv1_fv0_zres            224672    0.3958       0.0129  0.8647  0.0078
+      tskirt_nu0.25_checkpoint_idx_recal_tau16         224672    0.4572       0.0126  0.8041  0.0123
+      tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5  224672    0.4567       0.0163  0.8093  0.0121
+test  item_mean                                        224672    0.4217       0.0146  0.8503  0.0126
+      item_mean_a0                                     224672    0.4210       0.0148  0.8503  0.0127
+      item_mean_ewma_r0.917004                         224672    0.3072       0.0114  0.9277  0.0057
+      item_mean_ewma_r0.917004_a0                      224672    0.2988       0.0123  0.9277  0.0058
+      drift_irt_qt0.003_qd0.03_pv1_fv0_zres            224672    0.2843       0.0114  0.9345  0.0052
+      tskirt_nu0.25_checkpoint_idx_recal_tau16         224672    0.4289       0.0147  0.8375  0.0134
+      tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5  224672    0.4175       0.0145  0.8436  0.0138
+
+test block, paired differences a minus b
+                                                                                                                                                             diff      se  ci_low  ci_high  n_slices                     reading
+kind                                                                 a                                               b                           metric                                                                         
+DriftIRT minus Baseline*                                             drift_irt_qt0.003_qd0.03_pv1_fv0_zres           item_mean_ewma_r0.917004    log_loss -0.0228  0.0020 -0.0266  -0.0189       912                    a better
+                                                                                                                                                 auc       0.0068  0.0009  0.0051   0.0087       912                    a better
+DriftIRT minus Baseline                                              drift_irt_qt0.003_qd0.03_pv1_fv0_zres           item_mean                   log_loss -0.1374  0.0082 -0.1529  -0.1216       912                    a better
+                                                                                                                                                 auc       0.0842  0.0087  0.0678   0.1018       912                    a better
+T-SKIRT minus Baseline*                                              tskirt_nu0.25_checkpoint_idx_recal_tau16        item_mean_ewma_r0.917004    log_loss  0.1217  0.0064  0.1091   0.1339       912                    b better
+                                                                                                                                                 auc      -0.0902  0.0087 -0.1081  -0.0737       912                    b better
+T-SKIRT minus Baseline                                               tskirt_nu0.25_checkpoint_idx_recal_tau16        item_mean                   log_loss  0.0072  0.0019  0.0035   0.0111       912                    b better
+                                                                                                                                                 auc      -0.0128  0.0021 -0.0170  -0.0087       912                    b better
+T-SKIRT, learned discrimination minus Baseline*                      tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5 item_mean_ewma_r0.917004    log_loss  0.1103  0.0059  0.0983   0.1220       912                    b better
+                                                                                                                                                 auc      -0.0842  0.0098 -0.1053  -0.0668       912                    b better
+T-SKIRT, learned discrimination minus Baseline                       tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5 item_mean                   log_loss -0.0042  0.0050 -0.0128   0.0067       912  no demonstrated difference
+                                                                                                                                                 auc      -0.0067  0.0050 -0.0170   0.0027       912  no demonstrated difference
+Baseline* minus Baseline                                             item_mean_ewma_r0.917004                        item_mean                   log_loss -0.1145  0.0063 -0.1267  -0.1024       912                    a better
+                                                                                                                                                 auc       0.0774  0.0079  0.0628   0.0933       912                    a better
+Baseline alpha=0 minus Baseline                                      item_mean_a0                                    item_mean                   log_loss -0.0007  0.0003 -0.0013  -0.0001       912                    a better
+                                                                                                                                                 auc       0.0000  0.0000  0.0000   0.0000       912  no demonstrated difference
+Baseline* alpha=0 minus Baseline*                                    item_mean_ewma_r0.917004_a0                     item_mean_ewma_r0.917004    log_loss -0.0084  0.0010 -0.0103  -0.0066       912                    a better
+                                                                                                                                                 auc       0.0000  0.0000  0.0000   0.0000       912  no demonstrated difference
+sensitivity: DriftIRT minus Baseline* alpha=0                        drift_irt_qt0.003_qd0.03_pv1_fv0_zres           item_mean_ewma_r0.917004_a0 log_loss -0.0145  0.0023 -0.0188  -0.0100       912                    a better
+                                                                                                                                                 auc       0.0068  0.0009  0.0051   0.0087       912                    a better
+sensitivity: DriftIRT minus Baseline alpha=0                         drift_irt_qt0.003_qd0.03_pv1_fv0_zres           item_mean_a0                log_loss -0.1366  0.0083 -0.1526  -0.1206       912                    a better
+                                                                                                                                                 auc       0.0842  0.0087  0.0678   0.1018       912                    a better
+sensitivity: T-SKIRT minus Baseline* alpha=0                         tskirt_nu0.25_checkpoint_idx_recal_tau16        item_mean_ewma_r0.917004_a0 log_loss  0.1301  0.0061  0.1181   0.1418       912                    b better
+                                                                                                                                                 auc      -0.0902  0.0087 -0.1081  -0.0737       912                    b better
+sensitivity: T-SKIRT minus Baseline alpha=0                          tskirt_nu0.25_checkpoint_idx_recal_tau16        item_mean_a0                log_loss  0.0079  0.0019  0.0043   0.0118       912                    b better
+                                                                                                                                                 auc      -0.0128  0.0021 -0.0170  -0.0087       912                    b better
+sensitivity: T-SKIRT, learned discrimination minus Baseline* alpha=0 tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5 item_mean_ewma_r0.917004_a0 log_loss  0.1187  0.0057  0.1076   0.1301       912                    b better
+                                                                                                                                                 auc      -0.0842  0.0098 -0.1053  -0.0668       912                    b better
+sensitivity: T-SKIRT, learned discrimination minus Baseline alpha=0  tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5 item_mean_a0                log_loss -0.0035  0.0050 -0.0122   0.0075       912  no demonstrated difference
+                                                                                                                                                 auc      -0.0067  0.0050 -0.0170   0.0027       912  no demonstrated difference
+
+====================================================================================================
+pythia-3b: 78 checkpoints; scored targets by block {'test': (62, 77), 'train': (2, 45), 'val': (46, 61)}
+====================================================================================================
+                                                            n  log_loss  log_loss_se     auc  auc_se
+block predictor                                                                                     
+val   item_mean                                        224672    0.4800       0.0094  0.7702  0.0138
+      item_mean_a0                                     224672    0.4800       0.0094  0.7702  0.0136
+      item_mean_ewma_r0.917004                         224672    0.4118       0.0092  0.8446  0.0083
+      item_mean_ewma_r0.917004_a0                      224672    0.4096       0.0100  0.8446  0.0087
+      drift_irt_qt0.003_qd0.03_pv1_fv0_zres            224672    0.4007       0.0104  0.8505  0.0080
+      tskirt_nu0.25_checkpoint_idx_recal_tau16         224672    0.4872       0.0106  0.7599  0.0140
+      tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5  224672    0.4844       0.0123  0.7630  0.0144
+test  item_mean                                        224672    0.4056       0.0083  0.8696  0.0109
+      item_mean_a0                                     224672    0.4040       0.0083  0.8696  0.0110
+      item_mean_ewma_r0.917004                         224672    0.2998       0.0095  0.9277  0.0051
+      item_mean_ewma_r0.917004_a0                      224672    0.2894       0.0104  0.9277  0.0052
+      drift_irt_qt0.003_qd0.03_pv1_fv0_zres            224672    0.2832       0.0108  0.9294  0.0049
+      tskirt_nu0.25_checkpoint_idx_recal_tau16         224672    0.4108       0.0091  0.8589  0.0113
+      tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5  224672    0.4050       0.0106  0.8562  0.0121
+
+test block, paired differences a minus b
+                                                                                                                                                             diff      se  ci_low  ci_high  n_slices                     reading
+kind                                                                 a                                               b                           metric                                                                         
+DriftIRT minus Baseline*                                             drift_irt_qt0.003_qd0.03_pv1_fv0_zres           item_mean_ewma_r0.917004    log_loss -0.0167  0.0016 -0.0198  -0.0135       912                    a better
+                                                                                                                                                 auc       0.0017  0.0004  0.0009   0.0026       912                    a better
+DriftIRT minus Baseline                                              drift_irt_qt0.003_qd0.03_pv1_fv0_zres           item_mean                   log_loss -0.1224  0.0085 -0.1377  -0.1048       912                    a better
+                                                                                                                                                 auc       0.0598  0.0077  0.0459   0.0757       912                    a better
+T-SKIRT minus Baseline*                                              tskirt_nu0.25_checkpoint_idx_recal_tau16        item_mean_ewma_r0.917004    log_loss  0.1110  0.0081  0.0938   0.1247       912                    b better
+                                                                                                                                                 auc      -0.0687  0.0080 -0.0852  -0.0543       912                    b better
+T-SKIRT minus Baseline                                               tskirt_nu0.25_checkpoint_idx_recal_tau16        item_mean                   log_loss  0.0052  0.0016  0.0018   0.0080       912                    b better
+                                                                                                                                                 auc      -0.0107  0.0014 -0.0135  -0.0080       912                    b better
+T-SKIRT, learned discrimination minus Baseline*                      tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5 item_mean_ewma_r0.917004    log_loss  0.1051  0.0086  0.0868   0.1197       912                    b better
+                                                                                                                                                 auc      -0.0715  0.0087 -0.0895  -0.0550       912                    b better
+T-SKIRT, learned discrimination minus Baseline                       tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5 item_mean                   log_loss -0.0006  0.0036 -0.0079   0.0063       912  no demonstrated difference
+                                                                                                                                                 auc      -0.0134  0.0040 -0.0215  -0.0058       912                    b better
+Baseline* minus Baseline                                             item_mean_ewma_r0.917004                        item_mean                   log_loss -0.1057  0.0071 -0.1181  -0.0908       912                    a better
+                                                                                                                                                 auc       0.0581  0.0074  0.0449   0.0736       912                    a better
+Baseline alpha=0 minus Baseline                                      item_mean_a0                                    item_mean                   log_loss -0.0016  0.0001 -0.0018  -0.0013       912                    a better
+                                                                                                                                                 auc       0.0000  0.0000  0.0000   0.0000       912  no demonstrated difference
+Baseline* alpha=0 minus Baseline*                                    item_mean_ewma_r0.917004_a0                     item_mean_ewma_r0.917004    log_loss -0.0105  0.0009 -0.0122  -0.0086       912                    a better
+                                                                                                                                                 auc       0.0000  0.0000  0.0000   0.0000       912  no demonstrated difference
+sensitivity: DriftIRT minus Baseline* alpha=0                        drift_irt_qt0.003_qd0.03_pv1_fv0_zres           item_mean_ewma_r0.917004_a0 log_loss -0.0062  0.0011 -0.0082  -0.0040       912                    a better
+                                                                                                                                                 auc       0.0017  0.0004  0.0009   0.0026       912                    a better
+sensitivity: DriftIRT minus Baseline alpha=0                         drift_irt_qt0.003_qd0.03_pv1_fv0_zres           item_mean_a0                log_loss -0.1208  0.0084 -0.1360  -0.1032       912                    a better
+                                                                                                                                                 auc       0.0598  0.0077  0.0459   0.0757       912                    a better
+sensitivity: T-SKIRT minus Baseline* alpha=0                         tskirt_nu0.25_checkpoint_idx_recal_tau16        item_mean_ewma_r0.917004_a0 log_loss  0.1214  0.0085  0.1033   0.1362       912                    b better
+                                                                                                                                                 auc      -0.0687  0.0080 -0.0852  -0.0543       912                    b better
+sensitivity: T-SKIRT minus Baseline alpha=0                          tskirt_nu0.25_checkpoint_idx_recal_tau16        item_mean_a0                log_loss  0.0068  0.0016  0.0035   0.0095       912                    b better
+                                                                                                                                                 auc      -0.0107  0.0014 -0.0135  -0.0080       912                    b better
+sensitivity: T-SKIRT, learned discrimination minus Baseline* alpha=0 tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5 item_mean_ewma_r0.917004_a0 log_loss  0.1156  0.0089  0.0968   0.1308       912                    b better
+                                                                                                                                                 auc      -0.0715  0.0087 -0.0895  -0.0550       912                    b better
+sensitivity: T-SKIRT, learned discrimination minus Baseline alpha=0  tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5 item_mean_a0                log_loss  0.0010  0.0036 -0.0062   0.0077       912  no demonstrated difference
+                                                                                                                                                 auc      -0.0134  0.0040 -0.0215  -0.0058       912                    b better
+
+====================================================================================================
+amber-7b: 73 checkpoints; scored targets by block {'test': (58, 72), 'train': (2, 42), 'val': (43, 57)}
+====================================================================================================
+                                                            n  log_loss  log_loss_se     auc  auc_se
+block predictor                                                                                     
+val   item_mean                                        210630    0.4581       0.0114  0.8009  0.0101
+      item_mean_a0                                     210630    0.4620       0.0118  0.8009  0.0104
+      item_mean_ewma_r0.917004                         210630    0.4285       0.0103  0.8267  0.0090
+      item_mean_ewma_r0.917004_a0                      210630    0.4339       0.0103  0.8267  0.0088
+      drift_irt_qt0.003_qd0.01_pv1_fv0_zres            210630    0.4298       0.0105  0.8259  0.0089
+      tskirt_nu0.25_checkpoint_idx_recal_tau16         210630    0.4667       0.0121  0.7962  0.0105
+      tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5  210630    0.4690       0.0129  0.7920  0.0112
+test  item_mean                                        210630    0.4504       0.0105  0.8324  0.0094
+      item_mean_a0                                     210630    0.4517       0.0109  0.8324  0.0097
+      item_mean_ewma_r0.917004                         210630    0.3923       0.0118  0.8727  0.0078
+      item_mean_ewma_r0.917004_a0                      210630    0.3929       0.0124  0.8727  0.0075
+      drift_irt_qt0.003_qd0.01_pv1_fv0_zres            210630    0.3928       0.0117  0.8715  0.0075
+      tskirt_nu0.25_checkpoint_idx_recal_tau16         210630    0.4614       0.0108  0.8238  0.0097
+      tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5  210630    0.4656       0.0113  0.8188  0.0104
+
+test block, paired differences a minus b
+                                                                                                                                                             diff      se  ci_low  ci_high  n_slices                     reading
+kind                                                                 a                                               b                           metric                                                                         
+DriftIRT minus Baseline*                                             drift_irt_qt0.003_qd0.01_pv1_fv0_zres           item_mean_ewma_r0.917004    log_loss  0.0005  0.0005 -0.0004   0.0014       855  no demonstrated difference
+                                                                                                                                                 auc      -0.0013  0.0002 -0.0017  -0.0008       855                    b better
+DriftIRT minus Baseline                                              drift_irt_qt0.003_qd0.01_pv1_fv0_zres           item_mean                   log_loss -0.0576  0.0043 -0.0660  -0.0485       855                    a better
+                                                                                                                                                 auc       0.0391  0.0040  0.0315   0.0470       855                    a better
+T-SKIRT minus Baseline*                                              tskirt_nu0.25_checkpoint_idx_recal_tau16        item_mean_ewma_r0.917004    log_loss  0.0692  0.0042  0.0607   0.0770       855                    b better
+                                                                                                                                                 auc      -0.0489  0.0043 -0.0577  -0.0407       855                    b better
+T-SKIRT minus Baseline                                               tskirt_nu0.25_checkpoint_idx_recal_tau16        item_mean                   log_loss  0.0110  0.0014  0.0084   0.0138       855                    b better
+                                                                                                                                                 auc      -0.0086  0.0013 -0.0111  -0.0063       855                    b better
+T-SKIRT, learned discrimination minus Baseline*                      tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5 item_mean_ewma_r0.917004    log_loss  0.0733  0.0030  0.0670   0.0790       855                    b better
+                                                                                                                                                 auc      -0.0540  0.0045 -0.0630  -0.0453       855                    b better
+T-SKIRT, learned discrimination minus Baseline                       tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5 item_mean                   log_loss  0.0151  0.0030  0.0093   0.0212       855                    b better
+                                                                                                                                                 auc      -0.0136  0.0025 -0.0187  -0.0089       855                    b better
+Baseline* minus Baseline                                             item_mean_ewma_r0.917004                        item_mean                   log_loss -0.0582  0.0044 -0.0665  -0.0490       855                    a better
+                                                                                                                                                 auc       0.0403  0.0042  0.0326   0.0485       855                    a better
+Baseline alpha=0 minus Baseline                                      item_mean_a0                                    item_mean                   log_loss  0.0013  0.0006  0.0003   0.0024       855                    b better
+                                                                                                                                                 auc       0.0000  0.0000  0.0000   0.0000       855  no demonstrated difference
+Baseline* alpha=0 minus Baseline*                                    item_mean_ewma_r0.917004_a0                     item_mean_ewma_r0.917004    log_loss  0.0007  0.0012 -0.0017   0.0031       855  no demonstrated difference
+                                                                                                                                                 auc       0.0000  0.0000  0.0000   0.0000       855  no demonstrated difference
+sensitivity: DriftIRT minus Baseline* alpha=0                        drift_irt_qt0.003_qd0.01_pv1_fv0_zres           item_mean_ewma_r0.917004_a0 log_loss -0.0002  0.0010 -0.0022   0.0018       855  no demonstrated difference
+                                                                                                                                                 auc      -0.0013  0.0002 -0.0017  -0.0008       855                    b better
+sensitivity: DriftIRT minus Baseline alpha=0                         drift_irt_qt0.003_qd0.01_pv1_fv0_zres           item_mean_a0                log_loss -0.0590  0.0044 -0.0674  -0.0499       855                    a better
+                                                                                                                                                 auc       0.0391  0.0040  0.0315   0.0470       855                    a better
+sensitivity: T-SKIRT minus Baseline* alpha=0                         tskirt_nu0.25_checkpoint_idx_recal_tau16        item_mean_ewma_r0.917004_a0 log_loss  0.0685  0.0044  0.0596   0.0769       855                    b better
+                                                                                                                                                 auc      -0.0489  0.0043 -0.0577  -0.0407       855                    b better
+sensitivity: T-SKIRT minus Baseline alpha=0                          tskirt_nu0.25_checkpoint_idx_recal_tau16        item_mean_a0                log_loss  0.0097  0.0013  0.0073   0.0123       855                    b better
+                                                                                                                                                 auc      -0.0086  0.0013 -0.0111  -0.0063       855                    b better
+sensitivity: T-SKIRT, learned discrimination minus Baseline* alpha=0 tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5 item_mean_ewma_r0.917004_a0 log_loss  0.0726  0.0032  0.0661   0.0786       855                    b better
+                                                                                                                                                 auc      -0.0540  0.0045 -0.0630  -0.0453       855                    b better
+sensitivity: T-SKIRT, learned discrimination minus Baseline alpha=0  tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5 item_mean_a0                log_loss  0.0138  0.0030  0.0079   0.0199       855                    b better
+                                                                                                                                                 auc      -0.0136  0.0025 -0.0187  -0.0089       855                    b better
+
+====================================================================================================
+k2-65b: 46 checkpoints; scored targets by block {'test': (36, 45), 'train': (2, 25), 'val': (26, 35)}
+====================================================================================================
+                                                         n  log_loss  log_loss_se     auc  auc_se
+block predictor                                                                                  
+val   item_mean                                     140420    0.3267       0.0271  0.9328  0.0068
+      item_mean_a0                                  140420    0.3448       0.0347  0.9328  0.0068
+      item_mean_ewma_r0.917004                      140420    0.2871       0.0212  0.9494  0.0046
+      item_mean_ewma_r0.917004_a0                   140420    0.2942       0.0296  0.9494  0.0046
+      drift_irt_qt0.03_qd0.03_pv1_fv0_zres          140420    0.2583       0.0229  0.9524  0.0042
+      tskirt_nu1_checkpoint_idx_recal_tau16         140420    0.3127       0.0346  0.9339  0.0071
+      tskirt_nu1_checkpoint_idx_recal_tau4_taua0.5  140420    0.3054       0.0351  0.9369  0.0078
+test  item_mean                                     140420    0.2836       0.0172  0.9533  0.0029
+      item_mean_a0                                  140420    0.2857       0.0173  0.9533  0.0029
+      item_mean_ewma_r0.917004                      140420    0.2264       0.0134  0.9710  0.0019
+      item_mean_ewma_r0.917004_a0                   140420    0.2128       0.0140  0.9710  0.0019
+      drift_irt_qt0.03_qd0.03_pv1_fv0_zres          140420    0.1931       0.0141  0.9731  0.0019
+      tskirt_nu1_checkpoint_idx_recal_tau16         140420    0.2578       0.0192  0.9539  0.0031
+      tskirt_nu1_checkpoint_idx_recal_tau4_taua0.5  140420    0.2465       0.0207  0.9596  0.0035
+
+test block, paired differences a minus b
+                                                                                                                                                          diff      se  ci_low  ci_high  n_slices                     reading
+kind                                                                 a                                            b                           metric                                                                         
+DriftIRT minus Baseline*                                             drift_irt_qt0.03_qd0.03_pv1_fv0_zres         item_mean_ewma_r0.917004    log_loss -0.0332  0.0007 -0.0347  -0.0318       570                    a better
+                                                                                                                                              auc       0.0021  0.0002  0.0017   0.0024       570                    a better
+DriftIRT minus Baseline                                              drift_irt_qt0.03_qd0.03_pv1_fv0_zres         item_mean                   log_loss -0.0905  0.0033 -0.0973  -0.0840       570                    a better
+                                                                                                                                              auc       0.0198  0.0012  0.0174   0.0223       570                    a better
+T-SKIRT minus Baseline*                                              tskirt_nu1_checkpoint_idx_recal_tau16        item_mean_ewma_r0.917004    log_loss  0.0314  0.0059  0.0211   0.0439       570                    b better
+                                                                                                                                              auc      -0.0171  0.0013 -0.0199  -0.0148       570                    b better
+T-SKIRT minus Baseline                                               tskirt_nu1_checkpoint_idx_recal_tau16        item_mean                   log_loss -0.0258  0.0028 -0.0313  -0.0202       570                    a better
+                                                                                                                                              auc       0.0006  0.0004 -0.0002   0.0014       570  no demonstrated difference
+T-SKIRT, learned discrimination minus Baseline*                      tskirt_nu1_checkpoint_idx_recal_tau4_taua0.5 item_mean_ewma_r0.917004    log_loss  0.0201  0.0075  0.0072   0.0358       570                    b better
+                                                                                                                                              auc      -0.0114  0.0017 -0.0152  -0.0085       570                    b better
+T-SKIRT, learned discrimination minus Baseline                       tskirt_nu1_checkpoint_idx_recal_tau4_taua0.5 item_mean                   log_loss -0.0371  0.0046 -0.0454  -0.0275       570                    a better
+                                                                                                                                              auc       0.0063  0.0009  0.0042   0.0079       570                    a better
+Baseline* minus Baseline                                             item_mean_ewma_r0.917004                     item_mean                   log_loss -0.0572  0.0036 -0.0649  -0.0504       570                    a better
+                                                                                                                                              auc       0.0177  0.0012  0.0155   0.0202       570                    a better
+Baseline alpha=0 minus Baseline                                      item_mean_a0                                 item_mean                   log_loss  0.0021  0.0009  0.0003   0.0039       570                    b better
+                                                                                                                                              auc       0.0000  0.0000  0.0000   0.0000       570  no demonstrated difference
+Baseline* alpha=0 minus Baseline*                                    item_mean_ewma_r0.917004_a0                  item_mean_ewma_r0.917004    log_loss -0.0136  0.0011 -0.0158  -0.0114       570                    a better
+                                                                                                                                              auc       0.0000  0.0000  0.0000   0.0000       570  no demonstrated difference
+sensitivity: DriftIRT minus Baseline* alpha=0                        drift_irt_qt0.03_qd0.03_pv1_fv0_zres         item_mean_ewma_r0.917004_a0 log_loss -0.0197  0.0011 -0.0219  -0.0174       570                    a better
+                                                                                                                                              auc       0.0021  0.0002  0.0017   0.0024       570                    a better
+sensitivity: DriftIRT minus Baseline alpha=0                         drift_irt_qt0.03_qd0.03_pv1_fv0_zres         item_mean_a0                log_loss -0.0926  0.0036 -0.0995  -0.0852       570                    a better
+                                                                                                                                              auc       0.0198  0.0012  0.0174   0.0223       570                    a better
+sensitivity: T-SKIRT minus Baseline* alpha=0                         tskirt_nu1_checkpoint_idx_recal_tau16        item_mean_ewma_r0.917004_a0 log_loss  0.0450  0.0057  0.0353   0.0568       570                    b better
+                                                                                                                                              auc      -0.0171  0.0013 -0.0199  -0.0148       570                    b better
+sensitivity: T-SKIRT minus Baseline alpha=0                          tskirt_nu1_checkpoint_idx_recal_tau16        item_mean_a0                log_loss -0.0279  0.0030 -0.0335  -0.0218       570                    a better
+                                                                                                                                              auc       0.0006  0.0004 -0.0002   0.0014       570  no demonstrated difference
+sensitivity: T-SKIRT, learned discrimination minus Baseline* alpha=0 tskirt_nu1_checkpoint_idx_recal_tau4_taua0.5 item_mean_ewma_r0.917004_a0 log_loss  0.0337  0.0074  0.0212   0.0491       570                    b better
+                                                                                                                                              auc      -0.0114  0.0017 -0.0152  -0.0085       570                    b better
+sensitivity: T-SKIRT, learned discrimination minus Baseline alpha=0  tskirt_nu1_checkpoint_idx_recal_tau4_taua0.5 item_mean_a0                log_loss -0.0392  0.0048 -0.0481  -0.0291       570                    a better
+                                                                                                                                              auc       0.0063  0.0009  0.0042   0.0079       570                    a better
+
+====================================================================================================
+Across models, test block log-loss differences (descriptive; no trend test)
+====================================================================================================
+
+DriftIRT minus Baseline*
+                                               a                        cell                     reading
+model                                                                                                   
+olmo2-7b   drift_irt_qt0.003_qd0.01_pv1_fv0_zres  -0.0097 [-0.0127, -0.0062]                    a better
+olmo1-7b   drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.0230 [-0.0274, -0.0187]                    a better
+pythia-7b  drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.0228 [-0.0266, -0.0189]                    a better
+pythia-3b  drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.0167 [-0.0198, -0.0135]                    a better
+amber-7b   drift_irt_qt0.003_qd0.01_pv1_fv0_zres  +0.0005 [-0.0004, +0.0014]  no demonstrated difference
+k2-65b      drift_irt_qt0.03_qd0.03_pv1_fv0_zres  -0.0332 [-0.0347, -0.0318]                    a better
+
+DriftIRT minus Baseline
+                                               a                        cell   reading
+model                                                                                 
+olmo2-7b   drift_irt_qt0.003_qd0.01_pv1_fv0_zres  -0.0698 [-0.0797, -0.0568]  a better
+olmo1-7b   drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.1678 [-0.1849, -0.1506]  a better
+pythia-7b  drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.1374 [-0.1529, -0.1216]  a better
+pythia-3b  drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.1224 [-0.1377, -0.1048]  a better
+amber-7b   drift_irt_qt0.003_qd0.01_pv1_fv0_zres  -0.0576 [-0.0660, -0.0485]  a better
+k2-65b      drift_irt_qt0.03_qd0.03_pv1_fv0_zres  -0.0905 [-0.0973, -0.0840]  a better
+
+T-SKIRT minus Baseline*
+                                                  a                        cell   reading
+model                                                                                    
+olmo2-7b    tskirt_nu0.5_checkpoint_idx_recal_tau16  +0.0315 [+0.0275, +0.0356]  b better
+olmo1-7b    tskirt_nu0.5_checkpoint_idx_recal_tau16  +0.0978 [+0.0888, +0.1099]  b better
+pythia-7b  tskirt_nu0.25_checkpoint_idx_recal_tau16  +0.1217 [+0.1091, +0.1339]  b better
+pythia-3b  tskirt_nu0.25_checkpoint_idx_recal_tau16  +0.1110 [+0.0938, +0.1247]  b better
+amber-7b   tskirt_nu0.25_checkpoint_idx_recal_tau16  +0.0692 [+0.0607, +0.0770]  b better
+k2-65b        tskirt_nu1_checkpoint_idx_recal_tau16  +0.0314 [+0.0211, +0.0439]  b better
+
+T-SKIRT minus Baseline
+                                                  a                        cell   reading
+model                                                                                    
+olmo2-7b    tskirt_nu0.5_checkpoint_idx_recal_tau16  -0.0286 [-0.0381, -0.0182]  a better
+olmo1-7b    tskirt_nu0.5_checkpoint_idx_recal_tau16  -0.0469 [-0.0643, -0.0301]  a better
+pythia-7b  tskirt_nu0.25_checkpoint_idx_recal_tau16  +0.0072 [+0.0035, +0.0111]  b better
+pythia-3b  tskirt_nu0.25_checkpoint_idx_recal_tau16  +0.0052 [+0.0018, +0.0080]  b better
+amber-7b   tskirt_nu0.25_checkpoint_idx_recal_tau16  +0.0110 [+0.0084, +0.0138]  b better
+k2-65b        tskirt_nu1_checkpoint_idx_recal_tau16  -0.0258 [-0.0313, -0.0202]  a better
+
+T-SKIRT, learned discrimination minus Baseline*
+                                                         a                        cell   reading
+model                                                                                           
+olmo2-7b    tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5  +0.0239 [+0.0162, +0.0331]  b better
+olmo1-7b    tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5  +0.0755 [+0.0639, +0.0887]  b better
+pythia-7b  tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5  +0.1103 [+0.0983, +0.1220]  b better
+pythia-3b  tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5  +0.1051 [+0.0868, +0.1197]  b better
+amber-7b   tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5  +0.0733 [+0.0670, +0.0790]  b better
+k2-65b        tskirt_nu1_checkpoint_idx_recal_tau4_taua0.5  +0.0201 [+0.0072, +0.0358]  b better
+
+T-SKIRT, learned discrimination minus Baseline
+                                                         a                        cell                     reading
+model                                                                                                             
+olmo2-7b    tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5  -0.0362 [-0.0508, -0.0179]                    a better
+olmo1-7b    tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5  -0.0693 [-0.0905, -0.0487]                    a better
+pythia-7b  tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5  -0.0042 [-0.0128, +0.0067]  no demonstrated difference
+pythia-3b  tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5  -0.0006 [-0.0079, +0.0063]  no demonstrated difference
+amber-7b   tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5  +0.0151 [+0.0093, +0.0212]                    b better
+k2-65b        tskirt_nu1_checkpoint_idx_recal_tau4_taua0.5  -0.0371 [-0.0454, -0.0275]                    a better
+
+Baseline* minus Baseline
+                                  a                        cell   reading
+model                                                                    
+olmo2-7b   item_mean_ewma_r0.917004  -0.0601 [-0.0676, -0.0504]  a better
+olmo1-7b   item_mean_ewma_r0.917004  -0.1448 [-0.1590, -0.1310]  a better
+pythia-7b  item_mean_ewma_r0.917004  -0.1145 [-0.1267, -0.1024]  a better
+pythia-3b  item_mean_ewma_r0.917004  -0.1057 [-0.1181, -0.0908]  a better
+amber-7b   item_mean_ewma_r0.917004  -0.0582 [-0.0665, -0.0490]  a better
+k2-65b     item_mean_ewma_r0.917004  -0.0572 [-0.0649, -0.0504]  a better
+
+Baseline alpha=0 minus Baseline
+                      a                        cell                     reading
+model                                                                          
+olmo2-7b   item_mean_a0  -0.0004 [-0.0012, +0.0006]  no demonstrated difference
+olmo1-7b   item_mean_a0  -0.0017 [-0.0020, -0.0014]                    a better
+pythia-7b  item_mean_a0  -0.0007 [-0.0013, -0.0001]                    a better
+pythia-3b  item_mean_a0  -0.0016 [-0.0018, -0.0013]                    a better
+amber-7b   item_mean_a0  +0.0013 [+0.0003, +0.0024]                    b better
+k2-65b     item_mean_a0  +0.0021 [+0.0003, +0.0039]                    b better
+
+Baseline* alpha=0 minus Baseline*
+                                     a                        cell                     reading
+model                                                                                         
+olmo2-7b   item_mean_ewma_r0.917004_a0  -0.0057 [-0.0097, -0.0007]                    a better
+olmo1-7b   item_mean_ewma_r0.917004_a0  -0.0122 [-0.0148, -0.0093]                    a better
+pythia-7b  item_mean_ewma_r0.917004_a0  -0.0084 [-0.0103, -0.0066]                    a better
+pythia-3b  item_mean_ewma_r0.917004_a0  -0.0105 [-0.0122, -0.0086]                    a better
+amber-7b   item_mean_ewma_r0.917004_a0  +0.0007 [-0.0017, +0.0031]  no demonstrated difference
+k2-65b     item_mean_ewma_r0.917004_a0  -0.0136 [-0.0158, -0.0114]                    a better
+
+sensitivity: DriftIRT minus Baseline* alpha=0
+                                               a                        cell                     reading
+model                                                                                                   
+olmo2-7b   drift_irt_qt0.003_qd0.01_pv1_fv0_zres  -0.0040 [-0.0056, -0.0026]                    a better
+olmo1-7b   drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.0108 [-0.0129, -0.0088]                    a better
+pythia-7b  drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.0145 [-0.0188, -0.0100]                    a better
+pythia-3b  drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.0062 [-0.0082, -0.0040]                    a better
+amber-7b   drift_irt_qt0.003_qd0.01_pv1_fv0_zres  -0.0002 [-0.0022, +0.0018]  no demonstrated difference
+k2-65b      drift_irt_qt0.03_qd0.03_pv1_fv0_zres  -0.0197 [-0.0219, -0.0174]                    a better
+
+sensitivity: DriftIRT minus Baseline alpha=0
+                                               a                        cell   reading
+model                                                                                 
+olmo2-7b   drift_irt_qt0.003_qd0.01_pv1_fv0_zres  -0.0694 [-0.0790, -0.0567]  a better
+olmo1-7b   drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.1660 [-0.1830, -0.1490]  a better
+pythia-7b  drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.1366 [-0.1526, -0.1206]  a better
+pythia-3b  drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.1208 [-0.1360, -0.1032]  a better
+amber-7b   drift_irt_qt0.003_qd0.01_pv1_fv0_zres  -0.0590 [-0.0674, -0.0499]  a better
+k2-65b      drift_irt_qt0.03_qd0.03_pv1_fv0_zres  -0.0926 [-0.0995, -0.0852]  a better
+
+sensitivity: T-SKIRT minus Baseline* alpha=0
+                                                  a                        cell   reading
+model                                                                                    
+olmo2-7b    tskirt_nu0.5_checkpoint_idx_recal_tau16  +0.0372 [+0.0314, +0.0416]  b better
+olmo1-7b    tskirt_nu0.5_checkpoint_idx_recal_tau16  +0.1101 [+0.1020, +0.1200]  b better
+pythia-7b  tskirt_nu0.25_checkpoint_idx_recal_tau16  +0.1301 [+0.1181, +0.1418]  b better
+pythia-3b  tskirt_nu0.25_checkpoint_idx_recal_tau16  +0.1214 [+0.1033, +0.1362]  b better
+amber-7b   tskirt_nu0.25_checkpoint_idx_recal_tau16  +0.0685 [+0.0596, +0.0769]  b better
+k2-65b        tskirt_nu1_checkpoint_idx_recal_tau16  +0.0450 [+0.0353, +0.0568]  b better
+
+sensitivity: T-SKIRT minus Baseline alpha=0
+                                                  a                        cell   reading
+model                                                                                    
+olmo2-7b    tskirt_nu0.5_checkpoint_idx_recal_tau16  -0.0282 [-0.0374, -0.0183]  a better
+olmo1-7b    tskirt_nu0.5_checkpoint_idx_recal_tau16  -0.0452 [-0.0625, -0.0286]  a better
+pythia-7b  tskirt_nu0.25_checkpoint_idx_recal_tau16  +0.0079 [+0.0043, +0.0118]  b better
+pythia-3b  tskirt_nu0.25_checkpoint_idx_recal_tau16  +0.0068 [+0.0035, +0.0095]  b better
+amber-7b   tskirt_nu0.25_checkpoint_idx_recal_tau16  +0.0097 [+0.0073, +0.0123]  b better
+k2-65b        tskirt_nu1_checkpoint_idx_recal_tau16  -0.0279 [-0.0335, -0.0218]  a better
+
+sensitivity: T-SKIRT, learned discrimination minus Baseline* alpha=0
+                                                         a                        cell   reading
+model                                                                                           
+olmo2-7b    tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5  +0.0296 [+0.0252, +0.0341]  b better
+olmo1-7b    tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5  +0.0877 [+0.0781, +0.0987]  b better
+pythia-7b  tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5  +0.1187 [+0.1076, +0.1301]  b better
+pythia-3b  tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5  +0.1156 [+0.0968, +0.1308]  b better
+amber-7b   tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5  +0.0726 [+0.0661, +0.0786]  b better
+k2-65b        tskirt_nu1_checkpoint_idx_recal_tau4_taua0.5  +0.0337 [+0.0212, +0.0491]  b better
+
+sensitivity: T-SKIRT, learned discrimination minus Baseline alpha=0
+                                                         a                        cell                     reading
+model                                                                                                             
+olmo2-7b    tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5  -0.0358 [-0.0501, -0.0180]                    a better
+olmo1-7b    tskirt_nu0.5_checkpoint_idx_recal_tau4_taua0.5  -0.0676 [-0.0885, -0.0472]                    a better
+pythia-7b  tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5  -0.0035 [-0.0122, +0.0075]  no demonstrated difference
+pythia-3b  tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5  +0.0010 [-0.0062, +0.0077]  no demonstrated difference
+amber-7b   tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5  +0.0138 [+0.0079, +0.0199]                    b better
+k2-65b        tskirt_nu1_checkpoint_idx_recal_tau4_taua0.5  -0.0392 [-0.0481, -0.0291]                    a better
+
+Wrote selection.csv, scores.csv, paired_differences.csv and analysis.txt to /home/ron/workspace/github/Ron5474/LLM-Knowledge-Tracing/docs/results/six_models
