@@ -4,7 +4,15 @@ import pytest
 from scipy.stats import norm, spearmanr
 
 from llm_kt.baselines import ItemMean
-from llm_kt.drift_irt import DriftIRT, filter_update, flat_item_params, probit_score_and_curvature
+from llm_kt.drift_irt import (
+    DriftIRT,
+    filter_update,
+    filter_update_exact,
+    flat_item_params,
+    joint_newton_step,
+    probit_score_and_curvature,
+    update_objective,
+)
 from llm_kt.evaluate import TARGET_COLUMNS, evaluate
 from llm_kt.tskirt import TSKIRT, to_probit
 
@@ -84,6 +92,82 @@ class TestFilterUpdate:
         assert (th_v < 0.01).all()
         assert np.abs(de).max() < 1e-3
         assert (de_v <= 1e-6).all()
+
+
+def update_problem(seed=0, n_items=40, n_skills=3):
+    rng = np.random.default_rng(seed)
+    a = rng.uniform(0.3, 2.0, n_items)
+    b = rng.normal(0, 1, n_items)
+    c = np.ones(n_items)
+    skill_idx = np.arange(n_items) % n_skills
+    y = (rng.random(n_items) < 0.6).astype(float)
+    theta_m, theta_v = rng.normal(0, 0.5, n_skills), rng.uniform(0.05, 1.0, n_skills)
+    delta_m, delta_v = rng.normal(0, 0.5, n_items), rng.uniform(0.05, 2.0, n_items)
+    return (y, a, b, c, skill_idx), (theta_m, theta_v, delta_m, delta_v)
+
+
+class TestExactUpdate:
+    """The converged reference for one checkpoint's update, checked without its own code."""
+
+    def test_joint_step_is_the_newton_step_of_the_objective(self):
+        data, (tm, tv, dm, dv) = update_problem()
+        n_skills, n_items = len(tm), len(dm)
+        x = np.concatenate([tm + 0.2, dm - 0.1])
+
+        def f(v):
+            return update_objective(*data, v[:n_skills], v[n_skills:], tm, 1 / tv, dm, 1 / dv)
+
+        h = 1e-4
+        eye = np.eye(len(x))
+        grad = np.array([(f(x + h * e) - f(x - h * e)) / (2 * h) for e in eye])
+        hess = np.array([[(f(x + h * ei + h * ej) - f(x + h * ei - h * ej) - f(x - h * ei + h * ej)
+                           + f(x - h * ei - h * ej)) / (4 * h * h) for ej in eye] for ei in eye])
+        d_th, d_de = joint_newton_step(*data, x[:n_skills], x[n_skills:], tm, 1 / tv, dm, 1 / dv)
+        assert np.allclose(np.concatenate([d_th, d_de]), np.linalg.solve(-hess, grad), atol=1e-4)
+        assert len(d_th) == n_skills and len(d_de) == n_items
+
+    def test_exact_update_matches_an_independent_optimiser(self):
+        from scipy.optimize import minimize
+
+        data, (tm, tv, dm, dv) = update_problem(seed=1)
+        n_skills = len(tm)
+        ref = minimize(lambda v: -update_objective(*data, v[:n_skills], v[n_skills:], tm, 1 / tv, dm, 1 / dv),
+                       np.concatenate([tm, dm]), method="BFGS", options={"gtol": 1e-9})
+        th, _, de, _ = filter_update_exact(*data, tm, tv, dm, dv)
+        assert np.allclose(th, ref.x[:n_skills], atol=1e-5)
+        assert np.allclose(de, ref.x[n_skills:], atol=1e-5)
+        d_th, d_de = joint_newton_step(*data, th, de, tm, 1 / tv, dm, 1 / dv)
+        assert max(np.abs(d_th).max(), np.abs(d_de).max()) < 1e-7
+
+    def test_exact_update_is_at_least_as_good_as_the_fixed_count_update(self):
+        for seed in range(5):
+            data, (tm, tv, dm, dv) = update_problem(seed=seed)
+            th0, _, de0, _ = filter_update(*data, tm, tv, dm, dv)
+            th1, tv1, de1, dv1 = filter_update_exact(*data, tm, tv, dm, dv)
+            prior = (tm, 1 / tv, dm, 1 / dv)
+            assert update_objective(*data, th1, de1, *prior) >= update_objective(*data, th0, de0, *prior) - 1e-12
+            assert np.all(tv1 > 0) and np.all(dv1 > 0)
+
+    def test_without_skill_state_abilities_do_not_move(self):
+        data, (tm, tv, dm, dv) = update_problem(seed=2)
+        th, tv_post, de, _ = filter_update_exact(*data, tm, tv, dm, dv, update_theta=False)
+        assert np.array_equal(th, tm) and np.array_equal(tv_post, tv)
+        d_th, d_de = joint_newton_step(*data, th, de, tm, 1 / tv, dm, 1 / dv, update_theta=False)
+        assert np.all(d_th == 0) and np.abs(d_de).max() < 1e-7
+
+    def test_predictor_option_and_diagnostics(self, world):
+        params, history, _, _ = world
+        fixed = DriftIRT(params, q_theta=0.01, q_delta=0.01, residual_scale="probit", record_diagnostics=True)
+        exact = DriftIRT(params, q_theta=0.01, q_delta=0.01, residual_scale="probit", exact_update=True,
+                         record_diagnostics=True)
+        assert fixed.name == exact.name          # the option does not change the predictor's name
+        target = target_at(history, int(history["checkpoint_idx"].max()) + 1)
+        p_fixed, p_exact = fixed.predict(history, target), exact.predict(history, target)
+        assert p_fixed.shape == p_exact.shape and np.all((p_exact > 0) & (p_exact < 1))
+        n_ckpt = history["checkpoint_idx"].nunique()
+        assert len(fixed.update_diagnostics) == len(exact.update_diagnostics) == n_ckpt
+        assert max(d["max_joint_step_delta"] for d in exact.update_diagnostics) < 1e-7
+        assert max(d["max_joint_step_theta"] for d in exact.update_diagnostics) < 1e-7
 
 
 class TestPredictor:

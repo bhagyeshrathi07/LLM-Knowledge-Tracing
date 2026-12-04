@@ -150,6 +150,81 @@ def filter_update(
     return th, theta_v_post, de, delta_v_post
 
 
+def update_objective(y, a, b, c, skill_idx, th, de, prior_tm, prior_tp, prior_dm, prior_dp) -> float:
+    """Log posterior of one checkpoint's update at (th, de): probit log-likelihood plus the
+    Gaussian priors on every skill's ability and every observed item's residual."""
+    x = (2.0 * np.asarray(y, dtype=float) - 1.0) * (a * (th[skill_idx] - b) - c * de)
+    return float(log_ndtr(x).sum() - 0.5 * (prior_tp * (th - prior_tm) ** 2).sum()
+                 - 0.5 * (prior_dp * (de - prior_dm) ** 2).sum())
+
+
+def joint_newton_step(y, a, b, c, skill_idx, th, de, prior_tm, prior_tp, prior_dm, prior_dp,
+                      update_theta: bool = True) -> tuple[np.ndarray, np.ndarray]:
+    """Exact Newton step (d_theta, d_delta) of the update's log posterior at (th, de).
+
+    Each item is observed once and belongs to one skill, so the Hessian is a diagonal block
+    for the residuals bordered by the abilities, and the step is closed form through the
+    Schur complement. Unlike the block-wise steps in `filter_update` it includes the
+    curvature between an ability and its items' residuals.
+    """
+    n_skills = len(th)
+    g, h = probit_score_and_curvature(a * (th[skill_idx] - b) - c * de, y)
+    g_de = -c * g - (de - prior_dm) * prior_dp
+    d_de_diag = c * c * h + prior_dp
+    if not update_theta:
+        return np.zeros(n_skills), g_de / d_de_diag
+    cross = a * c * h
+    g_th = np.bincount(skill_idx, a * g, n_skills) - (th - prior_tm) * prior_tp
+    a_th = np.bincount(skill_idx, a * a * h, n_skills) + prior_tp
+    schur = a_th - np.bincount(skill_idx, cross * cross / d_de_diag, n_skills)
+    d_th = (g_th + np.bincount(skill_idx, cross * g_de / d_de_diag, n_skills)) / schur
+    return d_th, (g_de + cross * d_th[skill_idx]) / d_de_diag
+
+
+def filter_update_exact(
+    y: np.ndarray, a: np.ndarray, b: np.ndarray, c: np.ndarray, skill_idx: np.ndarray,
+    theta_m: np.ndarray, theta_v: np.ndarray, delta_m: np.ndarray, delta_v: np.ndarray,
+    update_theta: bool = True, tol: float = 1e-8, max_iter: int = 200,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """`filter_update` solved to convergence: joint Newton steps with step halving on the
+    log posterior until the largest step is below `tol`. The problem is strictly concave
+    (probit likelihood, Gaussian priors), so this is its unique optimum. Raises if it does
+    not converge. Posterior variances are defined as in `filter_update`. A reference for
+    checking the fixed-count update; same arguments, same return values."""
+    prior = (theta_m, 1.0 / theta_v, delta_m, 1.0 / delta_v)
+    th, de = theta_m.copy(), delta_m.copy()
+    value = update_objective(y, a, b, c, skill_idx, th, de, *prior)
+    for _ in range(max_iter):
+        d_th, d_de = joint_newton_step(y, a, b, c, skill_idx, th, de, *prior, update_theta=update_theta)
+        size = max(np.abs(d_th).max(initial=0.0), np.abs(d_de).max(initial=0.0))
+        if size < tol:
+            break
+        if size < 1e-4:
+            # Close to the optimum the objective changes by less than double precision can
+            # show, so a line search on it cannot tell a good step from none. Newton's method
+            # converges quadratically from here: take the full step.
+            th, de = th + d_th, de + d_de
+            value = update_objective(y, a, b, c, skill_idx, th, de, *prior)
+            continue
+        step = 1.0
+        while step >= 2.0 ** -40:
+            cand_th, cand_de = th + step * d_th, de + step * d_de
+            cand = update_objective(y, a, b, c, skill_idx, cand_th, cand_de, *prior)
+            if cand > value:
+                break
+            step *= 0.5
+        else:
+            raise RuntimeError(f"filter_update_exact: no step raised the objective (step size {size:.3g})")
+        th, de, value = cand_th, cand_de, cand
+    else:
+        raise RuntimeError(f"filter_update_exact did not converge in {max_iter} Newton steps (last step {size:.3g})")
+    _, h = probit_score_and_curvature(a * (th[skill_idx] - b) - c * de, y)
+    delta_v_post = 1.0 / (c * c * h + prior[3])
+    if not update_theta:
+        return th, theta_v.copy(), de, delta_v_post
+    return th, 1.0 / (np.bincount(skill_idx, a * a * h, len(th)) + prior[1]), de, delta_v_post
+
+
 def flat_item_params(item_ids) -> pd.DataFrame:
     """Item table with logistic a = PROBIT_SCALE and b = 0 for every item: a = 1, b = 0 on the
     probit scale, so every item's prior is centred at z = 0 (no Fluid difficulty)."""
@@ -191,7 +266,16 @@ class DriftIRT:
         theta_prior_var: float = 1.0,
         residual_scale: str = "difficulty",
         skill_state: bool = True,
+        exact_update: bool = False,
+        record_diagnostics: bool = False,
     ):
+        # exact_update: solve each checkpoint's update to convergence (`filter_update_exact`)
+        # instead of the fixed count of block-wise steps. record_diagnostics: after each
+        # update keep the size of the exact joint Newton step at the point returned, a
+        # measure of how far the update stopped from its optimum (`self.update_diagnostics`).
+        self.exact_update = exact_update
+        self.record_diagnostics = record_diagnostics
+        self.update_diagnostics: list[dict] = []
         if residual_scale not in RESIDUAL_SCALES:
             raise ValueError(f"residual_scale must be one of {RESIDUAL_SCALES}, got {residual_scale!r}")
         if min(q_theta, q_delta, forecast_var_scale) < 0:
@@ -288,20 +372,22 @@ class DriftIRT:
         self._add_items(rows)
         idx = self._items.get_indexer(_ids(rows["item_id"]))
         a = self._a[idx]
-        th_m, th_v, de_m, de_v = filter_update(
-            rows["correct"].to_numpy(dtype=float),
-            a,
-            self._b[idx],
-            self._loading(a),
-            self._item_skill[idx],
-            self._theta_m,
-            self._theta_v,
-            self._delta_m[idx],
-            self._delta_v[idx],
-            n_rounds=self.n_rounds,
-            newton_iters=self.newton_iters,
-            update_theta=self.skill_state,
-        )
+        data = (rows["correct"].to_numpy(dtype=float), a, self._b[idx], self._loading(a), self._item_skill[idx])
+        prior = (self._theta_m, self._theta_v, self._delta_m[idx], self._delta_v[idx])
+        if self.exact_update:
+            th_m, th_v, de_m, de_v = filter_update_exact(*data, *prior, update_theta=self.skill_state)
+        else:
+            th_m, th_v, de_m, de_v = filter_update(*data, *prior, n_rounds=self.n_rounds,
+                                                   newton_iters=self.newton_iters, update_theta=self.skill_state)
+        if self.record_diagnostics:
+            d_th, d_de = joint_newton_step(*data, th_m, de_m, prior[0], 1.0 / prior[1], prior[2], 1.0 / prior[3],
+                                           update_theta=self.skill_state)
+            self.update_diagnostics.append({
+                "predictor": self.name, "model": rows["model"].iloc[0] if "model" in rows.columns else None,
+                "update": "exact" if self.exact_update else "fixed count",
+                "checkpoint_idx": int(rows["checkpoint_idx"].iloc[0]),
+                "max_joint_step_theta": float(np.abs(d_th).max(initial=0.0)),
+                "max_joint_step_delta": float(np.abs(d_de).max(initial=0.0))})
         self._theta_m, self._theta_v = th_m, th_v
         self._delta_m[idx] = de_m
         self._delta_v[idx] = de_v

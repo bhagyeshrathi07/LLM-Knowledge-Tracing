@@ -6,6 +6,7 @@ from scipy.stats import norm
 from llm_kt.tskirt import (
     PROBIT_SCALE,
     TSKIRT,
+    _score_probit,
     effective_discrimination,
     fit_theta_probit,
     to_probit,
@@ -47,6 +48,86 @@ class TestFitThetaProbit:
 
     def test_no_data_returns_prior_mean(self):
         assert fit_theta_probit(np.array([]), np.array([]), np.array([])) == 0.0
+
+    @staticmethod
+    def _old_fisher_scoring(a, b, y, prior_var=1.0, iters=30, tol=1e-6):
+        """The solver used until 2026-11-17, kept here only to show what it got wrong."""
+        theta = 0.0
+        for _ in range(iters):
+            z = a * (theta - b)
+            cdf = np.clip(norm.cdf(z), 1e-12, 1 - 1e-12)
+            pdf = norm.pdf(z)
+            grad = float(np.sum(a * pdf * (y / cdf - (1 - y) / (1 - cdf))) - theta / prior_var)
+            info = float(np.sum(a * a * pdf * pdf / (cdf * (1 - cdf))) + 1.0 / prior_var)
+            step = grad / info
+            theta += step
+            if abs(step) < tol:
+                break
+        return theta
+
+    def _hard_cases(self):
+        rng = np.random.default_rng(7)
+        for n, a_hi, p_right, prior_var in [(50, 4.0, 0.02, 1.0), (200, 6.0, 0.0, 1.0), (200, 6.0, 1.0, 1.0),
+                                            (30, 3.0, 0.25, 100.0), (400, 8.0, 0.1, 0.25), (5, 10.0, 0.5, 1.0)]:
+            for _ in range(20):
+                a = rng.uniform(0.05, a_hi, n)
+                b = rng.normal(0, 2.5, n)
+                y = (rng.random(n) < p_right).astype(float)
+                yield a, b, y, prior_var
+
+    def test_solution_is_a_stationary_point_on_hard_inputs(self):
+        # steep items, extreme difficulties, all-wrong and all-right response patterns
+        for a, b, y, prior_var in self._hard_cases():
+            est = fit_theta_probit(a, b, y, prior_var=prior_var)
+            eps = 1e-6
+            assert _score_probit(est - eps, a, b, y, prior_var) > 0 > _score_probit(est + eps, a, b, y, prior_var)
+
+    def test_old_solver_missed_the_optimum_on_some_of_these(self):
+        # regression guard: the cases above include ones the undamped solver did not solve
+        missed = sum(
+            abs(self._old_fisher_scoring(a, b, y, pv) - fit_theta_probit(a, b, y, prior_var=pv)) > 1e-3
+            for a, b, y, pv in self._hard_cases()
+        )
+        assert missed > 0
+
+    def test_matches_an_independent_maximisation_of_the_log_posterior(self):
+        # reference that does not use _score_probit: maximise the log posterior directly
+        from scipy.optimize import minimize_scalar
+
+        def neg_log_post(theta, a, b, y, prior_var):
+            z = a * (theta - b)
+            return -(np.sum(np.where(y > 0.5, norm.logcdf(z), norm.logsf(z))) - theta * theta / (2 * prior_var))
+
+        for case in self._hard_cases():
+            a, b, y, prior_var = case
+            est = fit_theta_probit(a, b, y, prior_var=prior_var)
+            ref = minimize_scalar(neg_log_post, bounds=(est - 50, est + 50), args=case, method="bounded",
+                                  options={"xatol": 1e-9})
+            assert neg_log_post(est, *case) <= ref.fun + 1e-7
+            # the score agrees with a finite difference of the same objective
+            h = 1e-5
+            fd = -(neg_log_post(est + h, *case) - neg_log_post(est - h, *case)) / (2 * h)
+            assert _score_probit(est, a, b, y, prior_var) == pytest.approx(fd, abs=1e-3)
+
+    def test_rejects_bad_inputs(self):
+        ok = np.array([1.0, 1.0])
+        with pytest.raises(ValueError, match="only 0 and 1"):
+            fit_theta_probit(ok, ok, np.array([0.5, 1.0]))
+        with pytest.raises(ValueError, match="one length"):
+            fit_theta_probit(ok, ok, np.array([1.0]))
+        with pytest.raises(ValueError, match="finite"):
+            fit_theta_probit(np.array([np.nan, 1.0]), ok, np.array([0.0, 1.0]))
+        with pytest.raises(ValueError, match="prior_var"):
+            fit_theta_probit(ok, ok, np.array([0.0, 1.0]), prior_var=0.0)
+
+    def test_all_wrong_and_all_right_stay_finite(self):
+        a = np.full(100, 2.0)
+        b = np.zeros(100)
+        low = fit_theta_probit(a, b, np.zeros(100))
+        high = fit_theta_probit(a, b, np.ones(100))
+        assert np.isfinite(low) and np.isfinite(high)
+        assert low == pytest.approx(-high)
+        assert low < -1.0
 
 
 def make_history(theta_by_ckpt: dict[int, float], items: pd.DataFrame, seed: int = 0) -> pd.DataFrame:

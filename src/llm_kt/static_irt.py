@@ -96,12 +96,19 @@ class StaticIRTPersistence:
         self.tau = tau
         self.tau_a = tau_a
         self.name = f"static_irt_persist_w{window}" + (_recal_suffix(tau, tau_a) if recalibrate else "")
+        self._recal_state: dict = {}  # previous origin's recalibration fit (see recalibrate._warm_start)
+        self.diagnostics: list[dict] = []  # one row per recalibration fit, in the order they were made
 
     def _params_for(self, history: pd.DataFrame) -> pd.DataFrame:
         """Item parameters to use at this origin: Fluid's, or re-centred on this model's history."""
         if not self.recalibrate:
             return self.params
-        return recalibrated_params(history, self.params, tau=self.tau, tau_a=self.tau_a)[["a", "b"]]
+        recal = recalibrated_params(history, self.params, tau=self.tau, tau_a=self.tau_a,
+                                    state=self._recal_state)[["a", "b"]]
+        self.diagnostics.append({
+            "predictor": self.name, "model": history["model"].iloc[0] if "model" in history.columns else None,
+            "origin_idx": int(history["checkpoint_idx"].max()), **self._recal_state["diagnostics"]})
+        return recal
 
     def predict(self, history: pd.DataFrame, target: pd.DataFrame, horizon: int = 1) -> np.ndarray:
         params = self._params_for(history)
