@@ -770,3 +770,24 @@ Final tables and figure: `docs/results/transfer/`, copied unchanged on 2026-12-0
 2. Commit the transfer code, tests and result tables.
 3. Second stage: ARC and HellaSwag questions as unseen targets.
 4. Coarser groupings (the four MMLU categories, or clusters of questions by response pattern) in both the ablation and the transfer test.
+
+## 12. Earlier-cutoff robustness check of the h = 5 and h = 20 results (2026-11-16)
+
+Follow-up 1 of §10. Design, run record and full tables: `docs/superpowers/specs/2026-11-16-reselection.md`, `docs/results/reselection/`; code `scripts/reselect.py`, `scripts/analyze_reselection.py` (3 tests). Not yet committed.
+
+**What was done.** Every setting was re-chosen at horizon 1 on targets 36 to 54 (19 targets, declared before any score on that window was computed), from the stored grids, with a declared rule for extending a grid when the choice sits on its edge. With selection data ending at 54 and the earliest test origin at 55, no selection observation is later than a test forecast origin.
+
+**Selection.** The bar (`rho` 0.9), T-SKIRT and the skill-anchored BKT are unchanged. DriftIRT changes from `q_theta` 0.01, prior variance 1 to `q_theta` 0.002, prior variance 0.5 (window log-loss 0.3626 against 0.3630). The Fluid-anchored BKT changes from `kappa` 1 to `kappa` 0.2 (0.3648 against 0.3674): its grid {1, 5, 20, 100} stopped one step short, and 0.2 would also have been chosen on targets 56 to 74 had it been in the grid. A first extension to 0.3 was run by mistake and corrected in review; the design records it.
+
+**Test block, model minus the bar on log-loss, 95% interval.**
+
+| Model | h = 1 | h = 5 | h = 20 |
+|---|---|---|---|
+| DriftIRT, re-chosen | −0.0116 [−0.0142, −0.0083] | −0.0106 [−0.0141, −0.0058] | −0.0087 [−0.0130, −0.0038] |
+| BKT, Fluid anchor, re-chosen (`kappa` 0.2) | −0.0082 [−0.0131, −0.0002] | −0.0035 [−0.0087, +0.0052] | +0.0022 [−0.0036, +0.0110] |
+| BKT, skill anchor (unchanged) | −0.0070 [−0.0126, +0.0023] | −0.0021 [−0.0085, +0.0081] | +0.0031 [−0.0020, +0.0112] |
+| T-SKIRT (unchanged) | +0.0579 [+0.0440, +0.0727] | +0.0560 [+0.0473, +0.0634] | +0.0816 [+0.0682, +0.0911] |
+
+**Reading.** DriftIRT's log-loss advantage over the bar persists at all three horizons, with no demonstrated AUC difference. T-SKIRT loses. The skill-anchored BKT shows no demonstrated log-loss difference. The extended Fluid-anchored BKT shows an h = 1 log-loss advantage whose interval narrowly excludes zero, with no demonstrated AUC advantage and no demonstrated difference at h = 5 and 20; this is exploratory.
+
+**Status of the labels.** This is an earlier-cutoff robustness check, not a clean forecast: the grids were shaped on targets 56 to 74, the test block had been examined, and the intervals are unadjusted. It removes one defect of the h = 5 and h = 20 tables of §10, settings chosen on a window later than some forecast origins. The h = 1 result of §10 remains the headline. The §10 rows for the earlier DriftIRT and Fluid-anchored BKT settings keep their original provenance and caveat, and the tokens-clock comparisons were not re-selected. A broader window (targets 2 to 54, declared as sensitivity only) selects different settings for the bar, DriftIRT and the skill-anchored BKT, and keeps `kappa` 1 for the Fluid anchor; no test comparison was run under that window's settings as a set.
