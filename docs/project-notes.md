@@ -706,3 +706,67 @@ The clock should matter only when checkpoint spacing is uneven within a model or
 1. **Fix the look-ahead.** Re-select every hyperparameter (`rho`, `q`, `nu`, BKT `kappa`/`rho`) on targets up to 54 and report test from target 75, so that at h = 20 no test forecast originates inside the selection window. Until then the h = 5 and h = 20 results stay labelled retrospective.
 2. **DriftIRT ablation.** Done 2026-11-06; see "Ablation result" at the top of this section.
 3. **Matched clock at h = 5 and 20.** Only if the clock question comes back for OLMo-2; the h = 1 matched comparison shows no clock effect.
+
+## 11. Held-out transfer test: pilot, freeze and final result (2026-11-09 to 2026-11-15)
+
+The advisor's suggestion of 2026-10-19: follow the model on one set of questions and predict its answers on questions it was never tracked on. Design, predictors, grid and readings are in `docs/superpowers/specs/2026-11-09-heldout-transfer.md` (frozen 2026-11-15, SHA-256 `46019dde798292fcc7126ba7a33fcb0c0f3816313b99e8b320bcb834c2e84db8`, also in `data/processed/transfer/manifests/FREEZE.txt`). This section records what was run and what it showed.
+
+### Record of work
+
+- Assigned owner in the plan: Aniket, due 2026-11-02. No deliverable for this task had been received from the owner by 2026-11-15.
+- Design, pilot (`scripts/pilot_transfer.py`), implementation (`src/llm_kt/transfer.py`, `scripts/run_transfer.py`, `scripts/analyze_transfer.py`, `tests/test_transfer.py`, 54 tests) and the final run of 2026-11-15: Ronak.
+- The design went through four rounds of independent review before the freeze; after the run the reviewer reproduced all 216 log-loss contrasts and intervals from the raw outputs.
+- Open: an independent re-implementation from the frozen design, compared split by split and score by score. Until then the result rests on one implementation, checked numerically.
+- As of 2026-11-16 the transfer code, tests, frozen design and result tables are local and not yet committed, so the result cannot yet be reproduced from the repository.
+
+### Protocol
+
+OLMo-2 7B, MMLU. Each subject's questions are split 25% tuning, 50% reservoir (may be tracked), 25% evaluation (scored only in the final run), five split seeds. Budgets: 5, 10, 25 tracked questions per subject, or the whole reservoir ("half"; 50 to 767 questions, about 86 for a typical subject). Horizons 0, 1 and 5. Settings were chosen on tuning questions at validation targets 56 to 74 with split seed 0 and reused unchanged. The evaluation was run once, on evaluation questions at test targets 75 to 93 (79 to 93 at h = 5): 60 score files, all complete. Inference: each subject's loss sums and counts are first averaged over the five split seeds, then a paired bootstrap over the 57 subjects (10,000 replicates) gives the 95% interval. Five separate intervals are not averaged. The intervals are conditional on the chosen splits and the fitted models. "Scored only in the final run" refers to this three-way design: the same test block had been read by earlier experiments on tracked questions (§10), and the pilot's two-way split overlaps the evaluation pool at checkpoints up to 74; the frozen design records both disclosures (§11 of the design, pre-freeze record). A contrast is read as "better" or "worse" only when its interval excludes zero.
+
+### Primary result (confirmatory)
+
+Per-subject DriftIRT (T4) minus global DriftIRT (T4g), each arm selected independently, whole reservoir tracked, h = 0, log-loss:
+
+**−0.0101 [−0.0262, +0.0008]. No demonstrated difference.**
+
+Per-subject 0.4670, global 0.4771. The point estimate favours the per-subject model; the interval includes zero. The interval does not establish an advantage or equivalence.
+
+### Exploratory results (pre-specified, intervals unadjusted for multiplicity)
+
+Whole reservoir tracked, h = 0, unless stated.
+
+| Contrast | Difference in log-loss | Reading and limit |
+|---|---|---|
+| T4 − T4g at T4's setting (shared parameters) | −0.0139 [−0.0319, −0.0015] | Per-subject better at this setting. Answers what the grouping adds to this particular model, not best against best. No demonstrated difference at 25, 10 and 5 (−0.0053, −0.0031, +0.0046). |
+| T4 − T4g, independently selected, at 25 / 10 / 5 | −0.0005 / +0.0013 / +0.0046 | No demonstrated difference. |
+| T4 − T4g, independently selected, h = 1 / h = 5 | −0.0080 [−0.0206, +0.0010] / −0.0094 [−0.0244, +0.0006] | No demonstrated difference. |
+| T4 − T4s, matched setting, shuffle 0 | −0.0124 [−0.0266, −0.0030]; −0.0118, −0.0102, −0.0192 at 25, 10, 5 | Real labels better than shuffled labels at every budget, and for each of the four shuffles. Does not establish an advantage over the global model. |
+| T4 − T4s at 5 tracked, detail | shuffles 0 to 3: −0.0192, −0.0131, −0.0240, −0.0154 (mean −0.018); independently selected shuffled arm: −0.0175 [−0.0252, −0.0104] | As above. |
+| Subject accuracy − global accuracy (T1 − T0) | −0.0607 [−0.0831, −0.0410] | Subject level carries over to unseen questions. |
+| Frozen subject offset − global (G1f − T0) | −0.0588 [−0.0796, −0.0402] | An offset fixed after the train block already gives almost all of that. |
+| Cumulative offset − frozen offset (G1 − G1f) | −0.0022 [−0.0032, −0.0014] | Small gain from re-estimating. Also produced by a slowly improving estimate of a constant offset. |
+| Recent − cumulative offset (G2 − G1) | −0.0014 [−0.0022, −0.0006]; no demonstrated difference at 25, 10, 5 | As above; does not identify subject-specific dynamics. |
+| Carried state − reset each checkpoint (T4 − T4r) | +0.0031 [+0.0013, +0.0052]; −0.0001 at 25; −0.0059 and −0.0081 at 10 and 5 | Reset slightly better with many tracked questions; carried state better with few. |
+| Fluid-based per-checkpoint IRT − subject accuracy (T3 − T1) | −0.1570 [−0.1750, −0.1367] | Changes item parameters, link and ability fitting together; does not isolate the contribution of item difficulty. |
+| BKT − DriftIRT (T5 − T4) | −0.0025 [−0.0059, +0.0005]; −0.0055 [−0.0094, −0.0020] at h = 1 | No demonstrated difference at h = 0; BKT better one checkpoint ahead. |
+
+Test log-loss at h = 0, whole reservoir: global accuracy 0.6772, shuffled groups 0.6803, subject accuracy 0.6165, frozen offset 0.6185, cumulative offset 0.6163, DriftIRT shuffled 0.4794, DriftIRT global 0.4771, DriftIRT per-subject 0.4670, BKT 0.4645, DriftIRT reset 0.4639, Fluid-based IRT 0.4596.
+
+### Reading
+
+Together with the ablation of 2026-11-06 (§10): subjects differ in level, and that level transfers to questions never tracked. Neither experiment demonstrates that a per-subject trajectory predicts better than one global trajectory on MMLU; the transfer test leans that way without resolving it. None of this licenses a statement about how the model learns, and none validates the mastery curves as descriptions of learning.
+
+### Pilot (2026-11-09)
+
+Baseline-only, untuned, checkpoints 0 to 74, two-way split with a fixed scored half (7,032 questions). Subject accuracy minus global accuracy −0.042 [−0.060, −0.026] with half tracked; +0.040 [+0.014, +0.066] with 5 tracked, where one checkpoint's subject accuracy is too noisy. Global trend plus cumulative subject offset beat global at every budget (−0.040 to −0.017). The pilot motivated the three-way split and the frozen-offset comparator. Full table in the spec, §6.
+
+### Files
+
+Final tables and figure: `docs/results/transfer/`, copied unchanged on 2026-12-04 from `data/processed/transfer/results/`, where the analysis wrote them (`contrasts.csv`, `ladder.csv`, `per_seed.csv`, `shuffle_seeds.csv`, `calibration.csv`, `selection.csv`, `analysis.txt`, `run_info.json`, `heldout_transfer.png`). Raw final outputs: 60 `transfer_evaluation_*_final.parquet` files with sidecars in `data/processed/transfer/` (not tracked), checksums in `docs/results/transfer/final_raw_SHA256SUMS`. Split manifests and shuffle mappings: `data/processed/transfer/manifests/`. Development tables from before the freeze: `data/processed/transfer/results_dev_prefreeze/`.
+
+### Follow-ups
+
+1. Independent re-implementation from the frozen design (owner as assigned).
+2. Commit the transfer code, tests and result tables.
+3. Second stage: ARC and HellaSwag questions as unseen targets.
+4. Coarser groupings (the four MMLU categories, or clusters of questions by response pattern) in both the ablation and the transfer test.

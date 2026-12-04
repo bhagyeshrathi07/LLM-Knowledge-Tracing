@@ -1,0 +1,616 @@
+{
+ "spec": "docs/superpowers/specs/2026-11-09-heldout-transfer.md",
+ "spec_revision_line": "Date: 2026-11-09, revision 4 (after three reviews, same day). Status: **frozen 2026-11-15** (\u00a712). Run",
+ "spec_sha256": "46019dde798292fcc7126ba7a33fcb0c0f3816313b99e8b320bcb834c2e84db8",
+ "grid_tag": "grid",
+ "dev_tag": "dev",
+ "eval_tag": "final",
+ "n_boot": 10000,
+ "bootstrap_seed": 0,
+ "runs": [
+  {
+   "set": "development",
+   "horizon": 0,
+   "complete": true,
+   "problems": [],
+   "role_identities": [
+    {
+     "budget": "half",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    },
+    {
+     "budget": "half",
+     "roles": [
+      "T4s",
+      "T4s_m"
+     ],
+     "settings": [
+      "T4s_qt0.03_fv0_k0",
+      "T4s_qt0.03_fv0_k0"
+     ],
+     "same_setting": true
+    },
+    {
+     "budget": "25",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    },
+    {
+     "budget": "25",
+     "roles": [
+      "T4s",
+      "T4s_m"
+     ],
+     "settings": [
+      "T4s_qt0.03_fv0_k0",
+      "T4s_qt0.03_fv0_k0"
+     ],
+     "same_setting": true
+    },
+    {
+     "budget": "10",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    },
+    {
+     "budget": "10",
+     "roles": [
+      "T4s",
+      "T4s_m"
+     ],
+     "settings": [
+      "T4s_qt0.03_fv0_k0",
+      "T4s_qt0.03_fv0_k0"
+     ],
+     "same_setting": true
+    },
+    {
+     "budget": "5",
+     "roles": [
+      "T4g",
+      "T4g_m"
+     ],
+     "settings": [
+      "T4g_qt0.03_fv0",
+      "T4g_qt0.03_fv0"
+     ],
+     "same_setting": true
+    },
+    {
+     "budget": "5",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    }
+   ]
+  },
+  {
+   "set": "evaluation",
+   "horizon": 0,
+   "complete": true,
+   "problems": [],
+   "role_identities": [
+    {
+     "budget": "half",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    },
+    {
+     "budget": "half",
+     "roles": [
+      "T4s",
+      "T4s_m"
+     ],
+     "settings": [
+      "T4s_qt0.03_fv0_k0",
+      "T4s_qt0.03_fv0_k0"
+     ],
+     "same_setting": true
+    },
+    {
+     "budget": "25",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    },
+    {
+     "budget": "25",
+     "roles": [
+      "T4s",
+      "T4s_m"
+     ],
+     "settings": [
+      "T4s_qt0.03_fv0_k0",
+      "T4s_qt0.03_fv0_k0"
+     ],
+     "same_setting": true
+    },
+    {
+     "budget": "10",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    },
+    {
+     "budget": "10",
+     "roles": [
+      "T4s",
+      "T4s_m"
+     ],
+     "settings": [
+      "T4s_qt0.03_fv0_k0",
+      "T4s_qt0.03_fv0_k0"
+     ],
+     "same_setting": true
+    },
+    {
+     "budget": "5",
+     "roles": [
+      "T4g",
+      "T4g_m"
+     ],
+     "settings": [
+      "T4g_qt0.03_fv0",
+      "T4g_qt0.03_fv0"
+     ],
+     "same_setting": true
+    },
+    {
+     "budget": "5",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    }
+   ]
+  },
+  {
+   "set": "development",
+   "horizon": 1,
+   "complete": true,
+   "problems": [],
+   "role_identities": [
+    {
+     "budget": "half",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    },
+    {
+     "budget": "half",
+     "roles": [
+      "T4s",
+      "T4s_m"
+     ],
+     "settings": [
+      "T4s_qt0.03_fv0_k0",
+      "T4s_qt0.03_fv0_k0"
+     ],
+     "same_setting": true
+    },
+    {
+     "budget": "25",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    },
+    {
+     "budget": "25",
+     "roles": [
+      "T4s",
+      "T4s_m"
+     ],
+     "settings": [
+      "T4s_qt0.03_fv0_k0",
+      "T4s_qt0.03_fv0_k0"
+     ],
+     "same_setting": true
+    },
+    {
+     "budget": "10",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    },
+    {
+     "budget": "10",
+     "roles": [
+      "T4s",
+      "T4s_m"
+     ],
+     "settings": [
+      "T4s_qt0.03_fv0_k0",
+      "T4s_qt0.03_fv0_k0"
+     ],
+     "same_setting": true
+    },
+    {
+     "budget": "5",
+     "roles": [
+      "T4g",
+      "T4g_m"
+     ],
+     "settings": [
+      "T4g_qt0.03_fv0",
+      "T4g_qt0.03_fv0"
+     ],
+     "same_setting": true
+    },
+    {
+     "budget": "5",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    }
+   ]
+  },
+  {
+   "set": "evaluation",
+   "horizon": 1,
+   "complete": true,
+   "problems": [],
+   "role_identities": [
+    {
+     "budget": "half",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    },
+    {
+     "budget": "half",
+     "roles": [
+      "T4s",
+      "T4s_m"
+     ],
+     "settings": [
+      "T4s_qt0.03_fv0_k0",
+      "T4s_qt0.03_fv0_k0"
+     ],
+     "same_setting": true
+    },
+    {
+     "budget": "25",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    },
+    {
+     "budget": "25",
+     "roles": [
+      "T4s",
+      "T4s_m"
+     ],
+     "settings": [
+      "T4s_qt0.03_fv0_k0",
+      "T4s_qt0.03_fv0_k0"
+     ],
+     "same_setting": true
+    },
+    {
+     "budget": "10",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    },
+    {
+     "budget": "10",
+     "roles": [
+      "T4s",
+      "T4s_m"
+     ],
+     "settings": [
+      "T4s_qt0.03_fv0_k0",
+      "T4s_qt0.03_fv0_k0"
+     ],
+     "same_setting": true
+    },
+    {
+     "budget": "5",
+     "roles": [
+      "T4g",
+      "T4g_m"
+     ],
+     "settings": [
+      "T4g_qt0.03_fv0",
+      "T4g_qt0.03_fv0"
+     ],
+     "same_setting": true
+    },
+    {
+     "budget": "5",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    }
+   ]
+  },
+  {
+   "set": "development",
+   "horizon": 5,
+   "complete": true,
+   "problems": [],
+   "role_identities": [
+    {
+     "budget": "half",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    },
+    {
+     "budget": "half",
+     "roles": [
+      "T4s",
+      "T4s_m"
+     ],
+     "settings": [
+      "T4s_qt0.03_fv0_k0",
+      "T4s_qt0.03_fv0_k0"
+     ],
+     "same_setting": true
+    },
+    {
+     "budget": "25",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    },
+    {
+     "budget": "25",
+     "roles": [
+      "T4s",
+      "T4s_m"
+     ],
+     "settings": [
+      "T4s_qt0.03_fv0_k0",
+      "T4s_qt0.03_fv0_k0"
+     ],
+     "same_setting": true
+    },
+    {
+     "budget": "10",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    },
+    {
+     "budget": "10",
+     "roles": [
+      "T4s",
+      "T4s_m"
+     ],
+     "settings": [
+      "T4s_qt0.03_fv0_k0",
+      "T4s_qt0.03_fv0_k0"
+     ],
+     "same_setting": true
+    },
+    {
+     "budget": "5",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    }
+   ]
+  },
+  {
+   "set": "evaluation",
+   "horizon": 5,
+   "complete": true,
+   "problems": [],
+   "role_identities": [
+    {
+     "budget": "half",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    },
+    {
+     "budget": "half",
+     "roles": [
+      "T4s",
+      "T4s_m"
+     ],
+     "settings": [
+      "T4s_qt0.03_fv0_k0",
+      "T4s_qt0.03_fv0_k0"
+     ],
+     "same_setting": true
+    },
+    {
+     "budget": "25",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    },
+    {
+     "budget": "25",
+     "roles": [
+      "T4s",
+      "T4s_m"
+     ],
+     "settings": [
+      "T4s_qt0.03_fv0_k0",
+      "T4s_qt0.03_fv0_k0"
+     ],
+     "same_setting": true
+    },
+    {
+     "budget": "10",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    },
+    {
+     "budget": "10",
+     "roles": [
+      "T4s",
+      "T4s_m"
+     ],
+     "settings": [
+      "T4s_qt0.03_fv0_k0",
+      "T4s_qt0.03_fv0_k0"
+     ],
+     "same_setting": true
+    },
+    {
+     "budget": "5",
+     "roles": [
+      "T4r_matched",
+      "T4r_selected"
+     ],
+     "settings": [
+      "T4r_qt0.03_fv0",
+      "T4r_qt0.003_fv0"
+     ],
+     "same_setting": false
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "G1L and G2L are the logit-scale sensitivity of G1 and G2 only",
+  "calibration is reported as tables only"
+ ]
+}

@@ -1,0 +1,529 @@
+label,horizon,budget,role,n_seeds,rmse_pooled,corr_pooled,corr_within_subject
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,10,G1,5,0.1156982439665952,0.7360997735186529,0.07428176452712025
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,10,G1L,5,0.11597998229966851,0.7371136639512906,0.0769926138025376
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,10,G1f,5,0.11687093478732373,0.7285520591412011,0.07486247647244564
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,10,G2,5,0.11272878149209331,0.7504722495181972,0.055648551837716845
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,10,G2L,5,0.11265810627427608,0.7512055238775628,0.05577378040443191
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,10,T0,5,0.17018136293722425,0.01804322148480062,0.07486247647244566
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,10,T1,5,0.12545939645068307,0.6772573678415891,0.04234730985340737
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,10,T1c,5,0.13278690097416618,0.7378650162964056,0.08934514112495756
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,10,T1s,5,0.17030581611074802,0.05385135946028776,0.07332499366813286
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,10,T2,5,0.11201179204013442,0.7525251183336106,0.04530528740984769
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,10,T3,5,0.07347514548026407,0.9071653674365237,0.026005852958845034
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,10,T4,5,0.08472259083056367,0.8833469956556194,0.044077717097157854
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,10,T4g,5,0.08615099969723547,0.9341391426198008,0.09994253601851785
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,10,T4g_m,5,0.09567680607986755,0.9330855798677329,0.09821042257223499
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,10,T4r_matched,5,0.07211085438864918,0.9172235908015851,0.025617055344899175
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,10,T4r_selected,5,0.07211085438864918,0.9172235908015851,0.025617055344899175
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,10,T4s,5,0.08174530264706899,0.9319364164155696,0.08852559089746465
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,10,T4s_m,5,0.08174530264706899,0.9319364164155696,0.08852559089746465
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,10,T4s_m1,5,0.08234816606173508,0.9322826643805863,0.08970787823806943
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,10,T4s_m2,5,0.08257086066725822,0.9301133773924801,0.09344010165934646
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,10,T4s_m3,5,0.08209216283507313,0.9290262500470282,0.07670249647266206
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,10,T5,5,0.09290865497912074,0.8589715512889666,0.03678884094580546
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,25,G1,5,0.0983116471195113,0.8156543987460209,0.09426795203623914
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,25,G1L,5,0.09827052493640197,0.8155997340744141,0.09591862782361354
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,25,G1f,5,0.09969345585636732,0.8099036443177781,0.09225239752232574
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,25,G2,5,0.09622673163967141,0.8249422999750253,0.08588876247011445
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,25,G2L,5,0.09612797143753746,0.8254700068827887,0.08707819748603345
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,25,T0,5,0.16979022501381977,0.021463236647052315,0.09225239752232588
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,25,T1,5,0.10538333061772223,0.7849850389782412,0.05698548253887159
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,25,T1c,5,0.12049152035694273,0.8168307574274719,0.09271084219279906
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,25,T1s,5,0.17093972549608388,-0.024088454321806736,0.08098642618794825
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,25,T2,5,0.09604130966028357,0.8261330390842915,0.07743796174767621
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,25,T3,5,0.07182483913760562,0.9121581586657068,0.03820236818246968
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,25,T4,5,0.080942782464859,0.8927836882264375,0.07108726094389672
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,25,T4g,5,0.08122080381739644,0.9349428114459325,0.1088064946590711
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,25,T4g_m,5,0.09725106338509723,0.933247066779497,0.09879980173225715
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,25,T4r_matched,5,0.0713498398649272,0.9144782840053945,0.0362971108690842
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,25,T4r_selected,5,0.0713498398649272,0.9144782840053945,0.0362971108690842
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,25,T4s,5,0.07858774648290652,0.9348399844505707,0.09646288584093808
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,25,T4s_m,5,0.07858774648290652,0.9348399844505707,0.09646288584093808
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,25,T4s_m1,5,0.08139851331920367,0.9301934974540205,0.08787736884036257
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,25,T4s_m2,5,0.07899356686476913,0.9303926626274807,0.08771726285714351
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,25,T4s_m3,5,0.0805711618324351,0.9305705320644927,0.07395100719821483
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,25,T5,5,0.08458698502433334,0.8930521390974573,0.0196912488890579
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,5,G1,5,0.1349595208364991,0.6288693802299374,0.039768253680127694
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,5,G1L,5,0.1355231845451215,0.6340084202278862,0.04340289354904293
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,5,G1f,5,0.1357455134517906,0.6200633579854558,0.04124438317983026
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,5,G2,5,0.13064205725542907,0.6422392332923686,0.02773891773497845
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,5,G2L,5,0.130507145911471,0.643488354803467,0.028716075037385595
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,5,T0,5,0.1706368576624803,0.010048943718240446,0.04124438317983051
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,5,T1,5,0.14529515141259725,0.5604065901163515,0.011965650792159329
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,5,T1c,5,0.14886461079103097,0.6332695655382343,0.07051690892999385
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,5,T1s,5,0.17311629865652398,-0.013708834099211073,0.02850250958167272
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,5,T2,5,0.12958083399139822,0.6487059725878838,0.03243839743395037
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,5,T3,5,0.07715548517700926,0.9050430382670693,0.0064769089406976925
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,5,T4,5,0.09182862536086031,0.8555349829825236,0.03236718672173723
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,5,T4g,5,0.08720224227820404,0.9317749828645997,0.08250619555832728
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,5,T4g_m,5,0.08720224227820404,0.9317749828645997,0.08250619555832728
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,5,T4r_matched,5,0.0764108839295486,0.9170338837934379,0.0063766432287728795
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,5,T4r_selected,5,0.0764108839295486,0.9170338837934379,0.0063766432287728795
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,5,T4s,5,0.07999101374413421,0.9295566789845282,0.06927921329811834
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,5,T4s_m,5,0.0811453633858072,0.9287676656368857,0.05461731044912112
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,5,T4s_m1,5,0.08245378613914103,0.9312453800534538,0.0838172340285731
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,5,T4s_m2,5,0.08041838241045682,0.928663511948729,0.07907612625265346
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,5,T4s_m3,5,0.0824686787068688,0.9287420556723637,0.09350447777980972
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,5,T5,5,0.1077927210006631,0.8093349140715993,0.016158673724360993
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,half,G1,5,0.088907715654619,0.8539924427309664,0.10526306044174083
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,half,G1L,5,0.08873222636047924,0.8538298787785065,0.10662002053442436
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,half,G1f,5,0.09071398170118518,0.8494724463955372,0.1044517519027226
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,half,G2,5,0.08566001487315167,0.8631310646765211,0.12090382749825201
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,half,G2L,5,0.08584157767630493,0.8625110542660381,0.11922409523595348
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,half,T0,5,0.16976695339203765,0.02273674528449699,0.1044517519027224
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,half,T1,5,0.0902755391443614,0.8475342492919584,0.10409637973452582
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,half,T1c,5,0.11322533839373436,0.8542361635872489,0.09603733504174686
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,half,T1s,5,0.16921059931573915,0.08734515212519092,0.10483505486041429
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,half,T2,5,0.0855488575011747,0.8633720852135791,0.11506553055640441
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,half,T3,5,0.07297857970397562,0.9178348804375155,0.06478278592632308
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,half,T4,5,0.07874264473547923,0.9076740325849725,0.0947516903313074
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,half,T4g,5,0.091687203378646,0.9346367649625875,0.11770699469014283
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,half,T4g_m,5,0.09940030793977969,0.9333682662304079,0.11331025781737614
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,half,T4r_matched,5,0.07627943731345303,0.9113146337588265,0.05145344690521468
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,half,T4r_selected,5,0.07627943731345303,0.9113146337588265,0.05145344690521468
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,half,T4s,5,0.0842480681173626,0.9348062335143421,0.11582534535069848
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,half,T4s_m,5,0.0842480681173626,0.9348062335143421,0.11582534535069848
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,half,T4s_m1,5,0.08460620992221952,0.934178177366598,0.10727827857776762
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,half,T4s_m2,5,0.08423197516298617,0.934567031064614,0.11118085745134795
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,half,T4s_m3,5,0.08425862092337197,0.934502040549086,0.11218180752697586
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",0,half,T5,5,0.08387136942013797,0.9076564543352952,0.008903968246350938
+"evaluation questions, test block targets 75-93",0,10,G1,5,0.11377057235846907,0.7735410458940273,0.08937535100773815
+"evaluation questions, test block targets 75-93",0,10,G1L,5,0.11370302243194028,0.774666465589242,0.09441222370738149
+"evaluation questions, test block targets 75-93",0,10,G1f,5,0.11757659350815282,0.7560160062129129,0.08850633195057
+"evaluation questions, test block targets 75-93",0,10,G2,5,0.11363494187595377,0.7768432390549762,0.05192636844044083
+"evaluation questions, test block targets 75-93",0,10,G2L,5,0.11348229789915816,0.7773942458590901,0.05238219409404519
+"evaluation questions, test block targets 75-93",0,10,T0,5,0.17905649631230797,0.019931015547728734,0.08850633195057006
+"evaluation questions, test block targets 75-93",0,10,T1,5,0.12799870461253132,0.7094422127731669,0.040647771759041065
+"evaluation questions, test block targets 75-93",0,10,T1c,5,0.13258030241571211,0.7746274185023646,0.12356145525511648
+"evaluation questions, test block targets 75-93",0,10,T1s,5,0.17887723219637908,0.06308956590682487,0.050023688699821475
+"evaluation questions, test block targets 75-93",0,10,T2,5,0.11350530207717575,0.7780619239674229,0.04161726304478693
+"evaluation questions, test block targets 75-93",0,10,T3,5,0.08193295219551647,0.9062068641373765,0.02579826746022664
+"evaluation questions, test block targets 75-93",0,10,T4,5,0.08953369655648269,0.8811433368026311,0.01849066686506503
+"evaluation questions, test block targets 75-93",0,10,T4g,5,0.09963892657634772,0.9363572123558261,0.10971945307890599
+"evaluation questions, test block targets 75-93",0,10,T4g_m,5,0.10982206896204842,0.9366692538482612,0.09968377368113923
+"evaluation questions, test block targets 75-93",0,10,T4r_matched,5,0.08243023937321922,0.9146552007000238,0.02582959444355514
+"evaluation questions, test block targets 75-93",0,10,T4r_selected,5,0.08243023937321922,0.9146552007000238,0.02582959444355514
+"evaluation questions, test block targets 75-93",0,10,T4s,5,0.09066305773193792,0.9322114473125793,0.10050243826572211
+"evaluation questions, test block targets 75-93",0,10,T4s_m,5,0.09066305773193792,0.9322114473125793,0.10050243826572211
+"evaluation questions, test block targets 75-93",0,10,T4s_m1,5,0.09223700277190694,0.9319218153044921,0.10409938645830877
+"evaluation questions, test block targets 75-93",0,10,T4s_m2,5,0.09163340406894696,0.930926730628433,0.10094511237348944
+"evaluation questions, test block targets 75-93",0,10,T4s_m3,5,0.09057798683647239,0.92981005559217,0.10572310317360514
+"evaluation questions, test block targets 75-93",0,10,T5,5,0.09083700751554363,0.8656870099009677,0.014447960567051527
+"evaluation questions, test block targets 75-93",0,25,G1,5,0.09255530396125225,0.8565540540808486,0.09613900612997502
+"evaluation questions, test block targets 75-93",0,25,G1L,5,0.09270439366739465,0.8560894447705405,0.10070037510743786
+"evaluation questions, test block targets 75-93",0,25,G1f,5,0.09655750800797058,0.8468461401568812,0.08673772261411952
+"evaluation questions, test block targets 75-93",0,25,G2,5,0.09259320323568636,0.8571095087395669,0.05847307266223738
+"evaluation questions, test block targets 75-93",0,25,G2L,5,0.09243348515096422,0.8573518639747466,0.060981953612830986
+"evaluation questions, test block targets 75-93",0,25,T0,5,0.17856632063516878,0.020552651720039443,0.08673772261412016
+"evaluation questions, test block targets 75-93",0,25,T1,5,0.1044282765519998,0.8150915280649791,0.02432701917043854
+"evaluation questions, test block targets 75-93",0,25,T1c,5,0.11726146342459523,0.8571408543606669,0.12782370076581315
+"evaluation questions, test block targets 75-93",0,25,T1s,5,0.17863348681042118,0.04590392964175409,0.0738240771522999
+"evaluation questions, test block targets 75-93",0,25,T2,5,0.0928030167951375,0.8577184649029889,0.05668406279502841
+"evaluation questions, test block targets 75-93",0,25,T3,5,0.07748564370240181,0.9098699824306612,0.011253852279774105
+"evaluation questions, test block targets 75-93",0,25,T4,5,0.08548196686196505,0.8931149301692358,0.02084936506562112
+"evaluation questions, test block targets 75-93",0,25,T4g,5,0.09147135740688883,0.9361494883541,0.1177169929003445
+"evaluation questions, test block targets 75-93",0,25,T4g_m,5,0.10723068731748317,0.9368233454612316,0.08731746117115625
+"evaluation questions, test block targets 75-93",0,25,T4r_matched,5,0.07711232536297716,0.9138007462063165,0.010373568817652598
+"evaluation questions, test block targets 75-93",0,25,T4r_selected,5,0.07711232536297716,0.9138007462063165,0.010373568817652598
+"evaluation questions, test block targets 75-93",0,25,T4s,5,0.08939831774743114,0.9311781360015641,0.12595039312553502
+"evaluation questions, test block targets 75-93",0,25,T4s_m,5,0.08939831774743114,0.9311781360015641,0.12595039312553502
+"evaluation questions, test block targets 75-93",0,25,T4s_m1,5,0.09131557546479568,0.9294830473702161,0.12321359379411286
+"evaluation questions, test block targets 75-93",0,25,T4s_m2,5,0.08909256627984743,0.9300268197749588,0.10365303502263076
+"evaluation questions, test block targets 75-93",0,25,T4s_m3,5,0.090233988868018,0.9326117412240607,0.11337684931632949
+"evaluation questions, test block targets 75-93",0,25,T5,5,0.08314846603653073,0.8959005538717946,-0.001742588369670419
+"evaluation questions, test block targets 75-93",0,5,G1,5,0.13041880782802365,0.6892422593139013,0.06404705847627026
+"evaluation questions, test block targets 75-93",0,5,G1L,5,0.13034361309439885,0.693572960090916,0.06823031929055885
+"evaluation questions, test block targets 75-93",0,5,G1f,5,0.13464618431191083,0.6611999565884474,0.05959887396297129
+"evaluation questions, test block targets 75-93",0,5,G2,5,0.12707575687455552,0.7079899056066796,0.041140269804841305
+"evaluation questions, test block targets 75-93",0,5,G2L,5,0.12688535289846944,0.7088280978105642,0.0431489825321287
+"evaluation questions, test block targets 75-93",0,5,T0,5,0.1792113908740682,0.014522373396218874,0.05959887396297109
+"evaluation questions, test block targets 75-93",0,5,T1,5,0.13989945973694742,0.6305981511719337,0.023125840222223436
+"evaluation questions, test block targets 75-93",0,5,T1c,5,0.1463024985482677,0.6927626665189723,0.11449792599850213
+"evaluation questions, test block targets 75-93",0,5,T1s,5,0.1808195558293347,0.01189626872621751,0.040327374798362105
+"evaluation questions, test block targets 75-93",0,5,T2,5,0.12648110866505308,0.713370236902395,0.04047765884820019
+"evaluation questions, test block targets 75-93",0,5,T3,5,0.08660773836534567,0.90961721313229,0.013879002328406678
+"evaluation questions, test block targets 75-93",0,5,T4,5,0.092523523405634,0.8656420666675564,0.02912934270281233
+"evaluation questions, test block targets 75-93",0,5,T4g,5,0.1016016941094171,0.9356088751952809,0.10039915975664673
+"evaluation questions, test block targets 75-93",0,5,T4g_m,5,0.1016016941094171,0.9356088751952809,0.10039915975664673
+"evaluation questions, test block targets 75-93",0,5,T4r_matched,5,0.08821641457386514,0.9182418670172157,0.014804584143321564
+"evaluation questions, test block targets 75-93",0,5,T4r_selected,5,0.08821641457386514,0.9182418670172157,0.014804584143321564
+"evaluation questions, test block targets 75-93",0,5,T4s,5,0.08958115527111707,0.9250014569643403,0.11280944520927312
+"evaluation questions, test block targets 75-93",0,5,T4s_m,5,0.08970589929965121,0.9275768074630418,0.08563489241170782
+"evaluation questions, test block targets 75-93",0,5,T4s_m1,5,0.09195550433140802,0.9300900606048611,0.1122459628219425
+"evaluation questions, test block targets 75-93",0,5,T4s_m2,5,0.0898951088178471,0.9295444439674025,0.08504662266318089
+"evaluation questions, test block targets 75-93",0,5,T4s_m3,5,0.09305763387584286,0.9274152196774705,0.07992749671672747
+"evaluation questions, test block targets 75-93",0,5,T5,5,0.10610602440438928,0.8253116404607106,0.02949224179555606
+"evaluation questions, test block targets 75-93",0,half,G1,5,0.08023756518383207,0.9017593448309288,0.1488670537655004
+"evaluation questions, test block targets 75-93",0,half,G1L,5,0.0804060505412735,0.9010136951964636,0.15099281497834946
+"evaluation questions, test block targets 75-93",0,half,G1f,5,0.08563026420556522,0.89510149802533,0.12759563220711076
+"evaluation questions, test block targets 75-93",0,half,G2,5,0.0775140732275478,0.9048457029674802,0.11851803297934774
+"evaluation questions, test block targets 75-93",0,half,G2L,5,0.07755970406316834,0.905280429044591,0.13114505012563818
+"evaluation questions, test block targets 75-93",0,half,T0,5,0.17897447660957924,0.029751343747244807,0.1275956322071107
+"evaluation questions, test block targets 75-93",0,half,T1,5,0.08406983455565298,0.8909935617013733,0.07079134517921873
+"evaluation questions, test block targets 75-93",0,half,T1c,5,0.10804514513168555,0.9017498666752918,0.13444337917974541
+"evaluation questions, test block targets 75-93",0,half,T1s,5,0.17890421243249027,0.039560800857844525,0.11323293759989565
+"evaluation questions, test block targets 75-93",0,half,T2,5,0.07763279607491567,0.9048517513515,0.11193109676331492
+"evaluation questions, test block targets 75-93",0,half,T3,5,0.0722843871393731,0.9285174761158631,0.04711631891233594
+"evaluation questions, test block targets 75-93",0,half,T4,5,0.07987907069055523,0.9178287398163919,0.08986547676277502
+"evaluation questions, test block targets 75-93",0,half,T4g,5,0.10375151314644313,0.9378913854327153,0.1393545265237748
+"evaluation questions, test block targets 75-93",0,half,T4g_m,5,0.11153021703920711,0.9377380588348141,0.12020027427792887
+"evaluation questions, test block targets 75-93",0,half,T4r_matched,5,0.07478584080389628,0.9213117895836349,0.037340187623923195
+"evaluation questions, test block targets 75-93",0,half,T4r_selected,5,0.07478584080389628,0.9213117895836349,0.037340187623923195
+"evaluation questions, test block targets 75-93",0,half,T4s,5,0.0964096475764798,0.9351808020643657,0.13020071700411268
+"evaluation questions, test block targets 75-93",0,half,T4s_m,5,0.0964096475764798,0.9351808020643657,0.13020071700411268
+"evaluation questions, test block targets 75-93",0,half,T4s_m1,5,0.0964318581602304,0.9356972063899134,0.14198996218102625
+"evaluation questions, test block targets 75-93",0,half,T4s_m2,5,0.09634578465506675,0.9365888929146958,0.1314707648199233
+"evaluation questions, test block targets 75-93",0,half,T4s_m3,5,0.09636907600446086,0.9353720552200857,0.13500933853630015
+"evaluation questions, test block targets 75-93",0,half,T5,5,0.08479785867983924,0.9061283253296863,0.004007164835705985
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,10,G1,5,0.11580448991182726,0.7350478470278413,0.0544832481501048
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,10,G1L,5,0.1161137511130711,0.7360674925114992,0.05888904736962177
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,10,G1f,5,0.11686186173006503,0.7282365899665899,0.05255941828859971
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,10,G2,5,0.11280772524716842,0.7496876016174403,0.027250430330852858
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,10,G2L,5,0.11272152333747827,0.750458897165263,0.02756434210956878
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,10,T0,5,0.17017646225254743,0.011805068756888002,0.052559418288599793
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,10,T1,5,0.12513063018548412,0.6791443507142932,0.049264313408732156
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,10,T1c,5,0.13346728870935382,0.7371176364299032,0.08368261145462615
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,10,T1s,5,0.17038919218446363,0.0461758376288577,0.03801296555963625
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,10,T2,5,0.112121522326489,0.7520004224485837,0.03131718210200833
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,10,T3,5,0.072892105733397,0.9091160638281656,0.052065432345918525
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,10,T4,5,0.08456472475293851,0.8826509597311109,0.03332595896470379
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,10,T4g,5,0.08550696201968647,0.9340413096849917,0.07809076680940201
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,10,T4g_m,5,0.09484416856007388,0.9330263173822028,0.07432935173411995
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,10,T4r_matched,5,0.07164530224368694,0.9188963982733206,0.05192812742743698
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,10,T4r_selected,5,0.07164530224368694,0.9188963982733206,0.05192812742743698
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,10,T4s,5,0.0814755837372577,0.9317403643631584,0.07427027973701997
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,10,T4s_m,5,0.0814755837372577,0.9317403643631584,0.07427027973701997
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,10,T4s_m1,5,0.08204788217428237,0.9320900500214797,0.07980662328421326
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,10,T4s_m2,5,0.082243468772603,0.9300880592661542,0.09109146645567112
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,10,T4s_m3,5,0.08184334883419364,0.9288530760363132,0.0654394069925817
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,10,T5,5,0.08827807231010873,0.8696046943716755,0.04382840185774014
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,25,G1,5,0.09850774678672646,0.8147229520186701,0.07088726642957324
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,25,G1L,5,0.09850508227413249,0.8146109492175441,0.07192524443775601
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,25,G1f,5,0.09975467634836813,0.809548836672883,0.06860883494521854
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,25,G2,5,0.09648489394327131,0.823761960486715,0.04204879612677698
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,25,G2L,5,0.0963968694604966,0.8242439805186053,0.04174372186856493
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,25,T0,5,0.1698250267491344,0.014379803806559724,0.06860883494521854
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,25,T1,5,0.10526562255846879,0.7854057503254264,0.05706201166309858
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,25,T1c,5,0.12127243265362497,0.8162393662316954,0.0864111349496111
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,25,T1s,5,0.1710519537830772,-0.03416300637873198,0.0419941869753617
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,25,T2,5,0.09632594436770053,0.8252467657336823,0.054211621974385824
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,25,T3,5,0.07112102398706302,0.9139946188852663,0.055105404915821055
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,25,T4,5,0.0806852488028632,0.892406445072689,0.06131234285957928
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,25,T4g,5,0.08078604809712282,0.9347602068751721,0.09403124756040385
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,25,T4g_m,5,0.09646987932584301,0.933023288087442,0.07864940542121278
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,25,T4r_matched,5,0.07057449127064279,0.9166434608184059,0.056855861066380665
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,25,T4r_selected,5,0.07057449127064279,0.9166434608184059,0.056855861066380665
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,25,T4s,5,0.07837186551744597,0.9346617245853439,0.08860934458192796
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,25,T4s_m,5,0.07837186551744597,0.9346617245853439,0.08860934458192796
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,25,T4s_m1,5,0.08105756095349087,0.9301232267167346,0.0842021103103476
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,25,T4s_m2,5,0.07877785378612263,0.9303307055883057,0.07893791695528972
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,25,T4s_m3,5,0.08028402510337272,0.9303158104796105,0.07153472211888723
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,25,T5,5,0.07761194325244716,0.9081419265251756,0.06382172036190588
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,5,G1,5,0.13501264092851134,0.6278739395253796,0.024289427694516454
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,5,G1L,5,0.1356188823384113,0.6330191789321115,0.028296954834476584
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,5,G1f,5,0.1357195895447667,0.6199262128770002,0.024211974355513734
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,5,G2,5,0.13070473704943608,0.6415723129960991,0.01363179594983147
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,5,G2L,5,0.13055934960166976,0.6428319090787966,0.014631488387589764
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,5,T0,5,0.1706135041936737,0.004798131186206053,0.02421197435551379
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,5,T1,5,0.14161604935254096,0.5554826220447133,0.03596881264241097
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,5,T1c,5,0.14942034084062059,0.6324197344942519,0.06354334415190291
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,5,T1s,5,0.17190954237370626,-0.015975385567924966,0.03722554052267603
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,5,T2,5,0.13061178816959806,0.6415891235718146,0.012499729501616394
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,5,T3,5,0.07699472476987054,0.9060031894160693,0.041919665893922854
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,5,T4,5,0.09161187484598769,0.8552740752421641,0.028544693734909688
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,5,T4g,5,0.08629786589906517,0.9320092324735596,0.0773128710132209
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,5,T4g_m,5,0.08629786589906517,0.9320092324735596,0.0773128710132209
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,5,T4r_matched,5,0.07628055934706701,0.9179099162417839,0.042322407772668574
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,5,T4r_selected,5,0.07628055934706701,0.9179099162417839,0.042322407772668574
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,5,T4s,5,0.08014377896451727,0.9295302065886594,0.06279162906549672
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,5,T4s_m,5,0.08097901581049541,0.9287885636509898,0.04563681385891374
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,5,T4s_m1,5,0.08217567864475496,0.9312422993738301,0.07619455944549262
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,5,T4s_m2,5,0.08024663237946562,0.9286905370817167,0.0737392815415341
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,5,T4s_m3,5,0.08218951514662391,0.928763313246623,0.10240732514802756
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,5,T5,5,0.10589275565925382,0.8126383272066665,0.06879121065715989
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,half,G1,5,0.0891896919791513,0.8530588985699834,0.07742169023636135
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,half,G1L,5,0.08903784460077527,0.8528535729682589,0.07874973031126561
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,half,G1f,5,0.09082380721228056,0.8489825941186739,0.06494693906775373
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,half,G2,5,0.08633918777288987,0.8607827170118689,0.05679172864642733
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,half,G2L,5,0.08618647623077134,0.8612670657575558,0.05900853543085076
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,half,T0,5,0.16986716616466432,0.014216232628436989,0.06494693906775387
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,half,T1,5,0.09043562845228371,0.8468800242263397,0.09622869339201787
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,half,T1c,5,0.11407133357396197,0.8537587441171819,0.0861355213579511
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,half,T1s,5,0.16929195537814185,0.08320906179170853,0.06802354022736101
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,half,T2,5,0.08589923087179666,0.8622346766677694,0.06475509176128284
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,half,T3,5,0.0719323886183724,0.9202412098512781,0.09660472414245222
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,half,T4,5,0.07819617385825019,0.907727827944726,0.08516434712649446
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,half,T4g,5,0.09115555852849214,0.9341442032247358,0.08272449730114935
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,half,T4g_m,5,0.09907168350899392,0.9324252828894366,0.06841067805376126
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,half,T4r_matched,5,0.07495560755824009,0.9145382533983959,0.08788910572858213
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,half,T4r_selected,5,0.07495560755824009,0.9145382533983959,0.08788910572858213
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,half,T4s,5,0.08377079612744542,0.9344771295668666,0.08644753655701132
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,half,T4s_m,5,0.08377079612744542,0.9344771295668666,0.08644753655701132
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,half,T4s_m1,5,0.0840978467934094,0.9339767475454094,0.09110417609631061
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,half,T4s_m2,5,0.08372951998736652,0.9343403939471626,0.09054194569510172
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,half,T4s_m3,5,0.08375701475304173,0.9342983383315682,0.09093231075718505
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",1,half,T5,5,0.07838013052369681,0.9252046658857479,0.07492516143788866
+"evaluation questions, test block targets 75-93",1,10,G1,5,0.11399481269428569,0.7722983766538587,0.05984449258630509
+"evaluation questions, test block targets 75-93",1,10,G1L,5,0.11391598258632396,0.7735118034758963,0.06672090479774817
+"evaluation questions, test block targets 75-93",1,10,G1f,5,0.11769368049961895,0.7552052284363516,0.05433288194190413
+"evaluation questions, test block targets 75-93",1,10,G2,5,0.11386278733761904,0.7755576224897147,0.021513029013448072
+"evaluation questions, test block targets 75-93",1,10,G2L,5,0.11368998890885233,0.7762185067765153,0.023641515914744702
+"evaluation questions, test block targets 75-93",1,10,T0,5,0.17913860728275685,0.010202402417103134,0.05433288194190457
+"evaluation questions, test block targets 75-93",1,10,T1,5,0.1287048732368246,0.7047970797522207,0.002321217918649361
+"evaluation questions, test block targets 75-93",1,10,T1c,5,0.13311745362969707,0.7741379129341983,0.12393350745033124
+"evaluation questions, test block targets 75-93",1,10,T1s,5,0.17882431412238037,0.06474255440016609,0.05538962952073455
+"evaluation questions, test block targets 75-93",1,10,T2,5,0.11366079707248948,0.7775479898353401,0.032250909745887464
+"evaluation questions, test block targets 75-93",1,10,T3,5,0.08241923902079881,0.9047362737420872,-0.009708772135827794
+"evaluation questions, test block targets 75-93",1,10,T4,5,0.08935626009542859,0.8808548305748415,0.006634021642633209
+"evaluation questions, test block targets 75-93",1,10,T4g,5,0.09917510540004082,0.9360320017292384,0.1029004664060367
+"evaluation questions, test block targets 75-93",1,10,T4g_m,5,0.10939576096739594,0.9362332909186447,0.08667411106135771
+"evaluation questions, test block targets 75-93",1,10,T4r_matched,5,0.0827896028282311,0.9135717853535255,-0.009659122399271506
+"evaluation questions, test block targets 75-93",1,10,T4r_selected,5,0.0827896028282311,0.9135717853535255,-0.009659122399271506
+"evaluation questions, test block targets 75-93",1,10,T4s,5,0.09039394940632808,0.9322433386723832,0.11284581607570048
+"evaluation questions, test block targets 75-93",1,10,T4s_m,5,0.09039394940632808,0.9322433386723832,0.11284581607570048
+"evaluation questions, test block targets 75-93",1,10,T4s_m1,5,0.09188890673151631,0.9318130265196356,0.11114917650753495
+"evaluation questions, test block targets 75-93",1,10,T4s_m2,5,0.09129150578651068,0.9309579979592121,0.10143067514707697
+"evaluation questions, test block targets 75-93",1,10,T4s_m3,5,0.09034581119611022,0.929710560410238,0.10665315615350177
+"evaluation questions, test block targets 75-93",1,10,T5,5,0.0880258019538415,0.8728457632105593,0.050397443096651895
+"evaluation questions, test block targets 75-93",1,25,G1,5,0.0927644847247287,0.8557855645333801,0.07028046981153616
+"evaluation questions, test block targets 75-93",1,25,G1L,5,0.09292814741987125,0.8552833796067805,0.07441613788085583
+"evaluation questions, test block targets 75-93",1,25,G1f,5,0.09666403537038123,0.8463112568297136,0.06183056135670097
+"evaluation questions, test block targets 75-93",1,25,G2,5,0.0927985547016573,0.856319161509863,0.03031039104587439
+"evaluation questions, test block targets 75-93",1,25,G2L,5,0.09265026537697216,0.8565367979969528,0.03167915680148709
+"evaluation questions, test block targets 75-93",1,25,T0,5,0.17862453261759398,0.011732415467088055,0.06183056135670136
+"evaluation questions, test block targets 75-93",1,25,T1,5,0.10464712657208801,0.8143306651958572,0.02279600657359945
+"evaluation questions, test block targets 75-93",1,25,T1c,5,0.11786610194314355,0.8568623621999626,0.1256742729915491
+"evaluation questions, test block targets 75-93",1,25,T1s,5,0.1787251878250007,0.03928323800753994,0.05380368326676257
+"evaluation questions, test block targets 75-93",1,25,T2,5,0.09298072639233401,0.8573859497989276,0.055624732017414004
+"evaluation questions, test block targets 75-93",1,25,T3,5,0.07766717137465669,0.9094156735204383,0.0011273478656482858
+"evaluation questions, test block targets 75-93",1,25,T4,5,0.08515484704535502,0.8932808894439702,0.023324405374841865
+"evaluation questions, test block targets 75-93",1,25,T4g,5,0.09123744132872183,0.9358208610385506,0.10139354501646605
+"evaluation questions, test block targets 75-93",1,25,T4g_m,5,0.10708417708026308,0.9362469003882108,0.05775885804451379
+"evaluation questions, test block targets 75-93",1,25,T4r_matched,5,0.07727665478198131,0.913436806109517,-0.0024177373687630905
+"evaluation questions, test block targets 75-93",1,25,T4r_selected,5,0.07727665478198131,0.913436806109517,-0.0024177373687630905
+"evaluation questions, test block targets 75-93",1,25,T4s,5,0.08911403158060634,0.930864005472144,0.11534373614256861
+"evaluation questions, test block targets 75-93",1,25,T4s_m,5,0.08911403158060634,0.930864005472144,0.11534373614256861
+"evaluation questions, test block targets 75-93",1,25,T4s_m1,5,0.09102156002444303,0.9292842641919199,0.1195167505551522
+"evaluation questions, test block targets 75-93",1,25,T4s_m2,5,0.0888988110750843,0.9297877991853658,0.0948959574631215
+"evaluation questions, test block targets 75-93",1,25,T4s_m3,5,0.09001790617639173,0.932247714683047,0.1027386324947371
+"evaluation questions, test block targets 75-93",1,25,T5,5,0.07694858537905279,0.9101061857792873,0.0814007906600967
+"evaluation questions, test block targets 75-93",1,5,G1,5,0.13083774832751152,0.6866583938601755,0.018278409776183602
+"evaluation questions, test block targets 75-93",1,5,G1L,5,0.1307186051114119,0.6911908829110651,0.02368208136237971
+"evaluation questions, test block targets 75-93",1,5,G1f,5,0.13490150533203243,0.6594482053367331,0.011227716348357713
+"evaluation questions, test block targets 75-93",1,5,G2,5,0.12761141092855008,0.7044363945216507,-0.0014459455496668486
+"evaluation questions, test block targets 75-93",1,5,G2L,5,0.12741263604526934,0.7054334433580519,0.0010765102144980124
+"evaluation questions, test block targets 75-93",1,5,T0,5,0.17940455937474792,0.0013450033651174486,0.011227716348357532
+"evaluation questions, test block targets 75-93",1,5,T1,5,0.14255158702898088,0.6169931103373995,-0.0053592277207920366
+"evaluation questions, test block targets 75-93",1,5,T1c,5,0.146834897034083,0.6918071084286413,0.11104240748415602
+"evaluation questions, test block targets 75-93",1,5,T1s,5,0.1802262019406441,0.0005366621410153288,-0.005987652720408726
+"evaluation questions, test block targets 75-93",1,5,T2,5,0.12707822404276953,0.7074381190015764,0.0245827380510964
+"evaluation questions, test block targets 75-93",1,5,T3,5,0.08699506257309753,0.9083262380666403,-0.008688307890228845
+"evaluation questions, test block targets 75-93",1,5,T4,5,0.09244182401434461,0.8652793920173496,0.02717155047091132
+"evaluation questions, test block targets 75-93",1,5,T4g,5,0.1013738585062803,0.934622292922932,0.07163029611948793
+"evaluation questions, test block targets 75-93",1,5,T4g_m,5,0.1013738585062803,0.934622292922932,0.07163029611948793
+"evaluation questions, test block targets 75-93",1,5,T4r_matched,5,0.08845099825068366,0.9174587587379204,-0.007898739814562497
+"evaluation questions, test block targets 75-93",1,5,T4r_selected,5,0.08845099825068366,0.9174587587379204,-0.007898739814562497
+"evaluation questions, test block targets 75-93",1,5,T4s,5,0.08969409878772647,0.9248408725256141,0.10253280337049275
+"evaluation questions, test block targets 75-93",1,5,T4s_m,5,0.08960207937580444,0.9274550591720601,0.0754980549700547
+"evaluation questions, test block targets 75-93",1,5,T4s_m1,5,0.0917330905595011,0.9298285044740888,0.10053610155795163
+"evaluation questions, test block targets 75-93",1,5,T4s_m2,5,0.08988546611331663,0.9292973316223488,0.06782182567508649
+"evaluation questions, test block targets 75-93",1,5,T4s_m3,5,0.09289019927653344,0.9270938580826835,0.07949542088067917
+"evaluation questions, test block targets 75-93",1,5,T5,5,0.10257113010766221,0.8348100136309335,0.04447048377766722
+"evaluation questions, test block targets 75-93",1,half,G1,5,0.08047057458194803,0.9012860656036388,0.11837743721479058
+"evaluation questions, test block targets 75-93",1,half,G1L,5,0.08065877952482617,0.9005232845605201,0.11946665837003052
+"evaluation questions, test block targets 75-93",1,half,G1f,5,0.08572268781283085,0.8948103727938058,0.10854975170166248
+"evaluation questions, test block targets 75-93",1,half,G2,5,0.07778536423735369,0.9047097226216275,0.09194198038258619
+"evaluation questions, test block targets 75-93",1,half,G2L,5,0.07782383486664893,0.9046480790044932,0.09269098076199296
+"evaluation questions, test block targets 75-93",1,half,T0,5,0.17905346940513991,0.02381393644733379,0.10854975170166285
+"evaluation questions, test block targets 75-93",1,half,T1,5,0.08485151102171322,0.888591571142309,0.05342514252662458
+"evaluation questions, test block targets 75-93",1,half,T1c,5,0.10872151758266738,0.9015351104277673,0.1288981021559049
+"evaluation questions, test block targets 75-93",1,half,T1s,5,0.17897420403776856,0.03648135619307358,0.09598029388126458
+"evaluation questions, test block targets 75-93",1,half,T2,5,0.07795064496601574,0.9041730256852325,0.08270019491055706
+"evaluation questions, test block targets 75-93",1,half,T3,5,0.07278014170229125,0.9270133909225438,0.04696745537930438
+"evaluation questions, test block targets 75-93",1,half,T4,5,0.07965338502394939,0.917403899430554,0.0854797879533645
+"evaluation questions, test block targets 75-93",1,half,T4g,5,0.10333064565159884,0.9374159182304469,0.11928250918901077
+"evaluation questions, test block targets 75-93",1,half,T4g_m,5,0.11112506865064223,0.9371233201744417,0.1015273022564441
+"evaluation questions, test block targets 75-93",1,half,T4r_matched,5,0.07520423061052801,0.9200266769236226,0.040050600763725366
+"evaluation questions, test block targets 75-93",1,half,T4r_selected,5,0.07520423061052801,0.9200266769236226,0.040050600763725366
+"evaluation questions, test block targets 75-93",1,half,T4s,5,0.09596048737063774,0.9347819122478731,0.11750176472045963
+"evaluation questions, test block targets 75-93",1,half,T4s_m,5,0.09596048737063774,0.9347819122478731,0.11750176472045963
+"evaluation questions, test block targets 75-93",1,half,T4s_m1,5,0.09600898606097877,0.9352848727548777,0.126148562583926
+"evaluation questions, test block targets 75-93",1,half,T4s_m2,5,0.09593405270480533,0.9361847338516934,0.11574468388864012
+"evaluation questions, test block targets 75-93",1,half,T4s_m3,5,0.09598914958240326,0.9348474989244828,0.1158876081560671
+"evaluation questions, test block targets 75-93",1,half,T5,5,0.08014507989154891,0.9179646239411406,0.052623429309420586
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,10,G1,5,0.11609728368265064,0.7317108526808631,0.03379197670683966
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,10,G1L,5,0.11648081256410776,0.7325642679494511,0.03873422484737691
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,10,G1f,5,0.11674352843959404,0.7275335889967446,0.03541596060150585
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,10,G2,5,0.11300181844930302,0.747344771070063,0.001399525500729254
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,10,G2L,5,0.11287475496222324,0.7481786762263472,0.0030954624348226755
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,10,T0,5,0.17001846942814935,0.0074025307804071235,0.03182964278995538
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,10,T1,5,0.12597735000606464,0.6719488617529488,-0.0062496781155200794
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,10,T1c,5,0.13645445781351095,0.7338003169702747,0.06881817214875971
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,10,T1s,5,0.17019621750954012,0.04056687605036438,0.027369149463083775
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,10,T2,5,0.1127558063827931,0.7495739385178227,0.016401515381315436
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,10,T3,5,0.07476565402907105,0.9031968004383474,-0.009166967665831234
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,10,T4,5,0.08386723276673881,0.8805030503365672,0.011154606791328379
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,10,T4g,5,0.0829766860058779,0.9336930325192971,0.05392718918821211
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,10,T4g_m,5,0.09159121430383246,0.9327177304656796,0.044452657211401944
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,10,T4r_matched,5,0.07308163150648148,0.9144590673513291,-0.008591685737113972
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,10,T4r_selected,5,0.07308163150648148,0.9144590673513291,-0.008591685737113972
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,10,T4s,5,0.08031711486536401,0.9313535324359796,0.049337819833484606
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,10,T4s_m,5,0.08031711486536401,0.9313535324359796,0.049337819833484606
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,10,T4s_m1,5,0.08065031962638111,0.9319635897402128,0.07265964886711083
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,10,T4s_m2,5,0.08101578080922386,0.9296039723163207,0.06719219957666686
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,10,T4s_m3,5,0.08085473546250034,0.9283518013259098,0.0775281096664326
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,10,T5,5,0.08920309965660903,0.8629083693243764,0.08534911646983283
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,25,G1,5,0.09884359144004949,0.8129622769554283,0.08240741870336993
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,25,G1L,5,0.09894398310306121,0.812809052107531,0.08416098373490304
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,25,G1f,5,0.09962280709135167,0.809826414631997,0.08984643039875764
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,25,G2,5,0.09704350268408984,0.8209515268958558,0.04400812430808114
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,25,G2L,5,0.09693894131148896,0.8215028136644991,0.04536459628772742
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,25,T0,5,0.16969815896393628,0.021506261774430747,0.08831176352740108
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,25,T1,5,0.10706129152789312,0.7765354397455513,0.0044932744885860035
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,25,T1c,5,0.12461737498020768,0.8138226748604549,0.07158333813324906
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,25,T1s,5,0.17094864397209647,-0.03602122346220186,0.06896042554004389
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,25,T2,5,0.09759107709824258,0.8217731873557972,0.031792152460654574
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,25,T3,5,0.07251284634196288,0.9089815531151219,0.0004812177913114557
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,25,T4,5,0.08010594836239374,0.8898715003582595,0.022820139439442326
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,25,T4g,5,0.07908700028192843,0.9344671822709618,0.09325031310059104
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,25,T4g_m,5,0.09349319007503923,0.9335842077676041,0.08972029296932835
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,25,T4r_matched,5,0.07158201150670099,0.9130131040023899,0.0020119250774694956
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,25,T4r_selected,5,0.07158201150670099,0.9130131040023899,0.0020119250774694956
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,25,T4s,5,0.07748286653737056,0.9345324418372847,0.09082040287265984
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,25,T4s_m,5,0.07748286653737056,0.9345324418372847,0.09082040287265984
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,25,T4s_m1,5,0.0799964387125968,0.9297370304215598,0.08092430589046964
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,25,T4s_m2,5,0.07793014366489617,0.9305900446390629,0.08905004153211141
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,25,T4s_m3,5,0.07914985652191311,0.9299768993483637,0.08579425931029294
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,25,T5,5,0.07400409859032764,0.91063016486683,0.07237901192684888
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,5,G1,5,0.1354129599068004,0.623628706730716,0.02931400918570388
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,5,G1L,5,0.13611567460164067,0.6289854030074292,0.033493893052674056
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,5,G1f,5,0.13583075845065656,0.6187512005364586,0.031280887668682276
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,5,G2,5,0.13209822504966612,0.6317548391128305,0.006889401726510655
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,5,G2L,5,0.1320104832261913,0.6328027402591786,0.006486164796626915
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,5,T0,5,0.1706416332070903,0.006891638790554784,0.029556535724571092
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,5,T1,5,0.14610255970789826,0.5534158873010223,0.005757526174207552
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,5,T1c,5,0.15186018841137852,0.6287502495679883,0.06284059792002976
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,5,T1s,5,0.17262440266353696,-0.016977322676839747,0.018987581842476738
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,5,T2,5,0.13105996402256287,0.6382166317670224,0.0024466078860166606
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,5,T3,5,0.07788183775482294,0.9036186123061904,0.006378758245457148
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,5,T4,5,0.09060713454887272,0.8552654579291039,0.02128048729111841
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,5,T4g,5,0.09060880577263393,0.9300321009266224,0.058006228268749994
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,5,T4g_m,5,0.08346150290782314,0.9321988687468302,0.060894247807034806
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,5,T4r_matched,5,0.07690789341338714,0.9162853520116834,0.007029181391750161
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,5,T4r_selected,5,0.07690789341338714,0.9162853520116834,0.007029181391750161
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,5,T4s,5,0.0807611143848321,0.9291113021106291,0.040369664449239534
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,5,T4s_m,5,0.08052700664367676,0.928558367608413,0.02215092861671389
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,5,T4s_m1,5,0.08110603500930336,0.9314223720991366,0.0674412083022246
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,5,T4s_m2,5,0.07959423869096512,0.9285886807487932,0.043047299245628196
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,5,T4s_m3,5,0.08133434645179724,0.9283795741314513,0.07817432957520722
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,5,T5,5,0.10779984672735647,0.8034360848169714,0.05745219934207074
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,half,G1,5,0.08989409376316523,0.8514904668944961,0.07444864712913819
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,half,G1L,5,0.08983484615428301,0.8512007611856374,0.0763474382990135
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,half,G1f,5,0.0909479536515053,0.8489303313461651,0.08090492326569312
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,half,G2,5,0.08696587619853262,0.8586786379255396,0.050005265939722675
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,half,G2L,5,0.08683069693924235,0.8592316449247541,0.05428005136125976
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,half,T0,5,0.17013876499355216,0.01936775758694522,0.08084799289321173
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,half,T1,5,0.09204386194427769,0.8410071337073903,0.02697940568585802
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,half,T1c,5,0.11765300210925053,0.8519643105591801,0.07910395065297411
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,half,T1s,5,0.1695676259000113,0.08179351415029566,0.08316878026061951
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,half,T2,5,0.08693314507922237,0.8594642004630865,0.0483986095088274
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,half,T3,5,0.0719592636443937,0.9170002004022676,0.030875558081461852
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,half,T4,5,0.07669877352804973,0.9057759341047223,0.051214646165915846
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,half,T4g,5,0.08786858424680848,0.9342564264367221,0.09383194833231587
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,half,T4g_m,5,0.09520621977424527,0.9332090581883064,0.08339930994280201
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,half,T4r_matched,5,0.07485879183550591,0.9117620967929294,0.03234778510756655
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,half,T4r_selected,5,0.07485879183550591,0.9117620967929294,0.03234778510756655
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,half,T4s,5,0.08137883081654726,0.9343068389240503,0.09679014054684627
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,half,T4s_m,5,0.08137883081654726,0.9343068389240503,0.09679014054684627
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,half,T4s_m1,5,0.08172151213490879,0.9336052150674788,0.09409960573178068
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,half,T4s_m2,5,0.08136643315960033,0.9340484709066205,0.09023068014436887
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,half,T4s_m3,5,0.08139824764259979,0.9339490065160941,0.09456331015195114
+"development pass on tuning questions (also used for selection, so optimistic); not the confirmatory test; validation targets 56-74",5,half,T5,5,0.07488087300902235,0.9225538242215677,0.07583077109048171
+"evaluation questions, test block targets 79-93",5,10,G1,5,0.1141714682344814,0.7746132472953414,0.06621438726422055
+"evaluation questions, test block targets 79-93",5,10,G1L,5,0.11416875362105058,0.7757781031281185,0.07272756851041129
+"evaluation questions, test block targets 79-93",5,10,G1f,5,0.11779495954336716,0.758524550134313,0.05058119289728016
+"evaluation questions, test block targets 79-93",5,10,G2,5,0.11409831114283822,0.7781233742363373,0.03606020025695052
+"evaluation questions, test block targets 79-93",5,10,G2L,5,0.11387638512631779,0.778796836166902,0.03659855769406054
+"evaluation questions, test block targets 79-93",5,10,T0,5,0.1801521120639757,0.00957103936462959,0.050581192897279935
+"evaluation questions, test block targets 79-93",5,10,T1,5,0.12928550534150313,0.7069470412715834,0.013140161740553862
+"evaluation questions, test block targets 79-93",5,10,T1c,5,0.135522467805844,0.7757315536912699,0.10388541363470967
+"evaluation questions, test block targets 79-93",5,10,T1s,5,0.17978774778371873,0.07125471447721787,0.05050929153360689
+"evaluation questions, test block targets 79-93",5,10,T2,5,0.11436298206766422,0.7794030231631119,0.028290941283842276
+"evaluation questions, test block targets 79-93",5,10,T3,5,0.0835972023730595,0.9050432429584383,-0.004966382495433597
+"evaluation questions, test block targets 79-93",5,10,T4,5,0.08863407276977905,0.880946161629093,0.00751820949398811
+"evaluation questions, test block targets 79-93",5,10,T4g,5,0.09743282713914103,0.9362751215469298,0.08497729657619886
+"evaluation questions, test block targets 79-93",5,10,T4g_m,5,0.10719681808376462,0.9365795993271263,0.07415752422811188
+"evaluation questions, test block targets 79-93",5,10,T4r_matched,5,0.0841903856208599,0.913587440958773,-0.005682128989140463
+"evaluation questions, test block targets 79-93",5,10,T4r_selected,5,0.0841903856208599,0.913587440958773,-0.005682128989140463
+"evaluation questions, test block targets 79-93",5,10,T4s,5,0.09001013112843763,0.932303649100259,0.09743368881455022
+"evaluation questions, test block targets 79-93",5,10,T4s_m,5,0.09001013112843763,0.932303649100259,0.09743368881455022
+"evaluation questions, test block targets 79-93",5,10,T4s_m1,5,0.09118029697511572,0.9319357788487788,0.09993991856455231
+"evaluation questions, test block targets 79-93",5,10,T4s_m2,5,0.09069669050253007,0.9310961975040233,0.06429009866938923
+"evaluation questions, test block targets 79-93",5,10,T4s_m3,5,0.09014503994824805,0.9295649958868843,0.0816490425933628
+"evaluation questions, test block targets 79-93",5,10,T5,5,0.08733401107742615,0.8756749349018828,0.09324637083540165
+"evaluation questions, test block targets 79-93",5,25,G1,5,0.09331484015570515,0.8566125512311695,0.05547151430800055
+"evaluation questions, test block targets 79-93",5,25,G1L,5,0.09354583924961514,0.8562319753931227,0.059702779381486035
+"evaluation questions, test block targets 79-93",5,25,G1f,5,0.0971599800710509,0.8476761724422139,0.03943774959320027
+"evaluation questions, test block targets 79-93",5,25,G2,5,0.0933734070509264,0.8570304495664386,0.027629226660688067
+"evaluation questions, test block targets 79-93",5,25,G2L,5,0.0931873623868916,0.8573096657906512,0.029892187408612575
+"evaluation questions, test block targets 79-93",5,25,T0,5,0.1797865180782728,0.007781338901797089,0.039437749593199706
+"evaluation questions, test block targets 79-93",5,25,T1,5,0.10585755456851775,0.8127761765071719,0.019573459149383573
+"evaluation questions, test block targets 79-93",5,25,T1c,5,0.12070865018974553,0.8575185116773983,0.10656273678925524
+"evaluation questions, test block targets 79-93",5,25,T1s,5,0.17988732594857257,0.04289874818856194,0.03143361507890078
+"evaluation questions, test block targets 79-93",5,25,T2,5,0.09391980395710756,0.857937855486686,0.05251615586624468
+"evaluation questions, test block targets 79-93",5,25,T3,5,0.0783822627746295,0.9093250948988849,0.019542478711288863
+"evaluation questions, test block targets 79-93",5,25,T4,5,0.08435765619126587,0.8938120899707226,0.02420490594791888
+"evaluation questions, test block targets 79-93",5,25,T4g,5,0.09061050833650733,0.9357218436841668,0.08611972552194605
+"evaluation questions, test block targets 79-93",5,25,T4g_m,5,0.10568025997585169,0.9361508434507432,0.04297746327181573
+"evaluation questions, test block targets 79-93",5,25,T4r_matched,5,0.07797003130679661,0.913970615597154,0.019583037902117142
+"evaluation questions, test block targets 79-93",5,25,T4r_selected,5,0.07797003130679661,0.913970615597154,0.019583037902117142
+"evaluation questions, test block targets 79-93",5,25,T4s,5,0.08872236716964013,0.9305755832173498,0.07669259050276023
+"evaluation questions, test block targets 79-93",5,25,T4s_m,5,0.08872236716964013,0.9305755832173498,0.07669259050276023
+"evaluation questions, test block targets 79-93",5,25,T4s_m1,5,0.09054794561407675,0.9292913213520745,0.08595739678702374
+"evaluation questions, test block targets 79-93",5,25,T4s_m2,5,0.08887197980373493,0.9296297169707681,0.09493721078197544
+"evaluation questions, test block targets 79-93",5,25,T4s_m3,5,0.08978987027773688,0.9318294075459266,0.07467479474806765
+"evaluation questions, test block targets 79-93",5,25,T5,5,0.0751831631240364,0.9131461318715157,0.07324406000971342
+"evaluation questions, test block targets 79-93",5,5,G1,5,0.13111519463940666,0.688382430983425,0.0553095884644562
+"evaluation questions, test block targets 79-93",5,5,G1L,5,0.1310712798000477,0.6928840839703285,0.059166555116100375
+"evaluation questions, test block targets 79-93",5,5,G1f,5,0.13498067668642041,0.6630499413015704,0.04437318101838711
+"evaluation questions, test block targets 79-93",5,5,G2,5,0.12886750368402056,0.7003497277957841,0.0336717175244073
+"evaluation questions, test block targets 79-93",5,5,G2L,5,0.1286923637977047,0.7009701080062767,0.03442822757824725
+"evaluation questions, test block targets 79-93",5,5,T0,5,0.18028404575394555,0.008432214753321194,0.04437318101838713
+"evaluation questions, test block targets 79-93",5,5,T1,5,0.14186653648258032,0.6221134610179017,0.017328692666768713
+"evaluation questions, test block targets 79-93",5,5,T1c,5,0.14921093248705738,0.6921935327575378,0.10267906406158622
+"evaluation questions, test block targets 79-93",5,5,T1s,5,0.18186306476075365,0.004938552307009482,0.019609795171643483
+"evaluation questions, test block targets 79-93",5,5,T2,5,0.12833905059355305,0.7055992816475148,0.03235657162713266
+"evaluation questions, test block targets 79-93",5,5,T3,5,0.08846932570892753,0.9089238070505173,0.000480860631252087
+"evaluation questions, test block targets 79-93",5,5,T4,5,0.09182799788315095,0.8659556120773754,0.013649337925990412
+"evaluation questions, test block targets 79-93",5,5,T4g,5,0.10834697707514088,0.933008520692783,0.0642347546643364
+"evaluation questions, test block targets 79-93",5,5,T4g_m,5,0.09962800330708994,0.9346451164289068,0.0766683729047238
+"evaluation questions, test block targets 79-93",5,5,T4r_matched,5,0.09008932042556422,0.9177044966712493,0.00050359039292317
+"evaluation questions, test block targets 79-93",5,5,T4r_selected,5,0.09008932042556422,0.9177044966712493,0.00050359039292317
+"evaluation questions, test block targets 79-93",5,5,T4s,5,0.0911133811647258,0.9247513832855887,0.07920717357818922
+"evaluation questions, test block targets 79-93",5,5,T4s_m,5,0.08974597571796784,0.9276209792855786,0.06611924360383406
+"evaluation questions, test block targets 79-93",5,5,T4s_m1,5,0.09127582258421185,0.929782528535134,0.07738709380389468
+"evaluation questions, test block targets 79-93",5,5,T4s_m2,5,0.09028334960297897,0.9298202574481671,0.06779682616154939
+"evaluation questions, test block targets 79-93",5,5,T4s_m3,5,0.0928536273475219,0.9265492291190032,0.06464866481617478
+"evaluation questions, test block targets 79-93",5,5,T5,5,0.09981910858225479,0.8443535711224431,0.06303178965920733
+"evaluation questions, test block targets 79-93",5,half,G1,5,0.08151408960394693,0.901416493468657,0.06346644861333003
+"evaluation questions, test block targets 79-93",5,half,G1L,5,0.08178360002065185,0.9007163977877749,0.06643627503832929
+"evaluation questions, test block targets 79-93",5,half,G1f,5,0.08664405221887608,0.8952010010510427,0.04750655207968113
+"evaluation questions, test block targets 79-93",5,half,G2,5,0.07864431482664729,0.9049837782518374,0.05023789077578522
+"evaluation questions, test block targets 79-93",5,half,G2L,5,0.07869250052986188,0.9049895850780348,0.05372845465163658
+"evaluation questions, test block targets 79-93",5,half,T0,5,0.18052283676981679,0.008412113817220582,0.0475065520796808
+"evaluation questions, test block targets 79-93",5,half,T1,5,0.08565640594400023,0.8900291670099522,0.05704929573023006
+"evaluation questions, test block targets 79-93",5,half,T1c,5,0.1119280921866955,0.9020116779957711,0.10786392826195304
+"evaluation questions, test block targets 79-93",5,half,T1s,5,0.18045610380671911,0.02387490497831032,0.040426543921659855
+"evaluation questions, test block targets 79-93",5,half,T2,5,0.07898467040989088,0.9045873026619413,0.06700280752905598
+"evaluation questions, test block targets 79-93",5,half,T3,5,0.07181968686783992,0.9291528008795888,0.05759125667942474
+"evaluation questions, test block targets 79-93",5,half,T4,5,0.07773360990904886,0.918831041136458,0.07922394230047972
+"evaluation questions, test block targets 79-93",5,half,T4g,5,0.10146304447239407,0.9371801604083814,0.0781641738001142
+"evaluation questions, test block targets 79-93",5,half,T4g_m,5,0.10890667284566251,0.9367022266017828,0.05659410827501132
+"evaluation questions, test block targets 79-93",5,half,T4r_matched,5,0.07418924007758897,0.922343898994314,0.059262608558159555
+"evaluation questions, test block targets 79-93",5,half,T4r_selected,5,0.07418924007758897,0.922343898994314,0.059262608558159555
+"evaluation questions, test block targets 79-93",5,half,T4s,5,0.09459654407898374,0.9346722021795977,0.09225324043339556
+"evaluation questions, test block targets 79-93",5,half,T4s_m,5,0.09459654407898374,0.9346722021795977,0.09225324043339556
+"evaluation questions, test block targets 79-93",5,half,T4s_m1,5,0.09470038225240418,0.9349444270158844,0.08580908602940794
+"evaluation questions, test block targets 79-93",5,half,T4s_m2,5,0.09452167282185406,0.9363559076939587,0.08786793926664523
+"evaluation questions, test block targets 79-93",5,half,T4s_m3,5,0.09477991333675542,0.9343349367776167,0.08563749824554928
+"evaluation questions, test block targets 79-93",5,half,T5,5,0.07796132360029018,0.9208544772193094,0.08222660789127038
