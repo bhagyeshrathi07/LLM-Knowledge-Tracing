@@ -39,9 +39,12 @@ MODELS = {"olmo2-7b": "OLMo-2 7B", "olmo1-7b": "OLMo-1 7B", "pythia-7b": "Pythia
           "pythia-3b": "Pythia 2.8B", "amber-7b": "Amber 7B", "k2-65b": "K2 65B"}
 
 # row -> (contrast in the table, sign applied to it, colour, marker face filled, legend label).
-# The learned-discrimination row is a variant of T-SKIRT: same colour, open marker.
+# A variant of a family keeps the family's colour and gets an open marker: the
+# learned-discrimination row of T-SKIRT, and BKT restricted to its settings without recency.
 ROWS = {
     "DriftIRT": ("DriftIRT minus Baseline*", 1, "#eb6834", True, "DriftIRT"),
+    "BKT": ("BKT minus Baseline*", 1, "#1baf7a", True, "BKT"),
+    "BKT without recency": ("BKT without recency minus Baseline*", 1, "#1baf7a", False, "BKT without recency"),
     "T-SKIRT": ("T-SKIRT minus Baseline*", 1, "#2a78d6", True, "T-SKIRT (discrimination fixed)"),
     "T-SKIRT, learned discrimination": ("T-SKIRT, learned discrimination minus Baseline*", 1, "#2a78d6", False,
                                         "T-SKIRT, learned discrimination"),
@@ -86,11 +89,11 @@ def main() -> None:
     missing = [m for m in MODELS if m not in set(table["model"])]
     if missing:
         raise SystemExit(f"Models missing from {TABLE.name}: {missing}")
-    step = 0.17
+    step = 0.8 / max(len(present), 4)   # the rows of one model share a band of height 1
     offsets = {name: (i - (len(present) - 1) / 2) * step for i, name in enumerate(present)}
     ypos = {m: i for i, m in enumerate(MODELS)}
 
-    fig, axes = plt.subplots(1, 2, figsize=(11, 5.6), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(11, 5.6 + 0.45 * max(len(present) - 4, 0)), sharey=True)
     fig.patch.set_facecolor(SURFACE)
     for ax, (metric, title, xlabel, left_note, right_note) in zip(axes, PANELS, strict=True):
         pts = points(table, metric)

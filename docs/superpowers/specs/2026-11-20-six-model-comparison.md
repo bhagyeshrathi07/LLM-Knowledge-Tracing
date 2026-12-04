@@ -731,3 +731,190 @@ gap as an effect of the corrections. The scope of what is superseded was narrowe
 19-setting table and widened to the tokens-seen clock. The count of comparisons, the
 correction to §9, the added gate checks and the statement above were added. No number in
 the tables changed.
+
+## 13. BKT: grid entered and frozen (2026-12-04, before any six-model BKT run under this spec)
+
+This section is the BKT entry that §3.2 left open. It is written at the end of the file so
+that the text of §1 to §11 stays exactly as it was when the T-SKIRT run was launched.
+
+**Who enters it.** §3.2 gives this entry and the runs to Bhagyesh. Ronak enters it and
+makes the run on 2026-12-04, because a submission is due that day. The proposed grid was
+sent to Bhagyesh the same day. The BKT code (`src/llm_kt/bkt.py`) is his and is not
+changed; the file is identical on his branch and on this one.
+
+**Procedure.** BKT as described in project notes §9: a two-state model per subject with a
+guess and a slip for every question, shrunk toward an anchor with pseudo-count `kappa` and
+computed from counts weighted by `rho` per checkpoint of age (`rho` = 1.0 is no recency).
+The fit is MAP-EM, stopped after 50 iterations or when the mean log-likelihood per
+observation changes by less than 1e-5. With `rho` below 1 the per-question step is a
+forgetting-factor approximation, not an exact EM step.
+
+**Grid (the proposal of §3.2, unchanged).** `kappa` in {0.1, 1} × `rho` in {0.9, 1.0} ×
+anchor in {skill, Fluid with `theta_lo` −2 and `theta_hi` 1}. 8 settings, the same for all
+six models, named `bkt_k<kappa>_r<rho>_skill` and `bkt_k<kappa>_r<rho>_fluid_lo-2_hi1`.
+The values come from the OLMo-2 work of project notes §9 and §12. The grid is not extended
+after results are seen; a winner on an edge is flagged.
+
+**Rows reported per model (as §3.2).**
+
+- **BKT:** the setting with the lowest validation log-loss among the 8.
+- **BKT without recency:** the setting with the lowest validation log-loss among the 4
+  with `rho` = 1.0. It is reported whether or not it is the family winner. If the family
+  winner itself has `rho` = 1.0, the two rows are the same setting and the table says so.
+
+Selection is per model, on validation rows only, by the rule of §3.3. The contrasts are
+those of §4, which already counts these two rows.
+
+**Runs.** `scripts/run_six_bkt.sh` records this file's SHA-256, snapshots the source tree,
+and starts 24 jobs (6 models × 2 anchors × 2 values of `kappa`), at most eight at a time
+with one thread each:
+
+    python scripts/run_models.py --models <model> --benchmarks mmlu --horizon 1 \
+        --predictors bkt --kappa <0.1 or 1> --rho 0.9 1.0 --anchor <skill or fluid> \
+        --theta-lo -2 --theta-hi 1 --tag six_bkt_<anchor>_k<kappa>_<model>
+
+`--theta-lo` and `--theta-hi` have no effect with the skill anchor. The baselines are not
+rerun; the completeness gate of §4 checks that the BKT rows cover the same (target,
+subject) slices with the same item counts.
+
+**Checks before a number is printed.** The completeness gate of §4, and for every result
+file a run record whose arguments match the command above and whose source digests are
+identical across the 24 files. The run writes no diagnostics for the BKT fit, so whether
+each fit reached its tolerance within 50 iterations is not recorded. That is a limit of
+this row, stated here before the run.
+
+**Disclosures.**
+
+- One of the eight settings (skill anchor, `kappa` 0.1, `rho` 0.9, the setting selected
+  on OLMo-2 in project notes §9) was run by Bhagyesh on all six models on 2026-12-03,
+  from the `main` version of the code, and its validation and test scores were published
+  for every model (`docs/results/bkt_all_models/` on `bhagyesh_branch`, commit 0a02035).
+  Ronak read them on 2026-12-04 and compared its test log-loss with Baseline* by
+  subtracting the two published tables: −0.005 (OLMo-2), −0.011 (OLMo-1), −0.012
+  (Pythia 6.9B), −0.012 (Pythia 2.8B), +0.004 (Amber), +0.017 (K2); no intervals.
+- The grid above is the proposal as it stood in the copy of this file archived on
+  2026-12-03 at 15:54 (§12), before that commit, and it is entered without change.
+- For OLMo-2, BKT settings were selected and scored on the test block in earlier work
+  (project notes §9, §10 and §12). §5 already says the test blocks had been examined.
+- His result file is not used. All eight settings are run again here with run records.
+  His item-average rows agree with the baseline files of this comparison row for row
+  (same slices, item counts and blocks; largest log-loss difference 1e-16).
+
+### 13.1 Run record (2026-12-04)
+
+Launched 10:36:24, finished 11:32:06, 24 jobs, no error in any log. This file as it stood
+at launch (everything above this heading) has SHA-256
+`3a065944fb34927d8653624e0759d961935e9f4b8710ceacabd4fcd5e52c0558`
+(`docs/results/six_models/spec_sha256_at_bkt_run.txt`); a copy is in the source snapshot
+`data/processed/six_models_source_snapshots/2026-12-04_1036_bkt_before_run.tar.gz`
+(SHA-256 and commit in `docs/results/six_models/source_snapshot_bkt_sha256.txt`). The
+analysis script got its two BKT rows and their tests while the run was in progress,
+before any BKT result of this run existed.
+
+**Gates.** Passed for all six models: completeness on the roster of 36 predictors, and 24
+run records whose arguments match §13 and whose source digests are identical.
+
+**Selection on the validation block** (log-loss).
+
+| Model       | BKT                            | Validation | BKT without recency        | Validation |
+| ----------- | ------------------------------ | ---------- | -------------------------- | ---------- |
+| OLMo-2 7B   | `bkt_k0.1_r0.9_skill`          | 0.3258     | `bkt_k1_r1_fluid_lo-2_hi1` | 0.3597     |
+| OLMo-1 7B   | `bkt_k0.1_r0.9_skill`          | 0.4102     | `bkt_k1_r1_fluid_lo-2_hi1` | 0.4888     |
+| Pythia 6.9B | `bkt_k0.1_r0.9_skill`          | 0.4127     | `bkt_k1_r1_skill`          | 0.4566     |
+| Pythia 2.8B | `bkt_k0.1_r0.9_fluid_lo-2_hi1` | 0.4133     | `bkt_k0.1_r1_skill`        | 0.4792     |
+| Amber 7B    | `bkt_k0.1_r0.9_skill`          | 0.4340     | `bkt_k0.1_r1_skill`        | 0.4601     |
+| K2 65B      | `bkt_k0.1_r0.9_fluid_lo-2_hi1` | 0.2721     | `bkt_k1_r1_fluid_lo-2_hi1` | 0.3193     |
+
+The family winner has `rho` 0.9 and `kappa` 0.1 in every model, so the two rows are
+different settings everywhere. The grid has two values per dial; every setting is at an
+end of it by construction. The full validation grid is in `selection.csv`. The smallest
+margins between a chosen setting and its runner-up are 0.0007 for the BKT row (OLMo-2,
+skill against Fluid anchor at `kappa` 0.1, `rho` 0.9) and 0.0005 for BKT without recency
+(Pythia 2.8B, `kappa` 0.1 against `kappa` 1 with the skill anchor).
+
+**Test block.** Log-loss and AUC of the two rows.
+
+| Model       | BKT log-loss | BKT without recency log-loss | BKT AUC | BKT without recency AUC |
+| ----------- | ------------ | ---------------------------- | ------- | ----------------------- |
+| OLMo-2 7B   | 0.3095       | 0.3532                       | 0.9326  | 0.9179                  |
+| OLMo-1 7B   | 0.3306       | 0.4394                       | 0.9227  | 0.8909                  |
+| Pythia 6.9B | 0.2957       | 0.4253                       | 0.9291  | 0.8424                  |
+| Pythia 2.8B | 0.3023       | 0.4048                       | 0.9227  | 0.8619                  |
+| Amber 7B    | 0.3963       | 0.4537                       | 0.8715  | 0.8329                  |
+| K2 65B      | 0.2050       | 0.2801                       | 0.9721  | 0.9543                  |
+
+**Paired differences on the test block, log-loss** (95% interval; negative means the BKT
+row is better; "n.d." = no demonstrated difference).
+
+| Model       | BKT − Baseline*                  | BKT − Baseline             | BKT without recency − Baseline* | BKT without recency − Baseline   |
+| ----------- | -------------------------------- | -------------------------- | ------------------------------- | -------------------------------- |
+| OLMo-2 7B   | −0.0051 [−0.0111, +0.0043], n.d. | −0.0652 [−0.0782, −0.0461] | +0.0386 [+0.0315, +0.0441]      | −0.0216 [−0.0277, −0.0157]       |
+| OLMo-1 7B   | −0.0109 [−0.0153, −0.0054]       | −0.1557 [−0.1719, −0.1405] | +0.0979 [+0.0738, +0.1329]      | −0.0468 [−0.0769, −0.0110]       |
+| Pythia 6.9B | −0.0114 [−0.0154, −0.0067]       | −0.1259 [−0.1403, −0.1113] | +0.1181 [+0.0983, +0.1379]      | +0.0036 [−0.0086, +0.0164], n.d. |
+| Pythia 2.8B | +0.0025 [−0.0070, +0.0138], n.d. | −0.1032 [−0.1234, −0.0787] | +0.1049 [+0.0911, +0.1183]      | −0.0008 [−0.0064, +0.0065], n.d. |
+| Amber 7B    | +0.0041 [−0.0031, +0.0136], n.d. | −0.0541 [−0.0641, −0.0439] | +0.0614 [+0.0494, +0.0769]      | +0.0032 [−0.0020, +0.0122], n.d. |
+| K2 65B      | −0.0214 [−0.0239, −0.0183]       | −0.0786 [−0.0837, −0.0731] | +0.0538 [+0.0479, +0.0591]      | −0.0035 [−0.0069, −0.0003]       |
+
+**Paired differences on the test block, AUC** (positive means the BKT row is better).
+
+| Model       | BKT − Baseline*                  | BKT − Baseline             | BKT without recency − Baseline* | BKT without recency − Baseline   |
+| ----------- | -------------------------------- | -------------------------- | ------------------------------- | -------------------------------- |
+| OLMo-2 7B   | −0.0009 [−0.0026, −0.0000]       | +0.0169 [+0.0136, +0.0195] | −0.0157 [−0.0178, −0.0135]      | +0.0021 [+0.0015, +0.0029]       |
+| OLMo-1 7B   | +0.0005 [+0.0002, +0.0009]       | +0.0397 [+0.0354, +0.0441] | −0.0313 [−0.0403, −0.0254]      | +0.0079 [−0.0008, +0.0139], n.d. |
+| Pythia 6.9B | +0.0014 [−0.0010, +0.0035], n.d. | +0.0788 [+0.0627, +0.0959] | −0.0853 [−0.1061, −0.0676]      | −0.0079 [−0.0236, +0.0049], n.d. |
+| Pythia 2.8B | −0.0050 [−0.0080, −0.0025]       | +0.0531 [+0.0389, +0.0697] | −0.0658 [−0.0850, −0.0505]      | −0.0077 [−0.0173, −0.0002]       |
+| Amber 7B    | −0.0013 [−0.0049, +0.0012], n.d. | +0.0391 [+0.0317, +0.0469] | −0.0398 [−0.0481, −0.0321]      | +0.0005 [−0.0007, +0.0018], n.d. |
+| K2 65B      | +0.0010 [+0.0008, +0.0012]       | +0.0188 [+0.0165, +0.0212] | −0.0167 [−0.0188, −0.0148]      | +0.0010 [+0.0004, +0.0017]       |
+
+**Sensitivity to the baseline's smoothing.** Against the `alpha` = 0 rows, three log-loss
+readings of BKT against Baseline* change: OLMo-1 and Pythia 6.9B go from "BKT better" to
+no demonstrated difference (+0.0014 [−0.0013, +0.0047] and −0.0030 [−0.0070, +0.0020]),
+and Pythia 2.8B goes from no demonstrated difference to "Baseline* better" (+0.0130
+[+0.0035, +0.0241]). Against Baseline* with `alpha` = 0, BKT is better only in K2
+(−0.0078 [−0.0110, −0.0041]). No other log-loss reading of a BKT row changes, and none
+changes for DriftIRT or T-SKIRT (§12).
+
+**Number of comparisons.** With the two BKT rows the table holds 23 kinds of contrast for
+each model: 138 per metric and 276 in total, the count §4 gives for five learner rows.
+
+**What the tables say, and no more.**
+
+- BKT has lower test log-loss than the equal-weight Baseline in all six models.
+- Against Baseline* it is lower in three models (OLMo-1, Pythia 6.9B, K2) and shows no
+  demonstrated difference in three (OLMo-2, Pythia 2.8B, Amber). That count does not
+  survive the change of the baseline's smoothing (above).
+- BKT without recency has higher log-loss and lower AUC than Baseline* in all six
+  models. Against the equal-weight Baseline, where neither side has recency, its
+  log-loss is lower in three models (OLMo-2, OLMo-1, K2) and shows no demonstrated
+  difference in three.
+- DriftIRT's test log-loss is below BKT's in all six models as point estimates. No paired
+  difference between two learner rows is specified in §4 and none was computed.
+
+**Agreement with the run of 2026-12-03 on the one shared setting.** For
+`bkt_k0.1_r0.9_skill`, this run and Bhagyesh's (another machine, the `main` version of
+the harness, the same `bkt.py`) agree on the pooled log-loss of every block of every
+model to within 0.00006 (validation 0.00002, test 0.000004). Slice by slice they do not
+agree exactly: 96 of 25,080 (target, subject) slices differ by more than 0.000001 and 15
+by more than 0.01 (largest 0.16, one Pythia 2.8B slice); K2 has none. The cause was not
+examined. An iterative fit with a stopping rule can end at a different point when
+floating-point details differ; that is a possibility, not a finding.
+
+**Change to the analysis script made after the run.** `score()` now bootstraps each
+predictor's standard errors in its own call from the same seed. In one call the
+predictors shared a random stream, so adding the BKT rows moved the standard errors of
+every other row. For the 84 score rows reported before, the standard errors in
+`scores.csv` changed by at most 0.0006 (Monte Carlo noise of 2,000 replicates); no
+document quotes them. Every point estimate in `scores.csv`, all 180 earlier rows of
+`paired_differences.csv` with their intervals and readings, and all 144 earlier rows of
+`selection.csv` are unchanged.
+
+**Limits.** Those of §12, and for BKT: the fit's convergence is not recorded; the grid has
+two values per dial; one setting had been scored on every test block before the grid was
+entered (§13, disclosures); in Pythia 2.8B that setting has test log-loss 0.2878 in the
+run of 2026-12-03 against 0.3023 for the setting chosen on validation here, and the
+choice is not revisited. DAS3H is not in the table.
+
+**Statement of §12.** The statement for the team and the advisor in §12 was written before
+this run and lists BKT among the rows not yet in the table. It had not been delivered
+when this run finished. When it is delivered, that limit reads "DAS3H is not yet in the
+six-model table", and the BKT result is the one recorded here.

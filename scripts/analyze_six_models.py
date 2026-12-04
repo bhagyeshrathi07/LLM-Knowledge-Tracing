@@ -7,7 +7,7 @@ Usage:
 Design: docs/superpowers/specs/2026-11-20-six-model-comparison.md. Reads, for each model,
 data/processed/models_six_base_<model>_h1.parquet and, for every family whose part of the
 spec is frozen (FAMILIES), models_six_<tag>_<model>_h1.parquet with its run record and
-solver diagnostics (written by the commands in §8 and §11 of the spec).
+solver diagnostics (written by the commands in §8, §11 and §13 of the spec).
 
 Order of work, per the spec:
   1. Completeness gate per model (§4): the expected roster on the expected slices, with
@@ -15,7 +15,8 @@ Order of work, per the spec:
   2. Procedure gate per model: each family's files must come from the procedure the spec
      names (the run record's arguments are compared with the frozen ones, and all files
      of one procedure must come from the same source files), and its solver diagnostics
-     must cover every fit and show every one accepted (§7, §11), or stop.
+     must cover every fit and show every one accepted (§7, §11), or stop. BKT writes no
+     solver diagnostics (§13), so its files pass on their run records alone.
   3. Selection from validation rows only (§3.3), written to selection.csv. The files are
      loaded whole, so this is a guarantee about what selection uses, not about what has
      been read.
@@ -58,8 +59,21 @@ BASE_ROSTER = [BASELINE, BASELINE_STAR, BASELINE_A0, BASELINE_STAR_A0]
 
 DRIFT_Q = (0.003, 0.01, 0.03)
 TSKIRT_NU = (0.25, 0.5, 1.0)
+BKT_KAPPA = (0.1, 1.0)
+BKT_RHO = (0.9, 1.0)      # 1.0 is no recency
+BKT_ANCHORS = ("skill", "fluid")
+BKT_THETA = (-2.0, 1.0)   # Fluid anchor: abilities that give a question's guess and 1 - slip
 RECAL_TOL = 1e-4     # acceptance tolerance of the recalibration fit (recalibrate.STEP_TOL)
 EXACT_STEP_TOL = 1e-6  # a DriftIRT update solved to convergence leaves a joint Newton step far below this
+
+# files a procedure writes next to its results and its gate reads; BKT writes none
+SIDECAR = {"drift exact": "_update_diag.parquet", "recalibration": "_diag.parquet"}
+
+
+def bkt_name(kappa: float, rho: float, anchor: str) -> str:
+    thetas = f"_lo{BKT_THETA[0]:g}_hi{BKT_THETA[1]:g}" if anchor == "fluid" else ""
+    return f"bkt_k{kappa:g}_r{rho:g}_{anchor}{thetas}"
+
 
 # arguments every learner run must have been made with (§2 of the spec), whatever its family
 COMMON_ARGS = {"benchmarks": ["mmlu"], "horizon": 1, "min_history": 2, "blocks": None,
@@ -69,6 +83,7 @@ COMMON_ARGS = {"benchmarks": ["mmlu"], "horizon": 1, "min_history": 2, "blocks":
 # have been made with, {predictor name: {dial: value}}, the procedure its files must come
 # from, and whether its part of the spec is frozen. Only frozen families are read; the
 # others are listed so that enabling one is a one-word change made when the spec is.
+# A family without tags has no files of its own: its row is chosen from another family's.
 FAMILIES: dict[str, dict] = {
     "DriftIRT": {
         "tags": {"driftx": {"predictors": ["drift_irt"], "q_theta": list(DRIFT_Q), "q_delta": list(DRIFT_Q),
@@ -89,6 +104,17 @@ FAMILIES: dict[str, dict] = {
         "procedure": "recalibration", "frozen": True,  # supplementary
         "grid": {f"tskirt_nu{nu:g}_checkpoint_idx_recal_tau{tau:g}_taua0.5": {"nu": nu, "tau": tau}
                  for nu in TSKIRT_NU for tau in (2.0, 4.0)}},
+    "BKT": {
+        "tags": {f"bkt_{anchor}_k{kappa:g}": {"predictors": ["bkt"], "kappa": [kappa], "rho": list(BKT_RHO),
+                                              "anchor": [anchor], "theta_lo": [BKT_THETA[0]],
+                                              "theta_hi": [BKT_THETA[1]]}
+                 for anchor in BKT_ANCHORS for kappa in BKT_KAPPA},
+        "procedure": "bkt", "frozen": True,   # frozen 2026-12-04 (spec §13)
+        "grid": {bkt_name(kappa, rho, anchor): {"kappa": kappa, "rho": rho}
+                 for anchor in BKT_ANCHORS for kappa in BKT_KAPPA for rho in BKT_RHO}},
+    "BKT without recency": {   # the rho = 1 settings of the BKT files, reported whether or not one wins
+        "tags": {}, "procedure": "bkt", "frozen": True,
+        "grid": {bkt_name(kappa, 1.0, anchor): {"kappa": kappa} for anchor in BKT_ANCHORS for kappa in BKT_KAPPA}},
 }
 
 
@@ -97,7 +123,7 @@ def families() -> dict[str, dict]:
 
 
 def pending() -> str:
-    waiting = [name for name, f in FAMILIES.items() if not f["frozen"]] + ["BKT", "DAS3H"]
+    waiting = [name for name, f in FAMILIES.items() if not f["frozen"]] + ["DAS3H"]
     return f"Not in this table yet (spec §3.2): {', '.join(waiting)}."
 
 
@@ -110,7 +136,7 @@ def files(model: str) -> list[Path]:
 
 
 def roster() -> list[str]:
-    return BASE_ROSTER + [name for f in families().values() for name in f["grid"]]
+    return list(dict.fromkeys(BASE_ROSTER + [name for f in families().values() for name in f["grid"]]))
 
 
 def drift_exact_problems(record: dict, updates: pd.DataFrame, model: str, predictors: list[str],
@@ -215,17 +241,19 @@ def procedure_problems(model: str, n_checkpoints: int, records: dict[str, dict[s
         for tag, expected_args in family["tags"].items():
             here = [p for p in predictors
                     if p in set(pd.read_parquet(result_file(tag, model), columns=["predictor"])["predictor"])]
-            sidecar = "_update_diag.parquet" if family["procedure"] == "drift exact" else "_diag.parquet"
-            needed = [result_file(tag, model, "_run.json"), result_file(tag, model, sidecar)]
+            sidecar = SIDECAR.get(family["procedure"])
+            needed = [result_file(tag, model, "_run.json")] + ([result_file(tag, model, sidecar)] if sidecar else [])
             missing = [f.name for f in needed if not f.exists()]
             if missing:
                 problems.append(f"{model}: {name} is missing {missing}")
                 continue
             record = json.loads(needed[0].read_text())
-            table = pd.read_parquet(needed[1])
             problems += run_record_problems(record, model, tag, expected_args)
             if records is not None:
                 records.setdefault(family["procedure"], {})[needed[0].name] = record
+            if not sidecar:
+                continue
+            table = pd.read_parquet(needed[1])
             if family["procedure"] == "drift exact":
                 problems += drift_exact_problems(record, table, model, here, n_checkpoints)
             else:
@@ -316,16 +344,20 @@ def select(val: pd.DataFrame, grid: dict[str, dict[str, float]]) -> pd.DataFrame
 
 
 def score(df: pd.DataFrame, order: list[str]) -> pd.DataFrame:
+    """Validation and test scores of the predictors in `order`, with bootstrap standard errors.
+
+    One call per predictor, each from the same seed: a predictor's standard errors then
+    do not depend on which other predictors are scored with it (in one call they share a
+    random stream, and adding a family moved every other row's standard errors).
+    """
     tables = []
     for block in ("val", "test"):
-        s = summarize(df[(df["block"] == block) & df["predictor"].isin(order)], by=["predictor"],
-                      n_boot=N_BOOT, seed=SEED)
-        s.insert(0, "block", block)
-        tables.append(s)
-    t = pd.concat(tables, ignore_index=True)
-    t["_o"] = t["predictor"].map({p: i for i, p in enumerate(order)})
-    t["_b"] = t["block"].map({"val": 0, "test": 1})
-    return t.sort_values(["_b", "_o"]).drop(columns=["_o", "_b"]).reset_index(drop=True)
+        for name in order:
+            s = summarize(df[(df["block"] == block) & (df["predictor"] == name)], by=["predictor"],
+                          n_boot=N_BOOT, seed=SEED)
+            s.insert(0, "block", block)
+            tables.append(s)
+    return pd.concat(tables, ignore_index=True)
 
 
 def contrasts(chosen: dict[str, str]) -> list[tuple[str, str, str]]:
@@ -400,11 +432,14 @@ def main() -> None:
     print("\nSelection on the validation block (lowest log-loss per model and family; edge = dials at a grid end)")
     print(selection[selection["chosen"]].set_index(["model", "family"])[["predictor", "log_loss", "edge"]]
           .round(4).to_string())
+    same = [m for m, c in chosen.items() if "BKT" in c and c["BKT"] == c.get("BKT without recency")]
+    if same:
+        print(f"BKT and BKT without recency are the same setting (the family winner has rho = 1) in: {', '.join(same)}")
 
     # 3. scores and paired differences
     all_scores, all_pairs = [], []
     for model, df in frames.items():
-        order = [BASELINE, BASELINE_A0, BASELINE_STAR, BASELINE_STAR_A0, *chosen[model].values()]
+        order = list(dict.fromkeys([BASELINE, BASELINE_A0, BASELINE_STAR, BASELINE_STAR_A0, *chosen[model].values()]))
         blocks = {b: (int(g["target_idx"].min()), int(g["target_idx"].max())) for b, g in df.groupby("block")}
         print(f"\n{'=' * 100}\n{model}: {CHECKPOINTS[model]} checkpoints; scored targets by block {blocks}\n{'=' * 100}")
         scores = score(df, order)

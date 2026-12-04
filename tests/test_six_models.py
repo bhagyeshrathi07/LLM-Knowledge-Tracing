@@ -122,6 +122,16 @@ class TestSelection:
         assert set(s["predictor"]) == set(GRID)
 
 
+def test_standard_errors_do_not_depend_on_the_rest_of_the_roster(six):
+    df = frame({"a": 0.40, "b": 0.50, "c": 0.45})
+    df["log_loss"] += df["skill"].map({s: 0.03 * i for i, s in enumerate(SUBJECTS)})   # subjects differ, so the errors are not zero
+    together = six.score(df, ["a", "b", "c"]).set_index(["block", "predictor"])
+    alone = six.score(df[df["predictor"] == "c"], ["c"]).set_index(["block", "predictor"])
+    assert list(together.index) == [(b, name) for b in ("val", "test") for name in ("a", "b", "c")]
+    assert together.loc[("test", "c"), "log_loss_se"] > 0
+    pd.testing.assert_frame_equal(together.loc[alone.index], alone)
+
+
 def test_contrasts_cover_primary_and_sensitivity(six):
     kinds = [k for k, _, _ in six.contrasts({"DriftIRT": "d"})]
     assert kinds == ["DriftIRT minus Baseline*", "DriftIRT minus Baseline", "Baseline* minus Baseline",
@@ -133,13 +143,86 @@ def test_roster_matches_the_spec_grid(six):
     names = six.roster()
     assert names[:4] == ["item_mean", "item_mean_ewma_r0.917004", "item_mean_a0", "item_mean_ewma_r0.917004_a0"]
     frozen = six.families()
-    assert len(names) == 4 + sum(len(f["grid"]) for f in frozen.values())
+    assert len(names) == len(set(names)) == 4 + len({name for f in frozen.values() for name in f["grid"]})
     assert "drift_irt_qt0.003_qd0.03_pv1_fv0_zres" in names
     assert list(frozen["DriftIRT"]["tags"]) == ["driftx"]    # the recomputed files, never the first run's
     assert len(six.FAMILIES["T-SKIRT"]["grid"]) == 9
     assert "tskirt_nu0.5_checkpoint_idx_recal_tau16" in six.FAMILIES["T-SKIRT"]["grid"]
     assert len(six.FAMILIES["T-SKIRT, learned discrimination"]["grid"]) == 6
     assert "tskirt_nu0.25_checkpoint_idx_recal_tau2_taua0.5" in six.FAMILIES["T-SKIRT, learned discrimination"]["grid"]
+
+
+class TestBKTRows:
+    """Spec §13: one family of eight settings, and a second row chosen from its rho = 1 settings."""
+
+    def test_grid_is_the_eight_frozen_settings(self, six):
+        grid = six.FAMILIES["BKT"]["grid"]
+        assert len(grid) == 8
+        assert {"bkt_k0.1_r0.9_skill", "bkt_k1_r1_skill", "bkt_k0.1_r1_fluid_lo-2_hi1",
+                "bkt_k1_r0.9_fluid_lo-2_hi1"} <= set(grid)
+        assert set(grid) <= set(six.roster())
+
+    def test_without_recency_is_the_rho_one_half_and_has_no_files_of_its_own(self, six):
+        grid = six.FAMILIES["BKT without recency"]["grid"]
+        assert set(grid) == {name for name in six.FAMILIES["BKT"]["grid"] if "_r1_" in name}
+        assert len(grid) == 4
+        assert six.FAMILIES["BKT without recency"]["tags"] == {}
+
+    def test_each_file_is_read_once(self, six):
+        names = [f.name for f in six.files(MODEL)]
+        assert len(names) == len(set(names))
+        assert sum("_bkt_" in name for name in names) == 4
+        assert f"models_six_bkt_fluid_k0.1_{MODEL}_h1.parquet" in names
+
+    def test_tags_carry_the_frozen_arguments(self, six):
+        tags = six.FAMILIES["BKT"]["tags"]
+        assert list(tags) == ["bkt_skill_k0.1", "bkt_skill_k1", "bkt_fluid_k0.1", "bkt_fluid_k1"]
+        assert tags["bkt_fluid_k1"] == {"predictors": ["bkt"], "kappa": [1.0], "rho": [0.9, 1.0], "anchor": ["fluid"],
+                                        "theta_lo": [-2.0], "theta_hi": [1.0]}
+
+    def test_without_recency_ignores_a_better_setting_that_has_recency(self, six):
+        losses = {name: 0.50 for name in six.FAMILIES["BKT"]["grid"]}
+        losses["bkt_k0.1_r0.9_skill"] = 0.30      # the family winner, with recency
+        losses["bkt_k1_r1_fluid_lo-2_hi1"] = 0.40  # the best setting without it
+        df = frame(losses)
+        val = df[df["block"] == "val"]
+
+        def pick(family: str) -> str:
+            s = six.select(val, six.FAMILIES[family]["grid"])
+            return s.loc[s["chosen"], "predictor"].iloc[0]
+
+        assert pick("BKT") == "bkt_k0.1_r0.9_skill"
+        assert pick("BKT without recency") == "bkt_k1_r1_fluid_lo-2_hi1"
+
+    def test_run_record_gate_on_a_bkt_tag(self, six):
+        expected = six.FAMILIES["BKT"]["tags"]["bkt_skill_k0.1"]
+        args = {**six.COMMON_ARGS, **expected, "models": [MODEL], "tag": f"six_bkt_skill_k0.1_{MODEL}"}
+        record = {"args": args, "source_sha256": {"src/llm_kt/bkt.py": "abc"}}
+        assert six.run_record_problems(record, MODEL, "bkt_skill_k0.1", expected) == []
+        for change in ({"kappa": [1.0]}, {"rho": [0.9]}, {"anchor": ["fluid"]}, {"theta_lo": [-1.0]}):
+            wrong = {**record, "args": {**args, **change}}
+            problems = six.run_record_problems(wrong, MODEL, "bkt_skill_k0.1", expected)
+            assert len(problems) == 1 and next(iter(change)) in problems[0]
+
+    def test_procedure_gate_needs_the_run_record_and_no_diagnostics_file(self, six, tmp_path, monkeypatch):
+        import json
+
+        monkeypatch.setattr(six.ab, "PROC", tmp_path)
+        monkeypatch.setattr(six, "FAMILIES", {k: six.FAMILIES[k] for k in ("BKT", "BKT without recency")})
+        for tag, expected in six.FAMILIES["BKT"]["tags"].items():
+            kappa, anchor = expected["kappa"][0], expected["anchor"][0]
+            frame({six.bkt_name(kappa, rho, anchor): 0.4 for rho in six.BKT_RHO}).to_parquet(
+                six.result_file(tag, MODEL))
+            args = {**six.COMMON_ARGS, **expected, "models": [MODEL], "tag": f"six_{tag}_{MODEL}"}
+            six.result_file(tag, MODEL, "_run.json").write_text(
+                json.dumps({"args": args, "source_sha256": {"src/llm_kt/bkt.py": "abc"}}))
+        records: dict = {}
+        assert six.procedure_problems(MODEL, N_CKPT, records) == []
+        assert len(records["bkt"]) == 4 and six.source_identity_problems(records) == []
+
+        six.result_file("bkt_fluid_k1", MODEL, "_run.json").unlink()
+        problems = six.procedure_problems(MODEL, N_CKPT)
+        assert len(problems) == 1 and "models_six_bkt_fluid_k1_m_h1_run.json" in problems[0]
 
 
 class TestDriftExactGate:

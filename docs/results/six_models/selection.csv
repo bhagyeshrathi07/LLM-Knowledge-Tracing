@@ -23,6 +23,18 @@ olmo2-7b,"T-SKIRT, learned discrimination",tskirt_nu1_checkpoint_idx_recal_tau4_
 olmo2-7b,"T-SKIRT, learned discrimination",tskirt_nu0.25_checkpoint_idx_recal_tau2_taua0.5,266798,0.3599135782441826,0.9114926212823647,False,"nu, tau"
 olmo2-7b,"T-SKIRT, learned discrimination",tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5,266798,0.35998250514183255,0.9121759464127587,False,"nu, tau"
 olmo2-7b,"T-SKIRT, learned discrimination",tskirt_nu1_checkpoint_idx_recal_tau2_taua0.5,266798,0.36211011905290763,0.9132743185376168,False,"nu, tau"
+olmo2-7b,BKT,bkt_k0.1_r0.9_skill,266798,0.32578827619504164,0.9253869649437904,True,"kappa, rho"
+olmo2-7b,BKT,bkt_k0.1_r0.9_fluid_lo-2_hi1,266798,0.32652664218320343,0.9246592948658213,False,"kappa, rho"
+olmo2-7b,BKT,bkt_k1_r0.9_fluid_lo-2_hi1,266798,0.3311016653997764,0.9225946384424217,False,"kappa, rho"
+olmo2-7b,BKT,bkt_k1_r0.9_skill,266798,0.3506335994271953,0.9247013484801793,False,"kappa, rho"
+olmo2-7b,BKT,bkt_k1_r1_fluid_lo-2_hi1,266798,0.3596926013018405,0.9138596364430006,False,"kappa, rho"
+olmo2-7b,BKT,bkt_k0.1_r1_fluid_lo-2_hi1,266798,0.3689876619680357,0.9114653515977814,False,"kappa, rho"
+olmo2-7b,BKT,bkt_k0.1_r1_skill,266798,0.37447853637172174,0.9101336968141919,False,"kappa, rho"
+olmo2-7b,BKT,bkt_k1_r1_skill,266798,0.38038821066368167,0.9100884740380508,False,"kappa, rho"
+olmo2-7b,BKT without recency,bkt_k1_r1_fluid_lo-2_hi1,266798,0.3596926013018405,0.9138596364430006,True,kappa
+olmo2-7b,BKT without recency,bkt_k0.1_r1_fluid_lo-2_hi1,266798,0.3689876619680357,0.9114653515977814,False,kappa
+olmo2-7b,BKT without recency,bkt_k0.1_r1_skill,266798,0.37447853637172174,0.9101336968141919,False,kappa
+olmo2-7b,BKT without recency,bkt_k1_r1_skill,266798,0.38038821066368167,0.9100884740380508,False,kappa
 olmo1-7b,DriftIRT,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,238714,0.3988087751792918,0.8822060142842552,True,"q_delta, q_theta"
 olmo1-7b,DriftIRT,drift_irt_qt0.01_qd0.03_pv1_fv0_zres,238714,0.399189870612678,0.8822621377400797,False,q_delta
 olmo1-7b,DriftIRT,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,238714,0.3998970751095231,0.8821607995142344,False,"q_delta, q_theta"
@@ -47,6 +59,18 @@ olmo1-7b,"T-SKIRT, learned discrimination",tskirt_nu1_checkpoint_idx_recal_tau4_
 olmo1-7b,"T-SKIRT, learned discrimination",tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5,238714,0.5048202305941496,0.8351689492257506,False,"nu, tau"
 olmo1-7b,"T-SKIRT, learned discrimination",tskirt_nu0.25_checkpoint_idx_recal_tau2_taua0.5,238714,0.5086529131428343,0.8312694278302506,False,"nu, tau"
 olmo1-7b,"T-SKIRT, learned discrimination",tskirt_nu1_checkpoint_idx_recal_tau2_taua0.5,238714,0.5156579108689029,0.828865903361992,False,"nu, tau"
+olmo1-7b,BKT,bkt_k0.1_r0.9_skill,238714,0.4102139243803081,0.8807433078868064,True,"kappa, rho"
+olmo1-7b,BKT,bkt_k0.1_r0.9_fluid_lo-2_hi1,238714,0.41942343994420234,0.8790424359257418,False,"kappa, rho"
+olmo1-7b,BKT,bkt_k1_r0.9_fluid_lo-2_hi1,238714,0.42887981507065354,0.8769780097460798,False,"kappa, rho"
+olmo1-7b,BKT,bkt_k1_r0.9_skill,238714,0.45094946378766015,0.8750027965660069,False,"kappa, rho"
+olmo1-7b,BKT,bkt_k1_r1_fluid_lo-2_hi1,238714,0.4888382771421917,0.8530247202734106,False,"kappa, rho"
+olmo1-7b,BKT,bkt_k0.1_r1_fluid_lo-2_hi1,238714,0.4965508927793658,0.847866940524954,False,"kappa, rho"
+olmo1-7b,BKT,bkt_k1_r1_skill,238714,0.5303842216378348,0.837587059414486,False,"kappa, rho"
+olmo1-7b,BKT,bkt_k0.1_r1_skill,238714,0.5338679209891259,0.8377245505862104,False,"kappa, rho"
+olmo1-7b,BKT without recency,bkt_k1_r1_fluid_lo-2_hi1,238714,0.4888382771421917,0.8530247202734106,True,kappa
+olmo1-7b,BKT without recency,bkt_k0.1_r1_fluid_lo-2_hi1,238714,0.4965508927793658,0.847866940524954,False,kappa
+olmo1-7b,BKT without recency,bkt_k1_r1_skill,238714,0.5303842216378348,0.837587059414486,False,kappa
+olmo1-7b,BKT without recency,bkt_k0.1_r1_skill,238714,0.5338679209891259,0.8377245505862104,False,kappa
 pythia-7b,DriftIRT,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,224672,0.3958115809598007,0.864658177734037,True,"q_delta, q_theta"
 pythia-7b,DriftIRT,drift_irt_qt0.01_qd0.03_pv1_fv0_zres,224672,0.3966949539142806,0.864512903899823,False,q_delta
 pythia-7b,DriftIRT,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,224672,0.3977965939208091,0.8642043111492926,False,"q_delta, q_theta"
@@ -71,6 +95,18 @@ pythia-7b,"T-SKIRT, learned discrimination",tskirt_nu0.5_checkpoint_idx_recal_ta
 pythia-7b,"T-SKIRT, learned discrimination",tskirt_nu0.5_checkpoint_idx_recal_tau2_taua0.5,224672,0.4850241308806529,0.7960412024744838,False,tau
 pythia-7b,"T-SKIRT, learned discrimination",tskirt_nu1_checkpoint_idx_recal_tau4_taua0.5,224672,0.5096710422266248,0.7954941435983583,False,"nu, tau"
 pythia-7b,"T-SKIRT, learned discrimination",tskirt_nu1_checkpoint_idx_recal_tau2_taua0.5,224672,0.5223253669464091,0.7895792455007121,False,"nu, tau"
+pythia-7b,BKT,bkt_k0.1_r0.9_skill,224672,0.4127129150036047,0.8560371532012372,True,"kappa, rho"
+pythia-7b,BKT,bkt_k0.1_r0.9_fluid_lo-2_hi1,224672,0.41797685760037934,0.8511016921607324,False,"kappa, rho"
+pythia-7b,BKT,bkt_k1_r0.9_skill,224672,0.4292098624532469,0.8372639843546427,False,"kappa, rho"
+pythia-7b,BKT,bkt_k1_r0.9_fluid_lo-2_hi1,224672,0.42987988050237275,0.8404982511376612,False,"kappa, rho"
+pythia-7b,BKT,bkt_k1_r1_skill,224672,0.4565756005193969,0.7974822777195607,False,"kappa, rho"
+pythia-7b,BKT,bkt_k0.1_r1_skill,224672,0.45800077191473093,0.8001950933815473,False,"kappa, rho"
+pythia-7b,BKT,bkt_k0.1_r1_fluid_lo-2_hi1,224672,0.46528643712260087,0.7976303231547559,False,"kappa, rho"
+pythia-7b,BKT,bkt_k1_r1_fluid_lo-2_hi1,224672,0.4819177413186155,0.7896139839071126,False,"kappa, rho"
+pythia-7b,BKT without recency,bkt_k1_r1_skill,224672,0.4565756005193969,0.7974822777195607,True,kappa
+pythia-7b,BKT without recency,bkt_k0.1_r1_skill,224672,0.45800077191473093,0.8001950933815473,False,kappa
+pythia-7b,BKT without recency,bkt_k0.1_r1_fluid_lo-2_hi1,224672,0.46528643712260087,0.7976303231547559,False,kappa
+pythia-7b,BKT without recency,bkt_k1_r1_fluid_lo-2_hi1,224672,0.4819177413186155,0.7896139839071126,False,kappa
 pythia-3b,DriftIRT,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,224672,0.4007344189639469,0.8504662797958531,True,"q_delta, q_theta"
 pythia-3b,DriftIRT,drift_irt_qt0.01_qd0.03_pv1_fv0_zres,224672,0.4014786109965902,0.8500270156555254,False,q_delta
 pythia-3b,DriftIRT,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,224672,0.4026251987820114,0.8494927785270052,False,"q_delta, q_theta"
@@ -95,6 +131,18 @@ pythia-3b,"T-SKIRT, learned discrimination",tskirt_nu0.5_checkpoint_idx_recal_ta
 pythia-3b,"T-SKIRT, learned discrimination",tskirt_nu0.5_checkpoint_idx_recal_tau2_taua0.5,224672,0.5094821054811817,0.7474009014540318,False,tau
 pythia-3b,"T-SKIRT, learned discrimination",tskirt_nu1_checkpoint_idx_recal_tau4_taua0.5,224672,0.5274449516646432,0.7521746786518226,False,"nu, tau"
 pythia-3b,"T-SKIRT, learned discrimination",tskirt_nu1_checkpoint_idx_recal_tau2_taua0.5,224672,0.5385921093087862,0.7441639351900935,False,"nu, tau"
+pythia-3b,BKT,bkt_k0.1_r0.9_fluid_lo-2_hi1,224672,0.4132816876599816,0.8404756436106126,True,"kappa, rho"
+pythia-3b,BKT,bkt_k0.1_r0.9_skill,224672,0.4155997078632642,0.8392533545929198,False,"kappa, rho"
+pythia-3b,BKT,bkt_k1_r0.9_skill,224672,0.43786171503902405,0.8199245984285765,False,"kappa, rho"
+pythia-3b,BKT,bkt_k1_r0.9_fluid_lo-2_hi1,224672,0.4417986238057513,0.8278734232542424,False,"kappa, rho"
+pythia-3b,BKT,bkt_k0.1_r1_skill,224672,0.4792481260162639,0.7691429049457639,False,"kappa, rho"
+pythia-3b,BKT,bkt_k1_r1_skill,224672,0.4797090727645941,0.7690810628853312,False,"kappa, rho"
+pythia-3b,BKT,bkt_k0.1_r1_fluid_lo-2_hi1,224672,0.4920947159808846,0.7671059706658253,False,"kappa, rho"
+pythia-3b,BKT,bkt_k1_r1_fluid_lo-2_hi1,224672,0.49667444923427184,0.7552729813536208,False,"kappa, rho"
+pythia-3b,BKT without recency,bkt_k0.1_r1_skill,224672,0.4792481260162639,0.7691429049457639,True,kappa
+pythia-3b,BKT without recency,bkt_k1_r1_skill,224672,0.4797090727645941,0.7690810628853312,False,kappa
+pythia-3b,BKT without recency,bkt_k0.1_r1_fluid_lo-2_hi1,224672,0.4920947159808846,0.7671059706658253,False,kappa
+pythia-3b,BKT without recency,bkt_k1_r1_fluid_lo-2_hi1,224672,0.49667444923427184,0.7552729813536208,False,kappa
 amber-7b,DriftIRT,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,210630,0.42982034848379735,0.8259005472690839,True,q_theta
 amber-7b,DriftIRT,drift_irt_qt0.01_qd0.01_pv1_fv0_zres,210630,0.43015457850769045,0.8256665030143999,False,
 amber-7b,DriftIRT,drift_irt_qt0.03_qd0.01_pv1_fv0_zres,210630,0.43073869298483314,0.8253092423145446,False,q_theta
@@ -119,6 +167,18 @@ amber-7b,"T-SKIRT, learned discrimination",tskirt_nu0.5_checkpoint_idx_recal_tau
 amber-7b,"T-SKIRT, learned discrimination",tskirt_nu0.5_checkpoint_idx_recal_tau2_taua0.5,210630,0.48886079516036,0.7799487840372706,False,tau
 amber-7b,"T-SKIRT, learned discrimination",tskirt_nu1_checkpoint_idx_recal_tau4_taua0.5,210630,0.5095009516697661,0.7752543444146843,False,"nu, tau"
 amber-7b,"T-SKIRT, learned discrimination",tskirt_nu1_checkpoint_idx_recal_tau2_taua0.5,210630,0.51872048796815,0.7726080679917341,False,"nu, tau"
+amber-7b,BKT,bkt_k0.1_r0.9_skill,210630,0.4339573961368609,0.8248232893584327,True,"kappa, rho"
+amber-7b,BKT,bkt_k0.1_r0.9_fluid_lo-2_hi1,210630,0.43946601653556266,0.8214710184824134,False,"kappa, rho"
+amber-7b,BKT,bkt_k1_r0.9_fluid_lo-2_hi1,210630,0.4407043698506259,0.8186780090181508,False,"kappa, rho"
+amber-7b,BKT,bkt_k1_r0.9_skill,210630,0.4523116471210167,0.816524900068411,False,"kappa, rho"
+amber-7b,BKT,bkt_k0.1_r1_skill,210630,0.4600999709166839,0.8007227231842089,False,"kappa, rho"
+amber-7b,BKT,bkt_k0.1_r1_fluid_lo-2_hi1,210630,0.4631900423813425,0.7981272943699497,False,"kappa, rho"
+amber-7b,BKT,bkt_k1_r1_fluid_lo-2_hi1,210630,0.4754326219669105,0.7899085883934316,False,"kappa, rho"
+amber-7b,BKT,bkt_k1_r1_skill,210630,0.4847374109312583,0.7831845546229338,False,"kappa, rho"
+amber-7b,BKT without recency,bkt_k0.1_r1_skill,210630,0.4600999709166839,0.8007227231842089,True,kappa
+amber-7b,BKT without recency,bkt_k0.1_r1_fluid_lo-2_hi1,210630,0.4631900423813425,0.7981272943699497,False,kappa
+amber-7b,BKT without recency,bkt_k1_r1_fluid_lo-2_hi1,210630,0.4754326219669105,0.7899085883934316,False,kappa
+amber-7b,BKT without recency,bkt_k1_r1_skill,210630,0.4847374109312583,0.7831845546229338,False,kappa
 k2-65b,DriftIRT,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,140420,0.25830127359094784,0.9524489924987974,True,"q_delta, q_theta"
 k2-65b,DriftIRT,drift_irt_qt0.01_qd0.03_pv1_fv0_zres,140420,0.25831746172369285,0.9524714284261886,False,q_delta
 k2-65b,DriftIRT,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,140420,0.2589677979835664,0.9524646814803145,False,"q_delta, q_theta"
@@ -143,3 +203,15 @@ k2-65b,"T-SKIRT, learned discrimination",tskirt_nu1_checkpoint_idx_recal_tau2_ta
 k2-65b,"T-SKIRT, learned discrimination",tskirt_nu0.5_checkpoint_idx_recal_tau2_taua0.5,140420,0.31549628748383657,0.9331210301903526,False,tau
 k2-65b,"T-SKIRT, learned discrimination",tskirt_nu0.25_checkpoint_idx_recal_tau4_taua0.5,140420,0.3265377736188818,0.9322154967368206,False,"nu, tau"
 k2-65b,"T-SKIRT, learned discrimination",tskirt_nu0.25_checkpoint_idx_recal_tau2_taua0.5,140420,0.32744232420943287,0.9303712532715009,False,"nu, tau"
+k2-65b,BKT,bkt_k0.1_r0.9_fluid_lo-2_hi1,140420,0.27214348130583776,0.9513430113405237,True,"kappa, rho"
+k2-65b,BKT,bkt_k1_r0.9_fluid_lo-2_hi1,140420,0.27643978286236415,0.9501856902669898,False,"kappa, rho"
+k2-65b,BKT,bkt_k0.1_r0.9_skill,140420,0.30331855620004744,0.94867686901565,False,"kappa, rho"
+k2-65b,BKT,bkt_k1_r0.9_skill,140420,0.31288070892171554,0.948795891151788,False,"kappa, rho"
+k2-65b,BKT,bkt_k1_r1_fluid_lo-2_hi1,140420,0.31930017337401795,0.9365674285796575,False,"kappa, rho"
+k2-65b,BKT,bkt_k0.1_r1_fluid_lo-2_hi1,140420,0.32863138529303737,0.9338283255895089,False,"kappa, rho"
+k2-65b,BKT,bkt_k1_r1_skill,140420,0.35175716496967974,0.9324426371468614,False,"kappa, rho"
+k2-65b,BKT,bkt_k0.1_r1_skill,140420,0.35218955020538617,0.9316569196931703,False,"kappa, rho"
+k2-65b,BKT without recency,bkt_k1_r1_fluid_lo-2_hi1,140420,0.31930017337401795,0.9365674285796575,True,kappa
+k2-65b,BKT without recency,bkt_k0.1_r1_fluid_lo-2_hi1,140420,0.32863138529303737,0.9338283255895089,False,kappa
+k2-65b,BKT without recency,bkt_k1_r1_skill,140420,0.35175716496967974,0.9324426371468614,False,kappa
+k2-65b,BKT without recency,bkt_k0.1_r1_skill,140420,0.35218955020538617,0.9316569196931703,False,kappa
