@@ -1,0 +1,55 @@
+model,family,predictor,n,log_loss,auc,chosen,edge
+olmo2-7b,DriftIRT,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,266798,0.3207034167154313,0.9269067468128516,True,q_theta
+olmo2-7b,DriftIRT,drift_irt_qt0.01_qd0.01_pv1_fv0_zres,266798,0.3210385445430098,0.9268507878124346,False,
+olmo2-7b,DriftIRT,drift_irt_qt0.03_qd0.01_pv1_fv0_zres,266798,0.3215782351895999,0.9267708481791243,False,q_theta
+olmo2-7b,DriftIRT,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,266798,0.32164881082739366,0.926656832579694,False,"q_delta, q_theta"
+olmo2-7b,DriftIRT,drift_irt_qt0.01_qd0.03_pv1_fv0_zres,266798,0.32211533816838805,0.9266279207736714,False,q_delta
+olmo2-7b,DriftIRT,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,266798,0.3227532840872562,0.9265778063130512,False,"q_delta, q_theta"
+olmo2-7b,DriftIRT,drift_irt_qt0.003_qd0.003_pv1_fv0_zres,266798,0.3291159537524039,0.9240065748531439,False,"q_delta, q_theta"
+olmo2-7b,DriftIRT,drift_irt_qt0.01_qd0.003_pv1_fv0_zres,266798,0.3294153424956501,0.9239277390004373,False,q_delta
+olmo2-7b,DriftIRT,drift_irt_qt0.03_qd0.003_pv1_fv0_zres,266798,0.3299231625919087,0.9238129802084528,False,"q_delta, q_theta"
+olmo1-7b,DriftIRT,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,238714,0.3988088793274063,0.8822058789797378,True,"q_delta, q_theta"
+olmo1-7b,DriftIRT,drift_irt_qt0.01_qd0.03_pv1_fv0_zres,238714,0.39919016391944206,0.8822614055917344,False,q_delta
+olmo1-7b,DriftIRT,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,238714,0.3998979403065157,0.8821625328115983,False,"q_delta, q_theta"
+olmo1-7b,DriftIRT,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,238714,0.40526632379541894,0.8802657466213425,False,q_theta
+olmo1-7b,DriftIRT,drift_irt_qt0.01_qd0.01_pv1_fv0_zres,238714,0.4055648011668276,0.8802236388813841,False,
+olmo1-7b,DriftIRT,drift_irt_qt0.03_qd0.01_pv1_fv0_zres,238714,0.4062132820266041,0.8800752519147854,False,q_theta
+olmo1-7b,DriftIRT,drift_irt_qt0.003_qd0.003_pv1_fv0_zres,238714,0.4244855376511637,0.8728546124524075,False,"q_delta, q_theta"
+olmo1-7b,DriftIRT,drift_irt_qt0.01_qd0.003_pv1_fv0_zres,238714,0.42476649752653095,0.8727607534375418,False,q_delta
+olmo1-7b,DriftIRT,drift_irt_qt0.03_qd0.003_pv1_fv0_zres,238714,0.4253993559144538,0.8725835787890549,False,"q_delta, q_theta"
+pythia-7b,DriftIRT,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,224672,0.39581091114462513,0.8646588441371139,True,"q_delta, q_theta"
+pythia-7b,DriftIRT,drift_irt_qt0.01_qd0.03_pv1_fv0_zres,224672,0.3966939824450405,0.8645130393255394,False,q_delta
+pythia-7b,DriftIRT,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,224672,0.3977957234294269,0.8642040730163365,False,"q_delta, q_theta"
+pythia-7b,DriftIRT,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,224672,0.4003829824686445,0.8585507833162197,False,q_theta
+pythia-7b,DriftIRT,drift_irt_qt0.01_qd0.01_pv1_fv0_zres,224672,0.40111874377214374,0.858290312505628,False,
+pythia-7b,DriftIRT,drift_irt_qt0.03_qd0.01_pv1_fv0_zres,224672,0.40205809412351656,0.8579026105502089,False,q_theta
+pythia-7b,DriftIRT,drift_irt_qt0.003_qd0.003_pv1_fv0_zres,224672,0.4172284649526985,0.84451227522104,False,"q_delta, q_theta"
+pythia-7b,DriftIRT,drift_irt_qt0.01_qd0.003_pv1_fv0_zres,224672,0.41788957921741754,0.84418556025817,False,q_delta
+pythia-7b,DriftIRT,drift_irt_qt0.03_qd0.003_pv1_fv0_zres,224672,0.4187412223844609,0.8437247199381275,False,"q_delta, q_theta"
+pythia-3b,DriftIRT,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,224672,0.40073397368244795,0.8504657309254403,True,"q_delta, q_theta"
+pythia-3b,DriftIRT,drift_irt_qt0.01_qd0.03_pv1_fv0_zres,224672,0.40147798442617294,0.8500277384074514,False,q_delta
+pythia-3b,DriftIRT,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,224672,0.40262447476322105,0.8494952015222922,False,"q_delta, q_theta"
+pythia-3b,DriftIRT,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,224672,0.41440729503679086,0.8400052518249581,False,q_theta
+pythia-3b,DriftIRT,drift_irt_qt0.01_qd0.01_pv1_fv0_zres,224672,0.41504637344202105,0.8394453451654368,False,
+pythia-3b,DriftIRT,drift_irt_qt0.03_qd0.01_pv1_fv0_zres,224672,0.4160870669101927,0.8387335775467356,False,q_theta
+pythia-3b,DriftIRT,drift_irt_qt0.003_qd0.003_pv1_fv0_zres,224672,0.43880500677585443,0.8178478176852826,False,"q_delta, q_theta"
+pythia-3b,DriftIRT,drift_irt_qt0.01_qd0.003_pv1_fv0_zres,224672,0.43940428201929105,0.8171305227819379,False,q_delta
+pythia-3b,DriftIRT,drift_irt_qt0.03_qd0.003_pv1_fv0_zres,224672,0.44040251956967796,0.8162434772910714,False,"q_delta, q_theta"
+amber-7b,DriftIRT,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,210630,0.4298194327589402,0.8259007154375341,True,q_theta
+amber-7b,DriftIRT,drift_irt_qt0.01_qd0.01_pv1_fv0_zres,210630,0.4301536920840538,0.8256658096266518,False,
+amber-7b,DriftIRT,drift_irt_qt0.03_qd0.01_pv1_fv0_zres,210630,0.43073793584843645,0.8253088148897785,False,q_theta
+amber-7b,DriftIRT,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,210630,0.4307513639656447,0.8258333589868276,False,"q_delta, q_theta"
+amber-7b,DriftIRT,drift_irt_qt0.01_qd0.03_pv1_fv0_zres,210630,0.43116514064890704,0.8256120169043479,False,q_delta
+amber-7b,DriftIRT,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,210630,0.4318355116505671,0.8253153975319661,False,"q_delta, q_theta"
+amber-7b,DriftIRT,drift_irt_qt0.003_qd0.003_pv1_fv0_zres,210630,0.43907003834425173,0.8193633140926363,False,"q_delta, q_theta"
+amber-7b,DriftIRT,drift_irt_qt0.01_qd0.003_pv1_fv0_zres,210630,0.43937603882921833,0.819063682814913,False,q_delta
+amber-7b,DriftIRT,drift_irt_qt0.03_qd0.003_pv1_fv0_zres,210630,0.4399204867600338,0.8185989808098996,False,"q_delta, q_theta"
+k2-65b,DriftIRT,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,140420,0.2582994250492038,0.9524489948195366,True,"q_delta, q_theta"
+k2-65b,DriftIRT,drift_irt_qt0.01_qd0.03_pv1_fv0_zres,140420,0.2583148032924946,0.9524712705141866,False,q_delta
+k2-65b,DriftIRT,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,140420,0.2589649807673191,0.952464852396625,False,"q_delta, q_theta"
+k2-65b,DriftIRT,drift_irt_qt0.03_qd0.01_pv1_fv0_zres,140420,0.271496264438453,0.948316241920695,False,q_theta
+k2-65b,DriftIRT,drift_irt_qt0.01_qd0.01_pv1_fv0_zres,140420,0.2716407585269412,0.9483159103477375,False,
+k2-65b,DriftIRT,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,140420,0.2726934068179113,0.948270731814999,False,q_theta
+k2-65b,DriftIRT,drift_irt_qt0.03_qd0.003_pv1_fv0_zres,140420,0.2855249588572988,0.9427665126471275,False,"q_delta, q_theta"
+k2-65b,DriftIRT,drift_irt_qt0.01_qd0.003_pv1_fv0_zres,140420,0.2857221337757299,0.9427773743873056,False,q_delta
+k2-65b,DriftIRT,drift_irt_qt0.003_qd0.003_pv1_fv0_zres,140420,0.2870105929538236,0.9427333374003749,False,"q_delta, q_theta"

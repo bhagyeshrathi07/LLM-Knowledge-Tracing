@@ -1,0 +1,293 @@
+Six-model comparison, MMLU, horizon 1 (docs/superpowers/specs/2026-11-20-six-model-comparison.md)
+Families in this run: DriftIRT. T-SKIRT, BKT and DAS3H are not in this table yet (spec §3.2).
+Exploratory; unadjusted 95% intervals (subject bootstrap, 2000 replicates, seed 0). Log-loss differences: negative favours a.
+
+Selection on the validation block (lowest log-loss per model and family; edge = dials at a grid end)
+                                                predictor  log_loss              edge
+model     family                                                                     
+olmo2-7b  DriftIRT  drift_irt_qt0.003_qd0.01_pv1_fv0_zres    0.3207           q_theta
+olmo1-7b  DriftIRT  drift_irt_qt0.003_qd0.03_pv1_fv0_zres    0.3988  q_delta, q_theta
+pythia-7b DriftIRT  drift_irt_qt0.003_qd0.03_pv1_fv0_zres    0.3958  q_delta, q_theta
+pythia-3b DriftIRT  drift_irt_qt0.003_qd0.03_pv1_fv0_zres    0.4007  q_delta, q_theta
+amber-7b  DriftIRT  drift_irt_qt0.003_qd0.01_pv1_fv0_zres    0.4298           q_theta
+k2-65b    DriftIRT   drift_irt_qt0.03_qd0.03_pv1_fv0_zres    0.2583  q_delta, q_theta
+
+====================================================================================================
+olmo2-7b: 94 checkpoints; scored targets by block {'test': (75, 93), 'train': (2, 55), 'val': (56, 74)}
+====================================================================================================
+                                                  n  log_loss  log_loss_se     auc  auc_se
+block predictor                                                                           
+val   item_mean                              266798    0.3859       0.0097  0.9116  0.0043
+      item_mean_a0                           266798    0.3849       0.0100  0.9116  0.0045
+      item_mean_ewma_r0.917004               266798    0.3312       0.0126  0.9270  0.0042
+      item_mean_ewma_r0.917004_a0            266798    0.3235       0.0142  0.9270  0.0042
+      drift_irt_qt0.003_qd0.01_pv1_fv0_zres  266798    0.3207       0.0139  0.9269  0.0042
+test  item_mean                              266798    0.3747       0.0145  0.9157  0.0055
+      item_mean_a0                           266798    0.3744       0.0149  0.9157  0.0056
+      item_mean_ewma_r0.917004               266798    0.3146       0.0183  0.9336  0.0055
+      item_mean_ewma_r0.917004_a0            266798    0.3089       0.0208  0.9336  0.0056
+      drift_irt_qt0.003_qd0.01_pv1_fv0_zres  266798    0.3050       0.0202  0.9335  0.0055
+
+test block, paired differences a minus b
+                                                                                                                            diff      se  ci_low  ci_high  n_slices                     reading
+kind                                          a                                     b                           metric                                                                         
+DriftIRT minus Baseline*                      drift_irt_qt0.003_qd0.01_pv1_fv0_zres item_mean_ewma_r0.917004    log_loss -0.0097  0.0017 -0.0127  -0.0062      1083                    a better
+                                                                                                                auc      -0.0001  0.0001 -0.0003   0.0001      1083  no demonstrated difference
+DriftIRT minus Baseline                       drift_irt_qt0.003_qd0.01_pv1_fv0_zres item_mean                   log_loss -0.0698  0.0062 -0.0796  -0.0568      1083                    a better
+                                                                                                                auc       0.0177  0.0009  0.0160   0.0195      1083                    a better
+Baseline* minus Baseline                      item_mean_ewma_r0.917004              item_mean                   log_loss -0.0601  0.0047 -0.0676  -0.0504      1083                    a better
+                                                                                                                auc       0.0179  0.0009  0.0161   0.0197      1083                    a better
+Baseline alpha=0 minus Baseline               item_mean_a0                          item_mean                   log_loss -0.0004  0.0005 -0.0012   0.0006      1083  no demonstrated difference
+                                                                                                                auc       0.0000  0.0000  0.0000   0.0000      1083  no demonstrated difference
+Baseline* alpha=0 minus Baseline*             item_mean_ewma_r0.917004_a0           item_mean_ewma_r0.917004    log_loss -0.0057  0.0023 -0.0097  -0.0007      1083                    a better
+                                                                                                                auc       0.0000  0.0000  0.0000   0.0000      1083  no demonstrated difference
+sensitivity: DriftIRT minus Baseline* alpha=0 drift_irt_qt0.003_qd0.01_pv1_fv0_zres item_mean_ewma_r0.917004_a0 log_loss -0.0040  0.0008 -0.0056  -0.0026      1083                    a better
+                                                                                                                auc      -0.0001  0.0001 -0.0003   0.0001      1083  no demonstrated difference
+sensitivity: DriftIRT minus Baseline alpha=0  drift_irt_qt0.003_qd0.01_pv1_fv0_zres item_mean_a0                log_loss -0.0694  0.0061 -0.0790  -0.0567      1083                    a better
+                                                                                                                auc       0.0177  0.0009  0.0160   0.0195      1083                    a better
+
+====================================================================================================
+olmo1-7b: 83 checkpoints; scored targets by block {'test': (66, 82), 'train': (2, 48), 'val': (49, 65)}
+====================================================================================================
+                                                  n  log_loss  log_loss_se     auc  auc_se
+block predictor                                                                           
+val   item_mean                              238714    0.5362       0.0053  0.8381  0.0080
+      item_mean_a0                           238714    0.5354       0.0055  0.8381  0.0082
+      item_mean_ewma_r0.917004               238714    0.4201       0.0050  0.8799  0.0055
+      item_mean_ewma_r0.917004_a0            238714    0.4127       0.0060  0.8799  0.0056
+      drift_irt_qt0.003_qd0.03_pv1_fv0_zres  238714    0.3988       0.0069  0.8822  0.0057
+test  item_mean                              238714    0.4862       0.0060  0.8830  0.0054
+      item_mean_a0                           238714    0.4845       0.0061  0.8830  0.0056
+      item_mean_ewma_r0.917004               238714    0.3414       0.0068  0.9221  0.0043
+      item_mean_ewma_r0.917004_a0            238714    0.3292       0.0074  0.9221  0.0042
+      drift_irt_qt0.003_qd0.03_pv1_fv0_zres  238714    0.3184       0.0080  0.9236  0.0044
+
+test block, paired differences a minus b
+                                                                                                                            diff      se  ci_low  ci_high  n_slices                     reading
+kind                                          a                                     b                           metric                                                                         
+DriftIRT minus Baseline*                      drift_irt_qt0.003_qd0.03_pv1_fv0_zres item_mean_ewma_r0.917004    log_loss -0.0230  0.0022 -0.0274  -0.0187       969                    a better
+                                                                                                                auc       0.0015  0.0002  0.0011   0.0019       969                    a better
+DriftIRT minus Baseline                       drift_irt_qt0.003_qd0.03_pv1_fv0_zres item_mean                   log_loss -0.1678  0.0089 -0.1849  -0.1506       969                    a better
+                                                                                                                auc       0.0406  0.0023  0.0364   0.0451       969                    a better
+Baseline* minus Baseline                      item_mean_ewma_r0.917004              item_mean                   log_loss -0.1448  0.0071 -0.1590  -0.1310       969                    a better
+                                                                                                                auc       0.0391  0.0022  0.0350   0.0435       969                    a better
+Baseline alpha=0 minus Baseline               item_mean_a0                          item_mean                   log_loss -0.0017  0.0002 -0.0020  -0.0014       969                    a better
+                                                                                                                auc       0.0000  0.0000  0.0000   0.0000       969  no demonstrated difference
+Baseline* alpha=0 minus Baseline*             item_mean_ewma_r0.917004_a0           item_mean_ewma_r0.917004    log_loss -0.0122  0.0014 -0.0148  -0.0093       969                    a better
+                                                                                                                auc       0.0000  0.0000  0.0000   0.0000       969  no demonstrated difference
+sensitivity: DriftIRT minus Baseline* alpha=0 drift_irt_qt0.003_qd0.03_pv1_fv0_zres item_mean_ewma_r0.917004_a0 log_loss -0.0108  0.0011 -0.0129  -0.0088       969                    a better
+                                                                                                                auc       0.0015  0.0002  0.0011   0.0019       969                    a better
+sensitivity: DriftIRT minus Baseline alpha=0  drift_irt_qt0.003_qd0.03_pv1_fv0_zres item_mean_a0                log_loss -0.1660  0.0088 -0.1830  -0.1490       969                    a better
+                                                                                                                auc       0.0406  0.0023  0.0364   0.0451       969                    a better
+
+====================================================================================================
+pythia-7b: 78 checkpoints; scored targets by block {'test': (62, 77), 'train': (2, 45), 'val': (46, 61)}
+====================================================================================================
+                                                  n  log_loss  log_loss_se     auc  auc_se
+block predictor                                                                           
+val   item_mean                              224672    0.4508       0.0122  0.8117  0.0117
+      item_mean_a0                           224672    0.4510       0.0123  0.8117  0.0116
+      item_mean_ewma_r0.917004               224672    0.3967       0.0123  0.8614  0.0080
+      item_mean_ewma_r0.917004_a0            224672    0.3993       0.0125  0.8614  0.0081
+      drift_irt_qt0.003_qd0.03_pv1_fv0_zres  224672    0.3958       0.0129  0.8647  0.0078
+test  item_mean                              224672    0.4217       0.0146  0.8503  0.0126
+      item_mean_a0                           224672    0.4210       0.0148  0.8503  0.0127
+      item_mean_ewma_r0.917004               224672    0.3072       0.0114  0.9277  0.0057
+      item_mean_ewma_r0.917004_a0            224672    0.2988       0.0123  0.9277  0.0058
+      drift_irt_qt0.003_qd0.03_pv1_fv0_zres  224672    0.2843       0.0114  0.9345  0.0052
+
+test block, paired differences a minus b
+                                                                                                                            diff      se  ci_low  ci_high  n_slices                     reading
+kind                                          a                                     b                           metric                                                                         
+DriftIRT minus Baseline*                      drift_irt_qt0.003_qd0.03_pv1_fv0_zres item_mean_ewma_r0.917004    log_loss -0.0228  0.0020 -0.0266  -0.0189       912                    a better
+                                                                                                                auc       0.0068  0.0009  0.0051   0.0086       912                    a better
+DriftIRT minus Baseline                       drift_irt_qt0.003_qd0.03_pv1_fv0_zres item_mean                   log_loss -0.1374  0.0082 -0.1529  -0.1216       912                    a better
+                                                                                                                auc       0.0842  0.0087  0.0678   0.1018       912                    a better
+Baseline* minus Baseline                      item_mean_ewma_r0.917004              item_mean                   log_loss -0.1145  0.0063 -0.1267  -0.1024       912                    a better
+                                                                                                                auc       0.0774  0.0079  0.0628   0.0933       912                    a better
+Baseline alpha=0 minus Baseline               item_mean_a0                          item_mean                   log_loss -0.0007  0.0003 -0.0013  -0.0001       912                    a better
+                                                                                                                auc       0.0000  0.0000  0.0000   0.0000       912  no demonstrated difference
+Baseline* alpha=0 minus Baseline*             item_mean_ewma_r0.917004_a0           item_mean_ewma_r0.917004    log_loss -0.0084  0.0010 -0.0103  -0.0066       912                    a better
+                                                                                                                auc       0.0000  0.0000  0.0000   0.0000       912  no demonstrated difference
+sensitivity: DriftIRT minus Baseline* alpha=0 drift_irt_qt0.003_qd0.03_pv1_fv0_zres item_mean_ewma_r0.917004_a0 log_loss -0.0145  0.0023 -0.0188  -0.0100       912                    a better
+                                                                                                                auc       0.0068  0.0009  0.0051   0.0086       912                    a better
+sensitivity: DriftIRT minus Baseline alpha=0  drift_irt_qt0.003_qd0.03_pv1_fv0_zres item_mean_a0                log_loss -0.1366  0.0083 -0.1526  -0.1206       912                    a better
+                                                                                                                auc       0.0842  0.0087  0.0678   0.1018       912                    a better
+
+====================================================================================================
+pythia-3b: 78 checkpoints; scored targets by block {'test': (62, 77), 'train': (2, 45), 'val': (46, 61)}
+====================================================================================================
+                                                  n  log_loss  log_loss_se     auc  auc_se
+block predictor                                                                           
+val   item_mean                              224672    0.4800       0.0094  0.7702  0.0138
+      item_mean_a0                           224672    0.4800       0.0094  0.7702  0.0136
+      item_mean_ewma_r0.917004               224672    0.4118       0.0092  0.8446  0.0083
+      item_mean_ewma_r0.917004_a0            224672    0.4096       0.0100  0.8446  0.0087
+      drift_irt_qt0.003_qd0.03_pv1_fv0_zres  224672    0.4007       0.0104  0.8505  0.0080
+test  item_mean                              224672    0.4056       0.0083  0.8696  0.0109
+      item_mean_a0                           224672    0.4040       0.0083  0.8696  0.0110
+      item_mean_ewma_r0.917004               224672    0.2998       0.0095  0.9277  0.0051
+      item_mean_ewma_r0.917004_a0            224672    0.2894       0.0104  0.9277  0.0052
+      drift_irt_qt0.003_qd0.03_pv1_fv0_zres  224672    0.2832       0.0108  0.9294  0.0049
+
+test block, paired differences a minus b
+                                                                                                                            diff      se  ci_low  ci_high  n_slices                     reading
+kind                                          a                                     b                           metric                                                                         
+DriftIRT minus Baseline*                      drift_irt_qt0.003_qd0.03_pv1_fv0_zres item_mean_ewma_r0.917004    log_loss -0.0167  0.0016 -0.0198  -0.0135       912                    a better
+                                                                                                                auc       0.0017  0.0004  0.0009   0.0026       912                    a better
+DriftIRT minus Baseline                       drift_irt_qt0.003_qd0.03_pv1_fv0_zres item_mean                   log_loss -0.1224  0.0085 -0.1377  -0.1048       912                    a better
+                                                                                                                auc       0.0598  0.0077  0.0459   0.0757       912                    a better
+Baseline* minus Baseline                      item_mean_ewma_r0.917004              item_mean                   log_loss -0.1057  0.0071 -0.1181  -0.0908       912                    a better
+                                                                                                                auc       0.0581  0.0074  0.0449   0.0736       912                    a better
+Baseline alpha=0 minus Baseline               item_mean_a0                          item_mean                   log_loss -0.0016  0.0001 -0.0018  -0.0013       912                    a better
+                                                                                                                auc       0.0000  0.0000  0.0000   0.0000       912  no demonstrated difference
+Baseline* alpha=0 minus Baseline*             item_mean_ewma_r0.917004_a0           item_mean_ewma_r0.917004    log_loss -0.0105  0.0009 -0.0122  -0.0086       912                    a better
+                                                                                                                auc       0.0000  0.0000  0.0000   0.0000       912  no demonstrated difference
+sensitivity: DriftIRT minus Baseline* alpha=0 drift_irt_qt0.003_qd0.03_pv1_fv0_zres item_mean_ewma_r0.917004_a0 log_loss -0.0062  0.0011 -0.0082  -0.0040       912                    a better
+                                                                                                                auc       0.0017  0.0004  0.0009   0.0026       912                    a better
+sensitivity: DriftIRT minus Baseline alpha=0  drift_irt_qt0.003_qd0.03_pv1_fv0_zres item_mean_a0                log_loss -0.1208  0.0084 -0.1360  -0.1032       912                    a better
+                                                                                                                auc       0.0598  0.0077  0.0459   0.0757       912                    a better
+
+====================================================================================================
+amber-7b: 73 checkpoints; scored targets by block {'test': (58, 72), 'train': (2, 42), 'val': (43, 57)}
+====================================================================================================
+                                                  n  log_loss  log_loss_se     auc  auc_se
+block predictor                                                                           
+val   item_mean                              210630    0.4581       0.0114  0.8009  0.0101
+      item_mean_a0                           210630    0.4620       0.0118  0.8009  0.0104
+      item_mean_ewma_r0.917004               210630    0.4285       0.0103  0.8267  0.0090
+      item_mean_ewma_r0.917004_a0            210630    0.4339       0.0103  0.8267  0.0088
+      drift_irt_qt0.003_qd0.01_pv1_fv0_zres  210630    0.4298       0.0105  0.8259  0.0089
+test  item_mean                              210630    0.4504       0.0105  0.8324  0.0094
+      item_mean_a0                           210630    0.4517       0.0109  0.8324  0.0097
+      item_mean_ewma_r0.917004               210630    0.3923       0.0118  0.8727  0.0078
+      item_mean_ewma_r0.917004_a0            210630    0.3929       0.0124  0.8727  0.0075
+      drift_irt_qt0.003_qd0.01_pv1_fv0_zres  210630    0.3928       0.0117  0.8715  0.0075
+
+test block, paired differences a minus b
+                                                                                                                            diff      se  ci_low  ci_high  n_slices                     reading
+kind                                          a                                     b                           metric                                                                         
+DriftIRT minus Baseline*                      drift_irt_qt0.003_qd0.01_pv1_fv0_zres item_mean_ewma_r0.917004    log_loss  0.0005  0.0005 -0.0004   0.0014       855  no demonstrated difference
+                                                                                                                auc      -0.0013  0.0002 -0.0017  -0.0008       855                    b better
+DriftIRT minus Baseline                       drift_irt_qt0.003_qd0.01_pv1_fv0_zres item_mean                   log_loss -0.0576  0.0043 -0.0660  -0.0485       855                    a better
+                                                                                                                auc       0.0391  0.0040  0.0315   0.0470       855                    a better
+Baseline* minus Baseline                      item_mean_ewma_r0.917004              item_mean                   log_loss -0.0582  0.0044 -0.0665  -0.0490       855                    a better
+                                                                                                                auc       0.0403  0.0042  0.0326   0.0485       855                    a better
+Baseline alpha=0 minus Baseline               item_mean_a0                          item_mean                   log_loss  0.0013  0.0006  0.0003   0.0024       855                    b better
+                                                                                                                auc       0.0000  0.0000  0.0000   0.0000       855  no demonstrated difference
+Baseline* alpha=0 minus Baseline*             item_mean_ewma_r0.917004_a0           item_mean_ewma_r0.917004    log_loss  0.0007  0.0012 -0.0017   0.0031       855  no demonstrated difference
+                                                                                                                auc       0.0000  0.0000  0.0000   0.0000       855  no demonstrated difference
+sensitivity: DriftIRT minus Baseline* alpha=0 drift_irt_qt0.003_qd0.01_pv1_fv0_zres item_mean_ewma_r0.917004_a0 log_loss -0.0002  0.0010 -0.0022   0.0018       855  no demonstrated difference
+                                                                                                                auc      -0.0013  0.0002 -0.0017  -0.0008       855                    b better
+sensitivity: DriftIRT minus Baseline alpha=0  drift_irt_qt0.003_qd0.01_pv1_fv0_zres item_mean_a0                log_loss -0.0590  0.0044 -0.0674  -0.0499       855                    a better
+                                                                                                                auc       0.0391  0.0040  0.0315   0.0470       855                    a better
+
+====================================================================================================
+k2-65b: 46 checkpoints; scored targets by block {'test': (36, 45), 'train': (2, 25), 'val': (26, 35)}
+====================================================================================================
+                                                 n  log_loss  log_loss_se     auc  auc_se
+block predictor                                                                          
+val   item_mean                             140420    0.3267       0.0271  0.9328  0.0068
+      item_mean_a0                          140420    0.3448       0.0347  0.9328  0.0068
+      item_mean_ewma_r0.917004              140420    0.2871       0.0212  0.9494  0.0046
+      item_mean_ewma_r0.917004_a0           140420    0.2942       0.0296  0.9494  0.0046
+      drift_irt_qt0.03_qd0.03_pv1_fv0_zres  140420    0.2583       0.0229  0.9524  0.0042
+test  item_mean                             140420    0.2836       0.0172  0.9533  0.0029
+      item_mean_a0                          140420    0.2857       0.0173  0.9533  0.0029
+      item_mean_ewma_r0.917004              140420    0.2264       0.0134  0.9710  0.0019
+      item_mean_ewma_r0.917004_a0           140420    0.2128       0.0140  0.9710  0.0019
+      drift_irt_qt0.03_qd0.03_pv1_fv0_zres  140420    0.1931       0.0141  0.9731  0.0019
+
+test block, paired differences a minus b
+                                                                                                                           diff      se  ci_low  ci_high  n_slices                     reading
+kind                                          a                                    b                           metric                                                                         
+DriftIRT minus Baseline*                      drift_irt_qt0.03_qd0.03_pv1_fv0_zres item_mean_ewma_r0.917004    log_loss -0.0332  0.0007 -0.0347  -0.0318       570                    a better
+                                                                                                               auc       0.0021  0.0002  0.0017   0.0024       570                    a better
+DriftIRT minus Baseline                       drift_irt_qt0.03_qd0.03_pv1_fv0_zres item_mean                   log_loss -0.0905  0.0033 -0.0973  -0.0840       570                    a better
+                                                                                                               auc       0.0198  0.0012  0.0174   0.0223       570                    a better
+Baseline* minus Baseline                      item_mean_ewma_r0.917004             item_mean                   log_loss -0.0572  0.0036 -0.0649  -0.0504       570                    a better
+                                                                                                               auc       0.0177  0.0012  0.0155   0.0202       570                    a better
+Baseline alpha=0 minus Baseline               item_mean_a0                         item_mean                   log_loss  0.0021  0.0009  0.0003   0.0039       570                    b better
+                                                                                                               auc       0.0000  0.0000  0.0000   0.0000       570  no demonstrated difference
+Baseline* alpha=0 minus Baseline*             item_mean_ewma_r0.917004_a0          item_mean_ewma_r0.917004    log_loss -0.0136  0.0011 -0.0158  -0.0114       570                    a better
+                                                                                                               auc       0.0000  0.0000  0.0000   0.0000       570  no demonstrated difference
+sensitivity: DriftIRT minus Baseline* alpha=0 drift_irt_qt0.03_qd0.03_pv1_fv0_zres item_mean_ewma_r0.917004_a0 log_loss -0.0197  0.0011 -0.0219  -0.0174       570                    a better
+                                                                                                               auc       0.0021  0.0002  0.0017   0.0024       570                    a better
+sensitivity: DriftIRT minus Baseline alpha=0  drift_irt_qt0.03_qd0.03_pv1_fv0_zres item_mean_a0                log_loss -0.0926  0.0036 -0.0995  -0.0852       570                    a better
+                                                                                                               auc       0.0198  0.0012  0.0174   0.0223       570                    a better
+
+====================================================================================================
+Across models, test block log-loss differences (descriptive; no trend test)
+====================================================================================================
+
+DriftIRT minus Baseline*
+                                               a                        cell                     reading
+model                                                                                                   
+olmo2-7b   drift_irt_qt0.003_qd0.01_pv1_fv0_zres  -0.0097 [-0.0127, -0.0062]                    a better
+olmo1-7b   drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.0230 [-0.0274, -0.0187]                    a better
+pythia-7b  drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.0228 [-0.0266, -0.0189]                    a better
+pythia-3b  drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.0167 [-0.0198, -0.0135]                    a better
+amber-7b   drift_irt_qt0.003_qd0.01_pv1_fv0_zres  +0.0005 [-0.0004, +0.0014]  no demonstrated difference
+k2-65b      drift_irt_qt0.03_qd0.03_pv1_fv0_zres  -0.0332 [-0.0347, -0.0318]                    a better
+
+DriftIRT minus Baseline
+                                               a                        cell   reading
+model                                                                                 
+olmo2-7b   drift_irt_qt0.003_qd0.01_pv1_fv0_zres  -0.0698 [-0.0796, -0.0568]  a better
+olmo1-7b   drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.1678 [-0.1849, -0.1506]  a better
+pythia-7b  drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.1374 [-0.1529, -0.1216]  a better
+pythia-3b  drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.1224 [-0.1377, -0.1048]  a better
+amber-7b   drift_irt_qt0.003_qd0.01_pv1_fv0_zres  -0.0576 [-0.0660, -0.0485]  a better
+k2-65b      drift_irt_qt0.03_qd0.03_pv1_fv0_zres  -0.0905 [-0.0973, -0.0840]  a better
+
+Baseline* minus Baseline
+                                  a                        cell   reading
+model                                                                    
+olmo2-7b   item_mean_ewma_r0.917004  -0.0601 [-0.0676, -0.0504]  a better
+olmo1-7b   item_mean_ewma_r0.917004  -0.1448 [-0.1590, -0.1310]  a better
+pythia-7b  item_mean_ewma_r0.917004  -0.1145 [-0.1267, -0.1024]  a better
+pythia-3b  item_mean_ewma_r0.917004  -0.1057 [-0.1181, -0.0908]  a better
+amber-7b   item_mean_ewma_r0.917004  -0.0582 [-0.0665, -0.0490]  a better
+k2-65b     item_mean_ewma_r0.917004  -0.0572 [-0.0649, -0.0504]  a better
+
+Baseline alpha=0 minus Baseline
+                      a                        cell                     reading
+model                                                                          
+olmo2-7b   item_mean_a0  -0.0004 [-0.0012, +0.0006]  no demonstrated difference
+olmo1-7b   item_mean_a0  -0.0017 [-0.0020, -0.0014]                    a better
+pythia-7b  item_mean_a0  -0.0007 [-0.0013, -0.0001]                    a better
+pythia-3b  item_mean_a0  -0.0016 [-0.0018, -0.0013]                    a better
+amber-7b   item_mean_a0  +0.0013 [+0.0003, +0.0024]                    b better
+k2-65b     item_mean_a0  +0.0021 [+0.0003, +0.0039]                    b better
+
+Baseline* alpha=0 minus Baseline*
+                                     a                        cell                     reading
+model                                                                                         
+olmo2-7b   item_mean_ewma_r0.917004_a0  -0.0057 [-0.0097, -0.0007]                    a better
+olmo1-7b   item_mean_ewma_r0.917004_a0  -0.0122 [-0.0148, -0.0093]                    a better
+pythia-7b  item_mean_ewma_r0.917004_a0  -0.0084 [-0.0103, -0.0066]                    a better
+pythia-3b  item_mean_ewma_r0.917004_a0  -0.0105 [-0.0122, -0.0086]                    a better
+amber-7b   item_mean_ewma_r0.917004_a0  +0.0007 [-0.0017, +0.0031]  no demonstrated difference
+k2-65b     item_mean_ewma_r0.917004_a0  -0.0136 [-0.0158, -0.0114]                    a better
+
+sensitivity: DriftIRT minus Baseline* alpha=0
+                                               a                        cell                     reading
+model                                                                                                   
+olmo2-7b   drift_irt_qt0.003_qd0.01_pv1_fv0_zres  -0.0040 [-0.0056, -0.0026]                    a better
+olmo1-7b   drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.0108 [-0.0129, -0.0088]                    a better
+pythia-7b  drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.0145 [-0.0188, -0.0100]                    a better
+pythia-3b  drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.0062 [-0.0082, -0.0040]                    a better
+amber-7b   drift_irt_qt0.003_qd0.01_pv1_fv0_zres  -0.0002 [-0.0022, +0.0018]  no demonstrated difference
+k2-65b      drift_irt_qt0.03_qd0.03_pv1_fv0_zres  -0.0197 [-0.0219, -0.0174]                    a better
+
+sensitivity: DriftIRT minus Baseline alpha=0
+                                               a                        cell   reading
+model                                                                                 
+olmo2-7b   drift_irt_qt0.003_qd0.01_pv1_fv0_zres  -0.0694 [-0.0790, -0.0567]  a better
+olmo1-7b   drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.1660 [-0.1830, -0.1490]  a better
+pythia-7b  drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.1366 [-0.1526, -0.1206]  a better
+pythia-3b  drift_irt_qt0.003_qd0.03_pv1_fv0_zres  -0.1208 [-0.1360, -0.1032]  a better
+amber-7b   drift_irt_qt0.003_qd0.01_pv1_fv0_zres  -0.0590 [-0.0674, -0.0499]  a better
+k2-65b      drift_irt_qt0.03_qd0.03_pv1_fv0_zres  -0.0926 [-0.0995, -0.0852]  a better
+
+Wrote selection.csv, scores.csv, paired_differences.csv and analysis.txt to /home/ron/workspace/github/Ron5474/LLM-Knowledge-Tracing/docs/results/six_models

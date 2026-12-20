@@ -1,0 +1,3 @@
+b6ab4f2c53862fce30d70378477feea804a62fe1d48a495de68770fa81e67f2f  docs/superpowers/specs/2026-11-20-six-model-comparison.md
+2026-12-03T15:53:38-08:00
+T-SKIRT part frozen; primary row confirmed by Ronak 2026-12-03

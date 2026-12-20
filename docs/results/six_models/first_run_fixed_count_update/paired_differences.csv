@@ -1,0 +1,85 @@
+model,kind,a,b,metric,n,n_slices,n_clusters,diff,se,ci_low,ci_high,reading
+olmo2-7b,DriftIRT minus Baseline*,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,item_mean_ewma_r0.917004,log_loss,266798,1083,57,-0.009678379432731931,0.0016868951670950246,-0.012678730217841305,-0.0062174010233497674,a better
+olmo2-7b,DriftIRT minus Baseline*,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,item_mean_ewma_r0.917004,auc,266798,1083,57,-0.00013664861174183214,9.844173292199667e-05,-0.0003416504246797967,5.109414429420764e-05,no demonstrated difference
+olmo2-7b,DriftIRT minus Baseline,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,item_mean,log_loss,266798,1083,57,-0.06979313698140593,0.006241731456682134,-0.0796497342701665,-0.056799294449922044,a better
+olmo2-7b,DriftIRT minus Baseline,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,item_mean,auc,266798,1083,57,0.017725864409352025,0.0009114505826707535,0.01599447707679533,0.019534853210522812,a better
+olmo2-7b,Baseline* minus Baseline,item_mean_ewma_r0.917004,item_mean,log_loss,266798,1083,57,-0.060114757548673986,0.004659131883124719,-0.06756374270557493,-0.05035632360759297,a better
+olmo2-7b,Baseline* minus Baseline,item_mean_ewma_r0.917004,item_mean,auc,266798,1083,57,0.017862513021093856,0.0009418915709773027,0.016085465367122766,0.019743590952972873,a better
+olmo2-7b,Baseline alpha=0 minus Baseline,item_mean_a0,item_mean,log_loss,266798,1083,57,-0.0003743573598268412,0.0004556864065649442,-0.001159989006895251,0.0006050081522455615,no demonstrated difference
+olmo2-7b,Baseline alpha=0 minus Baseline,item_mean_a0,item_mean,auc,266798,1083,57,0.0,0.0,0.0,0.0,no demonstrated difference
+olmo2-7b,Baseline* alpha=0 minus Baseline*,item_mean_ewma_r0.917004_a0,item_mean_ewma_r0.917004,log_loss,266798,1083,57,-0.005697785457823392,0.002333816630929057,-0.009703008878686723,-0.0007129701649861802,a better
+olmo2-7b,Baseline* alpha=0 minus Baseline*,item_mean_ewma_r0.917004_a0,item_mean_ewma_r0.917004,auc,266798,1083,57,0.0,0.0,0.0,0.0,no demonstrated difference
+olmo2-7b,sensitivity: DriftIRT minus Baseline* alpha=0,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,item_mean_ewma_r0.917004_a0,log_loss,266798,1083,57,-0.003980593974908539,0.0007572303136306334,-0.005567326710763379,-0.0026471159916060904,a better
+olmo2-7b,sensitivity: DriftIRT minus Baseline* alpha=0,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,item_mean_ewma_r0.917004_a0,auc,266798,1083,57,-0.00013664861174183214,9.844173292199667e-05,-0.0003416504246797967,5.109414429420764e-05,no demonstrated difference
+olmo2-7b,sensitivity: DriftIRT minus Baseline alpha=0,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,item_mean_a0,log_loss,266798,1083,57,-0.06941877962157907,0.006059462104544273,-0.07904882392190261,-0.05668074916200373,a better
+olmo2-7b,sensitivity: DriftIRT minus Baseline alpha=0,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,item_mean_a0,auc,266798,1083,57,0.017725864409352025,0.0009114505826707535,0.01599447707679533,0.019534853210522812,a better
+olmo1-7b,DriftIRT minus Baseline*,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean_ewma_r0.917004,log_loss,238714,969,57,-0.02299400174321559,0.002206677909416872,-0.027360879734248472,-0.01870795090289123,a better
+olmo1-7b,DriftIRT minus Baseline*,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean_ewma_r0.917004,auc,238714,969,57,0.001488258654216819,0.0002065955245215224,0.001072908876082737,0.001876872095644915,a better
+olmo1-7b,DriftIRT minus Baseline,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean,log_loss,238714,969,57,-0.16776885706414232,0.008857143048005781,-0.18493945712045853,-0.15060528963044834,a better
+olmo1-7b,DriftIRT minus Baseline,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean,auc,238714,969,57,0.040609689437530794,0.0022791906910155754,0.036369428043627396,0.0451053005116388,a better
+olmo1-7b,Baseline* minus Baseline,item_mean_ewma_r0.917004,item_mean,log_loss,238714,969,57,-0.1447748553209267,0.007143245257532022,-0.1589546475030392,-0.13100184793105893,a better
+olmo1-7b,Baseline* minus Baseline,item_mean_ewma_r0.917004,item_mean,auc,238714,969,57,0.039121430783313975,0.0022297664781197454,0.03499565284037903,0.043470349149572256,a better
+olmo1-7b,Baseline alpha=0 minus Baseline,item_mean_a0,item_mean,log_loss,238714,969,57,-0.0017359219543037544,0.00017336590982208668,-0.0020465971801826035,-0.0013628297525660421,a better
+olmo1-7b,Baseline alpha=0 minus Baseline,item_mean_a0,item_mean,auc,238714,969,57,0.0,0.0,0.0,0.0,no demonstrated difference
+olmo1-7b,Baseline* alpha=0 minus Baseline*,item_mean_ewma_r0.917004_a0,item_mean_ewma_r0.917004,log_loss,238714,969,57,-0.012239442323868555,0.001419820529587533,-0.014834603365430429,-0.009259867843608252,a better
+olmo1-7b,Baseline* alpha=0 minus Baseline*,item_mean_ewma_r0.917004_a0,item_mean_ewma_r0.917004,auc,238714,969,57,0.0,0.0,0.0,0.0,no demonstrated difference
+olmo1-7b,sensitivity: DriftIRT minus Baseline* alpha=0,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean_ewma_r0.917004_a0,log_loss,238714,969,57,-0.010754559419347033,0.0010627072875053327,-0.012904975106904228,-0.008761050091067714,a better
+olmo1-7b,sensitivity: DriftIRT minus Baseline* alpha=0,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean_ewma_r0.917004_a0,auc,238714,969,57,0.001488258654216819,0.0002065955245215224,0.001072908876082737,0.001876872095644915,a better
+olmo1-7b,sensitivity: DriftIRT minus Baseline alpha=0,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean_a0,log_loss,238714,969,57,-0.16603293510983858,0.008772831955311224,-0.1829574647661663,-0.14903022917532707,a better
+olmo1-7b,sensitivity: DriftIRT minus Baseline alpha=0,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean_a0,auc,238714,969,57,0.040609689437530794,0.0022791906910155754,0.036369428043627396,0.0451053005116388,a better
+pythia-7b,DriftIRT minus Baseline*,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean_ewma_r0.917004,log_loss,224672,912,57,-0.0228398869066579,0.002002182906045206,-0.02664819895357361,-0.018917040944767188,a better
+pythia-7b,DriftIRT minus Baseline*,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean_ewma_r0.917004,auc,224672,912,57,0.006797553188281069,0.0009099552446154446,0.005070119767786717,0.008649983102193733,a better
+pythia-7b,DriftIRT minus Baseline,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean,log_loss,224672,912,57,-0.13736164216654087,0.008169233163286762,-0.1529351494231368,-0.12155137629415029,a better
+pythia-7b,DriftIRT minus Baseline,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean,auc,224672,912,57,0.08422574814634762,0.00869149634211335,0.06777926283232004,0.10178322970316163,a better
+pythia-7b,Baseline* minus Baseline,item_mean_ewma_r0.917004,item_mean,log_loss,224672,912,57,-0.11452175525988298,0.006327873217276023,-0.12667732495712142,-0.10236234319978692,a better
+pythia-7b,Baseline* minus Baseline,item_mean_ewma_r0.917004,item_mean,auc,224672,912,57,0.07742819495806652,0.007920960659694156,0.06281816865609971,0.0933116590092212,a better
+pythia-7b,Baseline alpha=0 minus Baseline,item_mean_a0,item_mean,log_loss,224672,912,57,-0.0007126796356505304,0.0003018487629828143,-0.0012630629208683552,-8.008171640204166e-05,a better
+pythia-7b,Baseline alpha=0 minus Baseline,item_mean_a0,item_mean,auc,224672,912,57,0.0,0.0,0.0,0.0,no demonstrated difference
+pythia-7b,Baseline* alpha=0 minus Baseline*,item_mean_ewma_r0.917004_a0,item_mean_ewma_r0.917004,log_loss,224672,912,57,-0.008385273243558367,0.000963641325387467,-0.010331992636936481,-0.006607825506422663,a better
+pythia-7b,Baseline* alpha=0 minus Baseline*,item_mean_ewma_r0.917004_a0,item_mean_ewma_r0.917004,auc,224672,912,57,0.0,0.0,0.0,0.0,no demonstrated difference
+pythia-7b,sensitivity: DriftIRT minus Baseline* alpha=0,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean_ewma_r0.917004_a0,log_loss,224672,912,57,-0.014454613663099537,0.0023008925099150517,-0.0187563603371705,-0.010014617390333986,a better
+pythia-7b,sensitivity: DriftIRT minus Baseline* alpha=0,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean_ewma_r0.917004_a0,auc,224672,912,57,0.006797553188281069,0.0009099552446154446,0.005070119767786717,0.008649983102193733,a better
+pythia-7b,sensitivity: DriftIRT minus Baseline alpha=0,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean_a0,log_loss,224672,912,57,-0.13664896253089037,0.008301963997219752,-0.15258405169574982,-0.12063034044155391,a better
+pythia-7b,sensitivity: DriftIRT minus Baseline alpha=0,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean_a0,auc,224672,912,57,0.08422574814634762,0.00869149634211335,0.06777926283232004,0.10178322970316163,a better
+pythia-3b,DriftIRT minus Baseline*,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean_ewma_r0.917004,log_loss,224672,912,57,-0.016673101790416162,0.0016431085877049991,-0.019800606134051917,-0.013452663481965641,a better
+pythia-3b,DriftIRT minus Baseline*,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean_ewma_r0.917004,auc,224672,912,57,0.0016981025169884446,0.00042982522929263387,0.0009098552878537148,0.002602119799246346,a better
+pythia-3b,DriftIRT minus Baseline,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean,log_loss,224672,912,57,-0.12241156330452461,0.008462384967343218,-0.13774681758559065,-0.10481762286008427,a better
+pythia-3b,DriftIRT minus Baseline,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean,auc,224672,912,57,0.05979043264426534,0.007683201947959294,0.04592837918330954,0.07570214854867081,a better
+pythia-3b,Baseline* minus Baseline,item_mean_ewma_r0.917004,item_mean,log_loss,224672,912,57,-0.10573846151410846,0.007058894864173253,-0.11813792626423465,-0.0907533066298519,a better
+pythia-3b,Baseline* minus Baseline,item_mean_ewma_r0.917004,item_mean,auc,224672,912,57,0.05809233012727689,0.007415085575404246,0.04492521283126834,0.07363498451849634,a better
+pythia-3b,Baseline alpha=0 minus Baseline,item_mean_a0,item_mean,log_loss,224672,912,57,-0.0015814796819795752,0.00013714619364990218,-0.0018323169410799163,-0.00129390968155792,a better
+pythia-3b,Baseline alpha=0 minus Baseline,item_mean_a0,item_mean,auc,224672,912,57,0.0,0.0,0.0,0.0,no demonstrated difference
+pythia-3b,Baseline* alpha=0 minus Baseline*,item_mean_ewma_r0.917004_a0,item_mean_ewma_r0.917004,log_loss,224672,912,57,-0.010479948104746338,0.0009298648808273601,-0.012183402285585655,-0.008583758885999507,a better
+pythia-3b,Baseline* alpha=0 minus Baseline*,item_mean_ewma_r0.917004_a0,item_mean_ewma_r0.917004,auc,224672,912,57,0.0,0.0,0.0,0.0,no demonstrated difference
+pythia-3b,sensitivity: DriftIRT minus Baseline* alpha=0,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean_ewma_r0.917004_a0,log_loss,224672,912,57,-0.006193153685669821,0.001070004645179153,-0.008168567991049341,-0.0040429018438887234,a better
+pythia-3b,sensitivity: DriftIRT minus Baseline* alpha=0,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean_ewma_r0.917004_a0,auc,224672,912,57,0.0016981025169884446,0.00042982522929263387,0.0009098552878537148,0.002602119799246346,a better
+pythia-3b,sensitivity: DriftIRT minus Baseline alpha=0,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean_a0,log_loss,224672,912,57,-0.12083008362254505,0.00843901620434057,-0.13603669292755463,-0.10316453662437954,a better
+pythia-3b,sensitivity: DriftIRT minus Baseline alpha=0,drift_irt_qt0.003_qd0.03_pv1_fv0_zres,item_mean_a0,auc,224672,912,57,0.05979043264426534,0.007683201947959294,0.04592837918330954,0.07570214854867081,a better
+amber-7b,DriftIRT minus Baseline*,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,item_mean_ewma_r0.917004,log_loss,210630,855,57,0.0005149580690589761,0.0004859541603442504,-0.0004308155286038093,0.0014430966250214986,no demonstrated difference
+amber-7b,DriftIRT minus Baseline*,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,item_mean_ewma_r0.917004,auc,210630,855,57,-0.0012506317201438752,0.0002310396835880105,-0.0017022406483529055,-0.0008057662969075104,b better
+amber-7b,DriftIRT minus Baseline,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,item_mean,log_loss,210630,855,57,-0.057648013270554056,0.004342596464705901,-0.06595996097335816,-0.048454716863393546,a better
+amber-7b,DriftIRT minus Baseline,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,item_mean,auc,210630,855,57,0.03909040724126997,0.00403779549067803,0.03151377466320845,0.046993398633694436,a better
+amber-7b,Baseline* minus Baseline,item_mean_ewma_r0.917004,item_mean,log_loss,210630,855,57,-0.05816297133961304,0.004443768877880084,-0.06654486671917219,-0.0490428751011823,a better
+amber-7b,Baseline* minus Baseline,item_mean_ewma_r0.917004,item_mean,auc,210630,855,57,0.040341038961413854,0.0041626972933800944,0.03256091511351742,0.04849324480993935,a better
+amber-7b,Baseline alpha=0 minus Baseline,item_mean_a0,item_mean,log_loss,210630,855,57,0.001302980140217972,0.0005536888403820855,0.0003034875487257295,0.002449920119674259,b better
+amber-7b,Baseline alpha=0 minus Baseline,item_mean_a0,item_mean,auc,210630,855,57,0.0,0.0,0.0,0.0,no demonstrated difference
+amber-7b,Baseline* alpha=0 minus Baseline*,item_mean_ewma_r0.917004_a0,item_mean_ewma_r0.917004,log_loss,210630,855,57,0.0006657579321209169,0.0012243321703724974,-0.0017449845011653082,0.0031259976213931498,no demonstrated difference
+amber-7b,Baseline* alpha=0 minus Baseline*,item_mean_ewma_r0.917004_a0,item_mean_ewma_r0.917004,auc,210630,855,57,0.0,0.0,0.0,0.0,no demonstrated difference
+amber-7b,sensitivity: DriftIRT minus Baseline* alpha=0,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,item_mean_ewma_r0.917004_a0,log_loss,210630,855,57,-0.00015079986306194108,0.001037334731000555,-0.0021733499181711036,0.0018185540988281499,no demonstrated difference
+amber-7b,sensitivity: DriftIRT minus Baseline* alpha=0,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,item_mean_ewma_r0.917004_a0,auc,210630,855,57,-0.0012506317201438752,0.0002310396835880105,-0.0017022406483529055,-0.0008057662969075104,b better
+amber-7b,sensitivity: DriftIRT minus Baseline alpha=0,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,item_mean_a0,log_loss,210630,855,57,-0.05895099341077202,0.004439480014585858,-0.06735302750138537,-0.049865856687984024,a better
+amber-7b,sensitivity: DriftIRT minus Baseline alpha=0,drift_irt_qt0.003_qd0.01_pv1_fv0_zres,item_mean_a0,auc,210630,855,57,0.03909040724126997,0.00403779549067803,0.03151377466320845,0.046993398633694436,a better
+k2-65b,DriftIRT minus Baseline*,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,item_mean_ewma_r0.917004,log_loss,140420,570,57,-0.033239941519161556,0.0007268196150713137,-0.03467863289190607,-0.03182460930486497,a better
+k2-65b,DriftIRT minus Baseline*,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,item_mean_ewma_r0.917004,auc,140420,570,57,0.0020560978823959027,0.00016927295634717342,0.0017227180596246826,0.002378805920187198,a better
+k2-65b,DriftIRT minus Baseline,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,item_mean,log_loss,140420,570,57,-0.09047173408809701,0.003320814844964772,-0.09725053697222588,-0.08403594572448499,a better
+k2-65b,DriftIRT minus Baseline,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,item_mean,auc,140420,570,57,0.01977828226514774,0.0012286973896615831,0.017448283362008647,0.022331799594101292,a better
+k2-65b,Baseline* minus Baseline,item_mean_ewma_r0.917004,item_mean,log_loss,140420,570,57,-0.05723179256893545,0.003625172989153331,-0.06487359195468351,-0.050417471533518075,a better
+k2-65b,Baseline* minus Baseline,item_mean_ewma_r0.917004,item_mean,auc,140420,570,57,0.017722184382751832,0.0011799572121439538,0.01551152238010583,0.020184139497530163,a better
+k2-65b,Baseline alpha=0 minus Baseline,item_mean_a0,item_mean,log_loss,140420,570,57,0.002095954160168229,0.0009195864149009433,0.0002826023141197957,0.0039315645698560255,b better
+k2-65b,Baseline alpha=0 minus Baseline,item_mean_a0,item_mean,auc,140420,570,57,0.0,0.0,0.0,0.0,no demonstrated difference
+k2-65b,Baseline* alpha=0 minus Baseline*,item_mean_ewma_r0.917004_a0,item_mean_ewma_r0.917004,log_loss,140420,570,57,-0.013554481359388353,0.001109307551660726,-0.015764071723265535,-0.011393043646635733,a better
+k2-65b,Baseline* alpha=0 minus Baseline*,item_mean_ewma_r0.917004_a0,item_mean_ewma_r0.917004,auc,140420,570,57,0.0,0.0,0.0,0.0,no demonstrated difference
+k2-65b,sensitivity: DriftIRT minus Baseline* alpha=0,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,item_mean_ewma_r0.917004_a0,log_loss,140420,570,57,-0.019685460159773207,0.0011354038713885133,-0.021903548971168762,-0.017430629420466477,a better
+k2-65b,sensitivity: DriftIRT minus Baseline* alpha=0,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,item_mean_ewma_r0.917004_a0,auc,140420,570,57,0.0020560978823959027,0.00016927295634717342,0.0017227180596246826,0.002378805920187198,a better
+k2-65b,sensitivity: DriftIRT minus Baseline alpha=0,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,item_mean_a0,log_loss,140420,570,57,-0.09256768824826524,0.003603375893212463,-0.099531548716175,-0.08522866937583755,a better
+k2-65b,sensitivity: DriftIRT minus Baseline alpha=0,drift_irt_qt0.03_qd0.03_pv1_fv0_zres,item_mean_a0,auc,140420,570,57,0.01977828226514774,0.0012286973896615831,0.017448283362008647,0.022331799594101292,a better

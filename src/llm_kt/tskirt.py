@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+from scipy.optimize import brentq
 from scipy.stats import norm
 
 from llm_kt.recalibrate import recal_suffix as _recal_suffix
@@ -47,39 +48,70 @@ def effective_discrimination(a: np.ndarray, nu: float, elapsed: np.ndarray) -> n
     return a / np.sqrt(1.0 + a * a * nu * nu * elapsed)
 
 
+def _score_probit(theta: float, a: np.ndarray, b: np.ndarray, y: np.ndarray, prior_var: float) -> float:
+    """Derivative of the log posterior in theta. Strictly decreasing, so it has one root.
+
+    Uses log-space Mills ratios (pdf/cdf and pdf/sf), which stay finite far in the tails
+    where a clipped cdf would not.
+    """
+    z = a * (theta - b)
+    logpdf = norm.logpdf(z)
+    up = np.exp(logpdf - norm.logcdf(z))
+    down = np.exp(logpdf - norm.logsf(z))
+    return float(np.sum(a * np.where(y > 0.5, up, -down)) - theta / prior_var)
+
+
 def fit_theta_probit(
     a: np.ndarray,
     b: np.ndarray,
     y: np.ndarray,
     prior_var: float = 1.0,
-    iters: int = 30,
-    tol: float = 1e-6,
+    tol: float = 1e-10,
 ) -> float:
     """MAP ability under probit 2PO with fixed (effective) item parameters and a N(0, prior_var) prior.
 
-    Newton's method with the expected (Fisher) information, which keeps the step stable.
+    This is the conditional optimum for theta given the item parameters passed in. The log
+    posterior is strictly concave in theta, so the MAP is the single root of its
+    derivative. The root is bracketed by doubling outward from zero and solved with
+    Brent's method: it converges to the stated tolerance or raises. `y` must be 0/1.
+    (Until 2026-11-17 this was 30 undamped Fisher-scoring steps with no convergence check,
+    which returned unconverged values for some fits.)
     """
     a = np.asarray(a, dtype=float)
     b = np.asarray(b, dtype=float)
     y = np.asarray(y, dtype=float)
+    if not (a.ndim == 1 and a.shape == b.shape == y.shape):
+        raise ValueError(f"a, b and y must be 1-d arrays of one length, got {a.shape}, {b.shape}, {y.shape}")
+    if not (np.isfinite(prior_var) and prior_var > 0):
+        raise ValueError(f"prior_var must be finite and > 0, got {prior_var}")
     if len(a) == 0:
         return 0.0
-    theta = 0.0
-    for _ in range(iters):
-        z = a * (theta - b)
-        cdf = np.clip(norm.cdf(z), 1e-12, 1 - 1e-12)
-        pdf = norm.pdf(z)
-        grad = float(np.sum(a * pdf * (y / cdf - (1 - y) / (1 - cdf))) - theta / prior_var)
-        info = float(np.sum(a * a * pdf * pdf / (cdf * (1 - cdf))) + 1.0 / prior_var)
-        step = grad / info
-        theta += step
-        if abs(step) < tol:
+    if not (np.isfinite(a).all() and np.isfinite(b).all()):
+        raise ValueError("a and b must be finite")
+    if not np.isin(y, (0.0, 1.0)).all():
+        raise ValueError("y must contain only 0 and 1")
+    g0 = _score_probit(0.0, a, b, y, prior_var)
+    if g0 == 0.0:
+        return 0.0
+    edge = 1.0 if g0 > 0 else -1.0
+    for _ in range(60):
+        if _score_probit(edge, a, b, y, prior_var) * g0 <= 0:
             break
+        edge *= 2.0
+    else:
+        raise RuntimeError("fit_theta_probit: no sign change of the score within |theta| <= 2^60")
+    lo, hi = min(0.0, edge), max(0.0, edge)
+    theta, result = brentq(_score_probit, lo, hi, args=(a, b, y, prior_var), xtol=tol, rtol=1e-12,
+                           full_output=True)
+    if not result.converged:
+        raise RuntimeError(f"fit_theta_probit: Brent's method did not converge ({result.flag})")
     return float(theta)
 
 
 def posterior_var_probit(a: np.ndarray, b: np.ndarray, theta: float, prior_var: float) -> float:
-    """Laplace posterior variance of theta at the MAP (inverse Fisher information)."""
+    """Approximate posterior variance of theta at the MAP: the inverse of the expected
+    (Fisher) information plus the prior precision. This is not the observed curvature, so
+    it is an approximation to the Laplace variance, not the Laplace variance itself."""
     a = np.asarray(a, dtype=float)
     if len(a) == 0:
         return prior_var
@@ -114,6 +146,8 @@ class TSKIRT:
         self.tau = tau
         self.tau_a = tau_a
         self.name = f"tskirt_nu{nu:g}_{time_col}" + (_recal_suffix(tau, tau_a) if recalibrate else "")
+        self._recal_state: dict = {}  # previous origin's recalibration fit (see recalibrate._warm_start)
+        self.diagnostics: list[dict] = []  # one row per recalibration fit, in the order they were made
 
     @staticmethod
     def _to_probit_table(logistic: pd.DataFrame) -> pd.DataFrame:
@@ -123,7 +157,11 @@ class TSKIRT:
     def _refresh_params(self, history: pd.DataFrame) -> None:
         """Re-centre item difficulty on this model's history (logistic space), then convert to probit."""
         if self.recalibrate:
-            recal = recalibrated_params(history, self.logistic_params, tau=self.tau, tau_a=self.tau_a)[["a", "b"]]
+            recal = recalibrated_params(history, self.logistic_params, tau=self.tau, tau_a=self.tau_a,
+                                        state=self._recal_state)[["a", "b"]]
+            self.diagnostics.append({
+                "predictor": self.name, "model": history["model"].iloc[0] if "model" in history.columns else None,
+                "origin_idx": int(history["checkpoint_idx"].max()), **self._recal_state["diagnostics"]})
             self.params = self._to_probit_table(recal)
 
     # -- fitting -------------------------------------------------------------------------
