@@ -64,6 +64,19 @@ No-learning predictors in `src/llm_kt/baselines.py`: `global_mean`, `skill_mean`
 
 Baseline-ladder tables and figures (how much knowing the subject vs. the question is worth): `python scripts/analyze_ladder.py`. Forgetting test with the chance-adjusted check: `python scripts/run_forgetting.py --chance-check`.
 
+Same-checkpoint held-out-item diagnosis and cross-benchmark transfer (one OLMo-2 MMLU run):
+
+```bash
+python scripts/run_heldout.py
+```
+
+The script splits MMLU items within each subject, fits T-SKIRT on one split, selects its drift
+setting on the validation checkpoints, and scores the held-out items at those same checkpoints.
+It then calibrates the mean MMLU trajectory to ARC-Challenge, HellaSwag and WinoGrande scores on
+the train checkpoints and reports performance on later checkpoints. These are diagnostic and
+transfer tests, distinct from the next-checkpoint forecast. Results are saved under
+`docs/results/heldout/`.
+
 ## Learner models
 
 `scripts/run_models.py` scores the learner models with the same harness: static IRT persistence (`static_irt`), T-SKIRT (`tskirt`, with `--recalibrate` for per-model item parameters), DriftIRT (`drift_irt`) and BKT (`bkt`). Learner models run on MMLU only (Decision 6); the other benchmarks stay for the ladder, transfer tests and controls. Output: `data/processed/models_<tag>_h<horizon>.parquet`. Companion analysis scripts: `analyze_sweep.py` and `analyze_horizons.py` (T-SKIRT), `run_calibrated.py` (calibration layer), `analyze_drift_irt.py`, `analyze_bkt.py`. Each script's docstring has its full usage.
