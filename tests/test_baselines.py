@@ -57,3 +57,14 @@ def test_unseen_item_gets_the_prior():
     hist = _history([1, 1, 0])
     got = ItemMeanEWMA(rho=0.9).predict(hist, _target("never_seen"))[0]
     assert got == pytest.approx(hist["correct"].mean())
+
+
+def test_default_alpha_keeps_the_historical_names():
+    assert ItemMean().name == "item_mean"
+    assert ItemMeanEWMA(rho=0.9).name == "item_mean_ewma_r0.9"
+    assert ItemMeanEWMA(rho=2 ** (-1 / 8)).name == "item_mean_ewma_r0.917004"
+
+
+def test_other_alpha_is_labelled_in_the_name():
+    assert ItemMean(alpha=0.0).name == "item_mean_a0"
+    assert ItemMeanEWMA(rho=2 ** (-1 / 8), alpha=0.0).name == "item_mean_ewma_r0.917004_a0"

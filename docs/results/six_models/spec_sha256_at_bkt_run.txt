@@ -1,0 +1,2 @@
+3a065944fb34927d8653624e0759d961935e9f4b8710ceacabd4fcd5e52c0558  docs/superpowers/specs/2026-11-20-six-model-comparison.md
+2026-12-04T10:36:24-08:00
