@@ -384,7 +384,9 @@ class TestPairedDifferenceRegression:
     ])
     def test_unchanged(self, metric, by, expected):
         out = paired_difference(regression_results(), "a", "b", by=by, metric=metric, n_boot=300, seed=3)
-        assert out[["diff", "se", "ci_low", "ci_high"]].to_numpy().tolist() == expected
+        # rel 1e-12: the recorded values differ from a fresh run in the last digit on some platforms
+        np.testing.assert_allclose(out[["diff", "se", "ci_low", "ci_high"]].to_numpy(), expected,
+                                   rtol=1e-12, atol=0)
 
 
 def four_arms(seed: int = 0, n_skills: int = 8) -> pd.DataFrame:
